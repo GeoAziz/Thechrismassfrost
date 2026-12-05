@@ -5,11 +5,11 @@ import { useDemoStore } from '../context/DemoStoreContext';
 import { formatKes } from '../lib/demoRepository';
 import { PRODUCT_CATEGORIES } from '../types/store';
 
-const DISCOVERY_LINKS = [
+const DISCOVERY_LINKS: readonly { view: string; label: string; badge?: string }[] = [
   { view: 'new', label: 'New Arrivals' },
   { view: 'deals', label: 'Top Deals', badge: 'Hot' },
   { view: 'bestsellers', label: 'Best Sellers' },
-] as const;
+];
 
 export function CustomerLayout() {
   const { state, bagCount, wishlistIds, toast } = useDemoStore();
@@ -20,6 +20,7 @@ export function CustomerLayout() {
   const [headerSearch, setHeaderSearch] = useState('');
   const desktopCategoryRef = useRef<HTMLDivElement>(null);
   const desktopCategoryButtonRef = useRef<HTMLButtonElement>(null);
+  const mobileMenuButtonRef = useRef<HTMLButtonElement>(null);
   const shopParams = new URLSearchParams(location.search);
   const isShopRoute = location.pathname === '/shop';
   const activeCategory = isShopRoute ? shopParams.get('category') : null;
@@ -55,7 +56,28 @@ export function CustomerLayout() {
   }, [desktopCategoryOpen]);
 
   useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMobileMenuOpen(false);
+        mobileMenuButtonRef.current?.focus();
+      }
+    };
+
+    document.addEventListener('keydown', closeOnEscape);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener('keydown', closeOnEscape);
+    };
+  }, [mobileMenuOpen]);
+
+  useEffect(() => {
     setDesktopCategoryOpen(false);
+    setMobileMenuOpen(false);
   }, [location.pathname, location.search]);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
@@ -78,13 +100,13 @@ export function CustomerLayout() {
           </span>
           <Link
             to="/track"
-            className="border-l border-[#d9d4ca] pl-5 hover:text-[#24221f] hover:underline"
+            className="hidden sm:inline border-l border-[#d9d4ca] pl-5 hover:text-[#24221f] hover:underline"
           >
             Track Order
           </Link>
           <Link
             to="/support"
-            className="border-l border-[#d9d4ca] pl-5 hover:text-[#24221f] hover:underline"
+            className="hidden sm:inline border-l border-[#d9d4ca] pl-5 hover:text-[#24221f] hover:underline"
           >
             Help Center
           </Link>
@@ -97,12 +119,12 @@ export function CustomerLayout() {
       {/* Main Storefront Header & Discovery Row */}
       <header className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-[#e9e6df]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
-          <div className="min-h-[72px] py-3 flex flex-wrap md:flex-nowrap items-center justify-between gap-4 md:gap-8 border-b border-[#e9e6df]">
+          <div className="py-2.5 md:py-3 md:min-h-[72px] flex flex-wrap md:flex-nowrap items-center justify-between gap-x-2 gap-y-2.5 md:gap-8 md:border-b md:border-[#e9e6df]">
             {/* Brand Shield Emblem + NOVELLA Wordmark */}
             <Link
               to="/"
               onClick={() => setMobileMenuOpen(false)}
-              className="inline-flex items-center gap-2.5 text-[20px] font-extrabold tracking-[0.18em] text-[#24221f] whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 sm:gap-2.5 text-[17px] sm:text-[20px] font-extrabold tracking-[0.14em] sm:tracking-[0.18em] text-[#24221f] whitespace-nowrap shrink-0"
             >
               <span
                 className="w-6 h-6 bg-[#24221f] text-white text-xs font-bold grid place-items-center tracking-normal"
@@ -117,7 +139,7 @@ export function CustomerLayout() {
             {/* Centered Search Form */}
             <form
               onSubmit={handleSearchSubmit}
-              className="order-3 md:order-2 w-full md:flex-1 max-w-[600px] h-10 flex border border-[#d9d6d0] rounded-[5px] overflow-hidden bg-white focus-within:border-[#24221f]"
+              className="order-3 md:order-2 w-full md:flex-1 max-w-[600px] h-9 sm:h-10 flex border border-[#d9d6d0] rounded-[5px] overflow-hidden bg-white focus-within:border-[#24221f]"
             >
               <input
                 type="search"
@@ -125,37 +147,39 @@ export function CustomerLayout() {
                 onChange={(e) => setHeaderSearch(e.target.value)}
                 placeholder="Search products, brands and more..."
                 aria-label="Search products"
-                className="flex-1 min-w-0 px-3.5 text-sm text-[#24221f] placeholder:text-[#8a837a] focus:outline-none"
+                className="flex-1 min-w-0 px-3 sm:px-3.5 text-sm text-[#24221f] placeholder:text-[#8a837a] focus:outline-none"
               />
               <button
                 type="submit"
                 aria-label="Search catalog"
-                className="w-12 bg-[#24221f] text-white flex items-center justify-center hover:bg-[#3a3631] transition-colors cursor-pointer shrink-0"
+                className="w-11 sm:w-12 bg-[#24221f] text-white flex items-center justify-center hover:bg-[#3a3631] transition-colors cursor-pointer shrink-0"
               >
                 <Search className="w-4 h-4" aria-hidden="true" />
               </button>
             </form>
 
             {/* Right Utility Links: Account, Wishlist, Cart */}
-            <div className="order-2 md:order-3 flex items-center gap-4 sm:gap-6 shrink-0">
+            <div className="order-2 md:order-3 flex items-center gap-1 sm:gap-6 shrink-0">
               <Link
                 to="/account"
+                aria-label="Account"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex flex-col items-center gap-0.5 text-[11px] font-medium text-[#24221f] hover:text-[#b18b58] transition-colors whitespace-nowrap"
+                className="w-9 h-9 sm:w-auto sm:h-auto flex items-center justify-center sm:flex-col sm:gap-0.5 text-[11px] font-medium text-[#24221f] hover:text-[#b18b58] transition-colors whitespace-nowrap rounded-[5px]"
               >
                 <User className="w-[18px] h-[18px]" aria-hidden="true" />
-                <span>Account</span>
+                <span className="hidden sm:inline">Account</span>
               </Link>
 
               <Link
                 to="/wishlist"
+                aria-label={`Wishlist (${wishlistIds.length})`}
                 onClick={() => setMobileMenuOpen(false)}
-                className="relative flex flex-col items-center gap-0.5 text-[11px] font-medium text-[#24221f] hover:text-[#b18b58] transition-colors whitespace-nowrap"
+                className="relative w-9 h-9 sm:w-auto sm:h-auto flex items-center justify-center sm:flex-col sm:gap-0.5 text-[11px] font-medium text-[#24221f] hover:text-[#b18b58] transition-colors whitespace-nowrap rounded-[5px]"
               >
                 <Heart className="w-[18px] h-[18px]" aria-hidden="true" />
-                <span>Wishlist</span>
+                <span className="hidden sm:inline">Wishlist</span>
                 {wishlistIds.length > 0 && (
-                  <span className="absolute -top-1 -right-2 bg-[#24221f] text-white text-[9px] font-semibold rounded-full min-w-[16px] h-4 px-1 grid place-items-center tabular-nums">
+                  <span className="absolute top-0.5 right-0.5 sm:-top-1 sm:-right-2 bg-[#24221f] text-white text-[9px] font-semibold rounded-full min-w-[16px] h-4 px-1 grid place-items-center tabular-nums">
                     {wishlistIds.length}
                   </span>
                 )}
@@ -163,23 +187,25 @@ export function CustomerLayout() {
 
               <Link
                 to="/cart"
+                aria-label={`Cart (${bagCount})`}
                 onClick={() => setMobileMenuOpen(false)}
-                className="relative flex flex-col items-center gap-0.5 text-[11px] font-medium text-[#24221f] hover:text-[#b18b58] transition-colors whitespace-nowrap"
+                className="relative w-9 h-9 sm:w-auto sm:h-auto flex items-center justify-center sm:flex-col sm:gap-0.5 text-[11px] font-medium text-[#24221f] hover:text-[#b18b58] transition-colors whitespace-nowrap rounded-[5px]"
               >
                 <ShoppingBag className="w-[18px] h-[18px]" aria-hidden="true" />
-                <span>Cart</span>
-                <span className="absolute -top-1 -right-2 bg-[#24221f] text-white text-[9px] font-semibold rounded-full min-w-[16px] h-4 px-1 grid place-items-center tabular-nums">
+                <span className="hidden sm:inline">Cart</span>
+                <span className="absolute top-0.5 right-0.5 sm:-top-1 sm:-right-2 bg-[#24221f] text-white text-[9px] font-semibold rounded-full min-w-[16px] h-4 px-1 grid place-items-center tabular-nums">
                   {bagCount}
                 </span>
               </Link>
 
               <button
+                ref={mobileMenuButtonRef}
                 type="button"
                 onClick={() => setMobileMenuOpen((v) => !v)}
                 aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
                 aria-expanded={mobileMenuOpen}
                 aria-controls="mobile-catalog-navigation"
-                className="md:hidden w-10 h-10 flex items-center justify-center border border-[#d9d6d0] rounded-[5px] text-[#24221f] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b673f] focus-visible:ring-offset-2"
+                className="md:hidden ml-0.5 w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center border border-[#d9d6d0] rounded-[5px] text-[#24221f] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b673f] focus-visible:ring-offset-2"
               >
                 {mobileMenuOpen ? (
                   <X className="w-5 h-5" aria-hidden="true" />
@@ -278,13 +304,47 @@ export function CustomerLayout() {
             })}
           </nav>
 
-          {/* Mobile Drawer */}
-          {mobileMenuOpen && (
-            <nav
-              id="mobile-catalog-navigation"
-              aria-label="Mobile navigation"
-              className="md:hidden max-h-[calc(100dvh-8rem)] overscroll-contain overflow-y-auto border-t border-[#e9e6df] py-4"
-            >
+        </div>
+      </header>
+
+      {/* Mobile Overlay Drawer */}
+      {mobileMenuOpen && (
+        <div className="md:hidden fixed inset-0 z-50 flex justify-end">
+          <div
+            className="fixed inset-0 bg-black/45"
+            onClick={() => setMobileMenuOpen(false)}
+            aria-hidden="true"
+          />
+          <nav
+            id="mobile-catalog-navigation"
+            aria-label="Mobile navigation"
+            className="relative z-10 w-[320px] max-w-[88vw] h-full bg-white shadow-2xl flex flex-col"
+          >
+            <div className="px-4 py-3.5 border-b border-[#e9e6df] flex items-center justify-between">
+              <span className="inline-flex items-center gap-2 text-[15px] font-extrabold tracking-[0.16em] text-[#24221f]">
+                <span
+                  className="w-5 h-5 bg-[#24221f] text-white text-[10px] font-bold grid place-items-center tracking-normal"
+                  style={{ clipPath: 'polygon(0 0, 100% 0, 100% 70%, 50% 100%, 0 70%)' }}
+                  aria-hidden="true"
+                >
+                  N
+                </span>
+                <span>NOVELLA</span>
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  mobileMenuButtonRef.current?.focus();
+                }}
+                aria-label="Close navigation menu"
+                className="w-9 h-9 flex items-center justify-center border border-[#d9d6d0] rounded-[5px] text-[#24221f] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b673f] focus-visible:ring-offset-2"
+              >
+                <X className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="flex-1 overflow-y-auto overscroll-contain p-4">
               <div className="space-y-2">
                 <p className="px-1 text-xs font-semibold text-[#77736d]">Discover</p>
                 <div className="grid grid-cols-2 gap-1.5">
@@ -298,7 +358,7 @@ export function CustomerLayout() {
                   >
                     Shop all
                   </Link>
-                  {DISCOVERY_LINKS.map(({ view, label }) => {
+                  {DISCOVERY_LINKS.map(({ view, label, badge }) => {
                     const isActive = activeView === view;
                     return (
                       <Link
@@ -306,13 +366,21 @@ export function CustomerLayout() {
                         to={`/shop?view=${view}`}
                         aria-current={isActive ? 'page' : undefined}
                         onClick={() => setMobileMenuOpen(false)}
-                        className={`flex min-h-11 items-center rounded px-3 text-sm font-medium transition-colors hover:bg-[#eee9df] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b673f] focus-visible:ring-inset ${
+                        className={`flex min-h-11 items-center justify-between gap-1.5 rounded px-3 text-sm font-medium transition-colors hover:bg-[#eee9df] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b673f] focus-visible:ring-inset ${
                           isActive
                             ? 'bg-[#eee9df] text-[#765832]'
                             : 'bg-[#f5f2eb] text-[#24221f]'
                         }`}
                       >
-                        {label}
+                        <span>{label}</span>
+                        {badge && (
+                          <span
+                            aria-hidden="true"
+                            className="rounded-full bg-[#f7e9e5] px-1.5 py-0.5 text-[10px] font-semibold leading-none text-[#9c4037]"
+                          >
+                            {badge}
+                          </span>
+                        )}
                       </Link>
                     );
                   })}
@@ -344,23 +412,33 @@ export function CustomerLayout() {
               <div className="mt-4 grid grid-cols-2 gap-1.5 border-t border-[#e9e6df] pt-3">
                 <Link
                   to="/track"
+                  aria-current={location.pathname.startsWith('/track') ? 'page' : undefined}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex min-h-11 items-center rounded px-3 text-sm font-medium text-[#4f4b45] transition-colors hover:bg-[#f5f2eb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b673f] focus-visible:ring-inset"
+                  className={`flex min-h-11 items-center rounded px-3 text-sm font-medium transition-colors hover:bg-[#f5f2eb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b673f] focus-visible:ring-inset ${
+                    location.pathname.startsWith('/track')
+                      ? 'bg-[#f5f2eb] text-[#765832]'
+                      : 'text-[#4f4b45]'
+                  }`}
                 >
                   Track Order
                 </Link>
                 <Link
                   to="/support"
+                  aria-current={location.pathname === '/support' ? 'page' : undefined}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex min-h-11 items-center rounded px-3 text-sm font-medium text-[#4f4b45] transition-colors hover:bg-[#f5f2eb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b673f] focus-visible:ring-inset"
+                  className={`flex min-h-11 items-center rounded px-3 text-sm font-medium transition-colors hover:bg-[#f5f2eb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b673f] focus-visible:ring-inset ${
+                    location.pathname === '/support'
+                      ? 'bg-[#f5f2eb] text-[#765832]'
+                      : 'text-[#4f4b45]'
+                  }`}
                 >
                   Help Center
                 </Link>
               </div>
-            </nav>
-          )}
+            </div>
+          </nav>
         </div>
-      </header>
+      )}
 
       {/* Top-Right Toast Stack */}
       {toast && (
