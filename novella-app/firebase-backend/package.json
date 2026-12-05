@@ -1,0 +1,27 @@
+{
+  "name": "novella-firebase-backend-demo",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Independent Firebase Auth & Firestore Spark-plan backend demo for Novella Kenya using Firebase Emulator Suite.",
+  "scripts": {
+    "emulators:start": "firebase emulators:start --only auth,firestore",
+    "seed:emulator": "tsx seed/seed.ts",
+    "test:rules": "firebase emulators:exec --only auth,firestore \"vitest run tests/firestore.rules.test.ts\"",
+    "test:offline": "vitest run tests/offline-contract.test.ts",
+    "lint:rules": "eslint firestore.rules",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "firebase": "^13.4.0"
+  },
+  "devDependencies": {
+    "@firebase/eslint-plugin-security-rules": "^0.0.2",
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "@types/node": "^22.14.0",
+    "eslint": "^9.24.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.8.2",
+    "vitest": "^3.1.1"
+  }
+}

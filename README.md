@@ -36,4 +36,3 @@ npm run test:rules    # Runs full security-rule test suite against Auth & Firest
 ```
 
 See `/firebase-backend/README.md` for emulator startup, seeding, initial staff provisioning, and Spark-plan limitations.
-# Thechrismassfrost

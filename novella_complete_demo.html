@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Novella — Kenya Online Retail Store (POC V2)</title>
+<meta name="description" content="Novella single-store e-commerce demonstration POC V2 for Kenya (KES).">
+<style>
+
+:root{--ink:#24221f;--muted:#77736d;--line:#e9e6df;--paper:#fff;--cream:#f5f2eb;--cream2:#eee9df;--gold:#b18b58;--green:#526b55;--red:#b94b42;--shadow:0 14px 40px rgba(35,31,26,.10);--radius:15px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.muted{color:var(--muted)}.small{font-size:12px}.tiny{font-size:11px}.hidden{display:none!important}.wrap{max-width:1440px;margin:auto;padding:0 34px}.announcement{height:30px;background:#f2f0eb;display:flex;align-items:center;justify-content:center;gap:24px;font-size:11px;color:#4f4b45}.announcement span+span{border-left:1px solid #d9d4ca;padding-left:24px}.topline{height:76px;display:grid;grid-template-columns:170px minmax(220px,1fr) 210px;align-items:center;gap:30px;border-bottom:1px solid var(--line)}.logo{font-size:21px;letter-spacing:.18em;font-weight:800;display:flex;align-items:center;gap:10px}.logo-mark{width:23px;height:23px;display:inline-grid;place-items:center;background:var(--ink);color:white;font-size:13px;clip-path:polygon(0 0,100% 0,100% 70%,50% 100%,0 70%)}.searchbox{display:flex;height:42px;border:1px solid #d9d6d0;border-radius:5px;overflow:hidden;max-width:640px;width:100%;margin:auto}.searchbox input{border:0;outline:0;padding:0 14px;flex:1;min-width:0}.searchbox button{width:48px;border:0;background:var(--ink);color:#fff;font-size:18px}.head-actions{display:flex;justify-content:flex-end;gap:23px}.head-action{background:none;border:0;position:relative;display:grid;justify-items:center;gap:1px;color:var(--ink);font-size:11px}.head-action b{font-size:19px;font-weight:500;line-height:1.2}.count{position:absolute;top:-5px;right:-7px;background:var(--ink);color:#fff;border-radius:50%;font-size:9px;min-width:16px;height:16px;display:grid;place-items:center;padding:0 3px}.navrow{height:46px;display:flex;align-items:center;gap:32px;white-space:nowrap;overflow:auto;font-size:12px}.navrow button{border:0;background:none;padding:0;color:var(--ink)}.navrow button:hover,.navrow a:hover{color:var(--gold)}.navrow .category-trigger{font-weight:700;margin-right:14px}.mobile-menu{display:none}.hero{margin:12px auto 24px;border-radius:9px;overflow:hidden;min-height:285px;background:linear-gradient(90deg,#f2eee6 0%,#f2eee6 43%,rgba(242,238,230,.18) 70%),url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=85') center/cover;display:flex;align-items:center}.hero-copy{padding:42px 7%;max-width:570px}.eyebrow{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#9b7752;font-weight:700}.hero h1{font-size:clamp(30px,4vw,43px);line-height:1.12;letter-spacing:-.04em;margin:8px 0 10px}.hero h1 span{color:#a77e5c}.hero p{max-width:390px;font-size:13px;margin:0 0 18px}.btn{border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:5px;padding:11px 17px;font-weight:650;font-size:12px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s}.btn:hover{background:#49443d;transform:translateY(-1px)}.btn.light{background:#fff;color:var(--ink);border-color:#d8d3ca}.btn.gold{background:var(--gold);border-color:var(--gold)}.btn.danger{background:var(--red);border-color:var(--red)}.btn.smallbtn{padding:7px 10px;font-size:11px}.trustline{display:flex;gap:25px;margin-top:20px;font-size:11px}.trustline span{display:flex;gap:6px;align-items:center}.section{margin:22px 0 28px}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.section-head h2{font-size:18px;margin:0;letter-spacing:-.025em}.textlink{font-size:11px;font-weight:650;background:none;border:0}.categories{display:grid;grid-template-columns:repeat(8,1fr);gap:14px}.cat{border:0;background:none;text-align:center;padding:0;color:var(--ink)}.cat-img{width:min(82px,100%);aspect-ratio:1;border-radius:50%;background:#f5f5f4;display:grid;place-items:center;margin:0 auto 7px;overflow:hidden}.cat-img img{width:100%;height:100%;object-fit:cover;transition:.3s}.cat:hover img{transform:scale(1.08)}.cat span:last-child{font-size:11px}.promo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.promo{min-height:118px;border-radius:9px;padding:17px 20px;display:flex;justify-content:space-between;align-items:center;overflow:hidden;background:#f3eee6;position:relative}.promo:nth-child(2){background:#f0f1f1}.promo:nth-child(3){background:#24221f;color:#fff}.promo h3{font-size:18px;line-height:1.15;margin:5px 0}.promo p{font-size:10px;margin:0 0 9px;max-width:155px}.promo img{width:42%;height:100px;object-fit:contain;mix-blend-mode:multiply}.promo:nth-child(3) img{mix-blend-mode:normal}.product-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}.product-card{border:1px solid #efede8;border-radius:8px;overflow:hidden;background:#fff;position:relative;min-width:0;transition:.2s}.product-card:hover{box-shadow:var(--shadow);transform:translateY(-2px)}.product-image{height:170px;background:#f5f4f1;position:relative;overflow:hidden;display:block}.product-image img{width:100%;height:100%;object-fit:cover;transition:.35s}.product-card:hover .product-image img{transform:scale(1.04)}.heart{position:absolute;right:9px;top:9px;border:0;background:#ffffffdf;border-radius:50%;width:28px;height:28px;font-size:17px;display:grid;place-items:center}.heart.active{color:#bd4d55}.product-info{padding:9px 10px 10px}.product-name{font-size:11px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}.product-category{font-size:10px;color:#89847c;margin:2px 0}.stars{font-size:10px;color:#b28b45;margin:3px 0}.price-row{display:flex;align-items:center;gap:7px;margin-top:5px}.price{font-size:13px;font-weight:750}.oldprice{text-decoration:line-through;color:#aaa;font-size:10px}.add-mini{margin-left:auto;border:1px solid #e5e1da;background:white;border-radius:5px;width:28px;height:28px;font-size:17px}.benefits{background:#faf9f6;border-radius:9px;padding:17px 20px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.benefit{display:flex;align-items:center;gap:10px}.benefit b{font-size:11px;display:block}.benefit span{font-size:10px;color:var(--muted)}.newsletter{margin:25px 0 0;background:#f5f2eb;border-radius:9px;padding:17px 22px;display:flex;align-items:center;gap:20px}.newsletter img{width:100px;height:75px;object-fit:cover;border-radius:5px}.newsletter-copy{flex:1}.newsletter h3{margin:0 0 2px;font-size:17px}.newsletter p{margin:0;font-size:11px}.newsletter form{display:flex;width:min(390px,45%);height:39px}.newsletter input{flex:1;min-width:0;border:1px solid #ded9cf;padding:0 12px;border-radius:5px 0 0 5px}.newsletter button{border-radius:0 5px 5px 0}.footer{background:#1f1e1c;color:#fff;margin-top:28px;padding:30px 0 16px}.footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr 1.2fr;gap:30px}.footer h4{font-size:11px;margin:0 0 10px}.footer p,.footer a{display:block;color:#c8c4bd;font-size:10px;margin:5px 0}.footer-bottom{border-top:1px solid #45423d;margin-top:25px;padding-top:13px;display:flex;justify-content:space-between;color:#aaa;font-size:10px}
+.page{min-height:65vh;padding:24px 0 45px}.page-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.page-title h1{font-size:25px;margin:0;letter-spacing:-.04em}.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.toolbar select,.field,textarea{border:1px solid #dedbd4;border-radius:5px;padding:10px 11px;background:white;color:var(--ink);outline-color:var(--gold)}.listing-layout{display:grid;grid-template-columns:205px 1fr;gap:23px}.filters{border:1px solid var(--line);border-radius:9px;padding:15px;height:max-content}.filters h3{font-size:13px;margin:0 0 13px}.filter-group{border-top:1px solid var(--line);padding:12px 0}.filter-group h4{font-size:11px;margin:0 0 9px}.filter-group label{display:flex;gap:7px;align-items:center;font-size:11px;margin:7px 0}.filter-group input[type=checkbox]{accent-color:var(--ink)}.price-inputs{display:flex;gap:5px}.price-inputs input{width:50%;min-width:0;padding:7px;border:1px solid var(--line);border-radius:4px}.detail-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:42px}.gallery{display:grid;grid-template-columns:75px 1fr;gap:10px}.thumbs{display:flex;flex-direction:column;gap:8px}.thumbs img{width:75px;height:75px;object-fit:cover;border-radius:6px;border:1px solid var(--line);cursor:pointer}.main-image{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px;background:#f4f2ee}.detail-copy h1{font-size:28px;line-height:1.2;margin:7px 0}.detail-price{font-size:24px;font-weight:800;margin:15px 0}.detail-copy p{color:#68645e}.option-row{margin:17px 0}.option-row label{display:block;font-size:11px;font-weight:700;margin-bottom:7px}.chips{display:flex;gap:7px;flex-wrap:wrap}.chip{border:1px solid #dcd8d0;background:white;border-radius:5px;padding:8px 12px;font-size:11px}.chip.selected{border-color:var(--ink);background:#f5f2eb}.qty{display:flex;align-items:center;border:1px solid var(--line);width:max-content;border-radius:5px}.qty button{border:0;background:white;width:34px;height:35px}.qty span{min-width:28px;text-align:center}.detail-actions{display:flex;gap:9px;margin:20px 0}.detail-actions .btn{flex:1}.tabs{display:flex;border-bottom:1px solid var(--line);gap:22px;margin:30px 0 15px}.tabs button{border:0;background:none;padding:10px 0;font-size:12px}.tabs button.active{border-bottom:2px solid var(--ink);font-weight:700}
+.overlay{position:fixed;inset:0;background:#17151266;z-index:50;display:flex;justify-content:flex-end}.drawer{height:100%;width:min(440px,100%);background:#fff;padding:22px;overflow:auto;box-shadow:var(--shadow)}.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px}.drawer-head h2{font-size:18px;margin:0}.icon-btn{border:0;background:#f4f2ee;border-radius:50%;width:32px;height:32px;font-size:18px}.cart-line{display:grid;grid-template-columns:76px 1fr auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.cart-line img{width:76px;height:82px;object-fit:cover;border-radius:6px;background:#f4f2ee}.cart-line h4{font-size:12px;margin:0 0 4px}.cart-line .muted{font-size:10px}.cart-line .price{font-size:12px}.cart-total{padding:16px 0}.total-line{display:flex;justify-content:space-between;margin:7px 0;font-size:12px}.total-line.grand{font-size:16px;font-weight:800;border-top:1px solid var(--line);padding-top:12px}.toast-stack{position:fixed;right:20px;top:20px;z-index:100;display:grid;gap:8px}.toast{background:#24221f;color:white;padding:12px 16px;border-radius:7px;box-shadow:var(--shadow);font-size:12px;animation:toastIn .25s ease}.toast.error{background:#a83f38}@keyframes toastIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}.modal-backdrop{position:fixed;inset:0;background:#17151277;z-index:60;display:grid;place-items:center;padding:18px}.modal{width:min(620px,100%);max-height:90vh;overflow:auto;background:white;border-radius:12px;padding:22px;box-shadow:var(--shadow)}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.modal-head h2{margin:0;font-size:19px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-group{display:grid;gap:5px}.form-group.full{grid-column:1/-1}.form-group label{font-size:11px;font-weight:700}.form-group input,.form-group select,.form-group textarea{width:100%}.checkout-layout{display:grid;grid-template-columns:1.3fr .7fr;gap:25px}.panel{border:1px solid var(--line);border-radius:9px;padding:18px;margin-bottom:14px}.panel h3{font-size:14px;margin:0 0 14px}.steps{display:flex;gap:7px;margin-bottom:18px}.step{font-size:10px;padding:7px 10px;border-radius:20px;background:#f2f0eb;color:#777}.step.active{background:var(--ink);color:white}.payment-option{border:1px solid var(--line);padding:12px;border-radius:7px;display:flex;align-items:center;gap:10px;margin:8px 0;cursor:pointer}.payment-option.selected{border-color:var(--ink);background:#faf9f6}.success-state{text-align:center;padding:35px 15px}.success-icon{width:62px;height:62px;border-radius:50%;background:#e8f1e7;color:#3e7748;display:grid;place-items:center;font-size:30px;margin:0 auto 15px}
+.admin-shell{display:grid;grid-template-columns:235px 1fr;min-height:calc(100vh - 30px);background:#f6f7f8}.admin-sidebar{background:#22211f;color:#fff;padding:22px 15px;display:flex;flex-direction:column}.admin-sidebar .logo{padding:0 12px 25px;font-size:18px}.admin-sidebar .logo-mark{background:#fff;color:#222}.admin-label{font-size:9px;color:#aaa69e;letter-spacing:.12em;text-transform:uppercase;padding:16px 12px 7px}.admin-nav button{width:100%;text-align:left;border:0;background:none;color:#c9c7c2;padding:10px 12px;border-radius:6px;font-size:12px;display:flex;gap:10px;align-items:center}.admin-nav button:hover,.admin-nav button.active{background:#3a3834;color:#fff}.admin-main{min-width:0}.admin-top{height:66px;background:white;border-bottom:1px solid #e9e9e7;display:flex;align-items:center;justify-content:space-between;padding:0 27px}.admin-top h2{font-size:16px;margin:0}.admin-content{padding:25px 27px;max-width:1500px;margin:auto}.admin-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.stat-card{background:#fff;border:1px solid #e9e9e7;border-radius:9px;padding:16px}.stat-card span{font-size:11px;color:#777}.stat-card strong{display:block;font-size:23px;margin:5px 0}.stat-card em{font-size:10px;color:var(--green);font-style:normal}.admin-columns{display:grid;grid-template-columns:1.3fr .7fr;gap:14px;margin-top:15px}.admin-panel{background:white;border:1px solid #e9e9e7;border-radius:9px;padding:17px;min-width:0}.admin-panel h3{font-size:13px;margin:0 0 14px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:11px}th{text-align:left;color:#777;font-weight:600;background:#fafafa}th,td{padding:11px 10px;border-bottom:1px solid #efefed}td strong{font-weight:700}.status{display:inline-flex;padding:4px 8px;border-radius:20px;background:#f1eee8;font-size:9px;font-weight:700}.status.paid,.status.delivered,.status.active{background:#e9f2e8;color:#47724a}.status.pending,.status.processing{background:#fff3db;color:#946a27}.status.cancelled,.status.failed{background:#f9e9e7;color:#a64b42}.admin-actions{display:flex;gap:6px}.admin-actions button{border:1px solid #e5e3de;background:white;border-radius:4px;padding:5px 7px;font-size:10px}.bar-chart{height:185px;display:flex;align-items:end;gap:10px;padding:15px 5px 0;border-bottom:1px solid var(--line)}.bar{flex:1;background:#d9c4a5;border-radius:4px 4px 0 0;min-width:8px;position:relative}.bar span{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);font-size:9px;color:#888}.bar:hover{background:var(--gold)}.product-admin-img{width:36px;height:36px;object-fit:cover;border-radius:5px;vertical-align:middle;margin-right:8px}.admin-mobile-toggle{display:none}
+@media(max-width:900px){.wrap{padding:0 20px}.topline{grid-template-columns:145px 1fr 160px;gap:14px}.head-actions{gap:12px}.categories{grid-template-columns:repeat(4,1fr);row-gap:18px}.product-grid{grid-template-columns:repeat(3,1fr)}.product-image{height:160px}.footer-grid{grid-template-columns:repeat(3,1fr)}.admin-shell{grid-template-columns:190px 1fr}.admin-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.wrap{padding:0 14px}.announcement{font-size:9px;gap:8px}.announcement span+span{padding-left:8px}.topline{height:64px;grid-template-columns:1fr auto;gap:8px}.logo{font-size:18px}.searchbox{grid-column:1/-1;grid-row:2;margin:0 0 10px;max-width:none;height:38px}.topline{height:112px;align-content:center}.head-actions{gap:9px}.head-action{font-size:9px}.head-action b{font-size:17px}.navrow{height:40px;gap:19px;font-size:11px}.navrow .category-trigger{display:none}.hero{min-height:260px;background-position:62% center}.hero-copy{padding:25px 20px;max-width:80%}.hero h1{font-size:29px}.hero p{font-size:11px}.trustline{gap:10px;flex-wrap:wrap;font-size:9px}.section-head h2{font-size:16px}.categories{gap:14px 7px}.cat-img{width:65px}.cat span:last-child{font-size:10px}.promo-grid{grid-template-columns:1fr}.promo{min-height:105px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.product-image{height:145px}.product-info{padding:8px}.product-name{font-size:10px}.benefits{grid-template-columns:repeat(2,1fr);padding:14px}.newsletter{flex-wrap:wrap;gap:10px;padding:14px}.newsletter img{width:65px;height:60px}.newsletter-copy{min-width:calc(100% - 85px)}.newsletter form{width:100%}.footer-grid{grid-template-columns:repeat(2,1fr);gap:18px}.footer-grid>div:first-child{grid-column:1/-1}.footer-bottom{flex-direction:column;gap:7px}.listing-layout{grid-template-columns:1fr}.filters{display:none}.detail-layout{grid-template-columns:1fr;gap:20px}.gallery{grid-template-columns:55px 1fr}.thumbs img{width:55px;height:55px}.detail-copy h1{font-size:23px}.checkout-layout{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.form-group.full{grid-column:auto}.admin-shell{display:block}.admin-sidebar{position:fixed;z-index:40;left:-250px;top:0;bottom:0;width:235px;transition:.25s}.admin-sidebar.open{left:0}.admin-top{padding:0 14px}.admin-mobile-toggle{display:inline-flex}.admin-content{padding:16px 12px}.admin-grid{grid-template-columns:repeat(2,1fr);gap:8px}.stat-card{padding:12px}.stat-card strong{font-size:18px}.admin-columns{grid-template-columns:1fr}.admin-top h2{font-size:14px}.page-title{align-items:flex-start;gap:10px;flex-direction:column}}
+
+
+/* V2 Additions: Drawers, Stepper, Variant Matrix, Timeline, Responsive */
+.mobile-drawer-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:900;display:none}
+.mobile-drawer-backdrop.open{display:block}
+.mobile-drawer{position:fixed;top:0;left:0;bottom:0;width:min(320px,86vw);background:#fff;z-index:901;transform:translateX(-100%);transition:transform .22s ease;display:flex;flex-direction:column;padding:20px;overflow-y:auto;box-shadow:0 20px 50px rgba(0,0,0,.2)}
+.mobile-drawer.open{transform:translateX(0)}
+.stepper{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;padding:12px;background:#faf8f5;border-radius:12px;border:1px solid #ece7df}
+.step-pill{font-size:12px;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid #e5dfd5;color:#64748b;font-weight:600}
+.step-pill.active{background:#18181b;color:#fff;border-color:#18181b}
+.step-pill.done{background:#ecfdf5;color:#065f46;border-color:#a7f3d0}
+.variant-group{margin:12px 0}
+.variant-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#64748b;margin-bottom:6px}
+.variant-pills{display:flex;flex-wrap:wrap;gap:8px}
+.v-pill{padding:7px 14px;border:1px solid #d6d3cd;border-radius:8px;background:#fff;cursor:pointer;font-size:13px;font-weight:500;transition:all .15s}
+.v-pill.active{border-color:#18181b;background:#18181b;color:#fff}
+.v-pill.disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed;background:#f5f5f4}
+.timeline{border-left:2px solid #e5dfd5;margin:12px 0 12px 10px;padding-left:18px}
+.timeline-item{position:relative;margin-bottom:14px}
+.timeline-item::before{content:'';position:absolute;left:-24px;top:4px;width:10px;height:10px;border-radius:50%;background:#b08d57;border:2px solid #fff;box-shadow:0 0 0 2px #e5dfd5}
+.demo-banner{background:#fef3c7;color:#92400e;border:1px solid #fde68a;padding:8px 14px;border-radius:8px;font-size:12px;font-weight:600;margin-bottom:12px}
+.badge-demo{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#fef3c7;color:#92400e}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:900px){
+  .desktop-only{display:none!important}
+  .mobile-only{display:inline-flex!important}
+}
+@media (min-width:901px){
+  .mobile-only{display:none!important}
+}
+
+</style>
+</head>
+<body>
+<div id="toasts" aria-live="polite"></div>
+<div id="mobileDrawerBackdrop" class="mobile-drawer-backdrop" onclick="closeMobileDrawer()"></div>
+<aside id="mobileDrawer" class="mobile-drawer" aria-label="Mobile Navigation"></aside>
+<div id="overlay" class="overlay" style="display:none" onclick="if(event.target===this)closeOverlay()"></div>
+<div id="app"></div>
+
+<script>
+// ================= NOVELLA POC V2: CORE STATE & DOMAIN LOGIC =================
+const STORAGE_KEY = 'novella_v2';
+const SCHEMA_VERSION = 2;
+
+const img = (seed) => `https://picsum.photos/seed/${encodeURIComponent(seed)}/600/600`;
+const fmtKES = (n) => 'KES ' + Math.round(Number(n || 0)).toLocaleString('en-KE');
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = (p='ID') => `${p}-${Math.random().toString(36).slice(2,7).toUpperCase()}`;
+const nowISO = () => new Date().toISOString();
+
+const ORDER_TRANSITIONS = {
+  'Pending Payment': ['Payment Confirmed', 'Payment Failed', 'Cancellation Requested', 'Cancelled'],
+  'Payment Failed': ['Pending Payment', 'Payment Confirmed', 'Cancelled'],
+  'Payment Confirmed': ['Order Confirmed', 'Cancellation Requested', 'Cancelled'],
+  'COD Accepted': ['Order Confirmed', 'Cancellation Requested', 'Cancelled'],
+  'Order Confirmed': ['Processing', 'Cancellation Requested', 'Cancelled'],
+  'Processing': ['Picking & Packing', 'Cancellation Requested'],
+  'Picking & Packing': ['Ready for Dispatch'],
+  'Ready for Dispatch': ['Shipped / Out for Delivery'],
+  'Shipped / Out for Delivery': ['Delivered', 'Delivery Failed'],
+  'Delivery Failed': ['Delivery Rescheduled', 'Cancelled'],
+  'Delivery Rescheduled': ['Shipped / Out for Delivery', 'Delivered'],
+  'Delivered': ['Completed', 'Return Requested'],
+  'Completed': ['Return Requested'],
+  'Cancellation Requested': ['Cancellation Approved', 'Cancellation Rejected'],
+  'Cancellation Approved': ['Cancelled'],
+  'Cancellation Rejected': ['Order Confirmed', 'Processing'],
+  'Return Requested': ['Return Approved', 'Return Rejected'],
+  'Return Approved': ['Refund Initiated', 'Exchange Requested'],
+  'Refund Initiated': ['Refund Completed'],
+  'Exchange Requested': ['Completed'],
+  'Cancelled': [],
+  'Return Rejected': ['Completed'],
+  'Refund Completed': []
+};
+
+function defaultSeed(scenario = 'normal') {
+  const categories = [
+    { id: 'cat-elec', name: 'Electronics', desc: 'Phones, audio, smart devices & accessories', image: img('elec'), active: true, order: 1, seoTitle: 'Electronics | Novella Kenya' },
+    { id: 'cat-fash', name: 'Fashion', desc: 'Contemporary apparel, footwear & bags', image: img('fash'), active: true, order: 2, seoTitle: 'Fashion | Novella Kenya' },
+    { id: 'cat-home', name: 'Home & Living', desc: 'Decor, kitchenware & bedding', image: img('home'), active: true, order: 3, seoTitle: 'Home & Living | Novella Kenya' },
+    { id: 'cat-beau', name: 'Beauty', desc: 'Skincare, haircare & fragrances', image: img('beau'), active: true, order: 4, seoTitle: 'Beauty | Novella Kenya' },
+    { id: 'cat-baby', name: 'Baby & Kids', desc: 'Essentials, toys & kids clothing', image: img('baby'), active: true, order: 5, seoTitle: 'Baby & Kids | Novella Kenya' },
+    { id: 'cat-spor', name: 'Sports', desc: 'Fitness gear & outdoor equipment', image: img('spor'), active: true, order: 6, seoTitle: 'Sports | Novella Kenya' },
+    { id: 'cat-book', name: 'Books', desc: 'Fiction, business & Kenyan authors', image: img('book'), active: true, order: 7, seoTitle: 'Books | Novella Kenya' },
+    { id: 'cat-groc', name: 'Groceries', desc: 'Specialty coffee, tea & pantry staples', image: img('groc'), active: true, order: 8, seoTitle: 'Groceries | Novella Kenya' }
+  ];
+
+  const baseProducts = [
+    ['p1', 'Novella Oversized Hoodie', 'Novella Studio', 'cat-fash', 3400, 4200, true, true, 'Heavyweight 400gsm cotton fleece hoodie tailored for Nairobi evenings.', { Material: '100% Cotton', Fit: 'Oversized' }, [
+      { sku: 'NV-HD-GRY-M', attrs: { Colour: 'Grey', Size: 'M' }, price: 3400, compareAt: 4200, physical: 12, reserved: 0, low: 3 },
+      { sku: 'NV-HD-GRY-L', attrs: { Colour: 'Grey', Size: 'L' }, price: 3400, compareAt: 4200, physical: 5, reserved: 1, low: 3 },
+      { sku: 'NV-HD-BLK-M', attrs: { Colour: 'Black', Size: 'M' }, price: 3400, compareAt: 4200, physical: 0, reserved: 0, low: 3 },
+      { sku: 'NV-HD-CRM-L', attrs: { Colour: 'Cream', Size: 'L' }, price: 3600, compareAt: 4200, physical: 8, reserved: 0, low: 3 }
+    ]],
+    ['p2', 'JBL Tune 720BT Wireless Headphones', 'JBL', 'cat-elec', 8900, 10500, true, true, 'Pure Bass wireless over-ear headphones with 76-hour battery life.', { Battery: '76 Hours', Connectivity: 'Bluetooth 5.3' }, [
+      { sku: 'JBL-720-BLK', attrs: { Colour: 'Black' }, price: 8900, compareAt: 10500, physical: 15, reserved: 0, low: 4 },
+      { sku: 'JBL-720-BLU', attrs: { Colour: 'Blue' }, price: 8900, compareAt: 10500, physical: 4, reserved: 0, low: 4 }
+    ]],
+    ['p3', 'Artisan Ceramic Pour-Over Set', 'Kilimani Home', 'cat-home', 2800, 3500, true, false, 'Hand-glazed stoneware dripper and carafe for Kenyan AA coffee.', { Capacity: '600ml', Material: 'Stoneware' }, [
+      { sku: 'KH-PO-SND', attrs: { Finish: 'Sand' }, price: 2800, compareAt: 3500, physical: 10, reserved: 0, low: 3 },
+      { sku: 'KH-PO-OBS', attrs: { Finish: 'Obsidian' }, price: 2950, compareAt: 3500, physical: 2, reserved: 0, low: 3 }
+    ]],
+    ['p4', 'Niacinamide 10% + Zinc Serum', 'The Ordinary', 'cat-beau', 1950, 2300, true, true, 'High-strength vitamin and mineral blemish formula (30ml).', { Volume: '30ml', SkinType: 'All' }, [
+      { sku: 'TO-NIA-30', attrs: { Size: '30ml' }, price: 1950, compareAt: 2300, physical: 24, reserved: 0, low: 5 }
+    ]],
+    ['p5', 'Savannah Linen Midi Dress', 'Novella Studio', 'cat-fash', 5200, 6500, true, true, 'Breathable Kenyan-tailored linen dress with side pockets.', { Fabric: '100% Linen', Care: 'Hand Wash' }, [
+      { sku: 'NV-LD-OLV-S', attrs: { Colour: 'Olive', Size: 'S' }, price: 5200, compareAt: 6500, physical: 6, reserved: 0, low: 2 },
+      { sku: 'NV-LD-OLV-M', attrs: { Colour: 'Olive', Size: 'M' }, price: 5200, compareAt: 6500, physical: 1, reserved: 0, low: 2 }
+    ]],
+    ['p6', 'Anker PowerCore 20,000mAh PD', 'Anker', 'cat-elec', 6400, 7200, false, true, 'Fast-charging USB-C power bank for phones and tablets.', { Capacity: '20000mAh', Output: '20W PD' }, [
+      { sku: 'ANK-PC20-BLK', attrs: { Colour: 'Black' }, price: 6400, compareAt: 7200, physical: 18, reserved: 0, low: 5 }
+    ]],
+    ['p7', 'Organic Cotton Baby Swaddle Trio', 'Little Rift', 'cat-baby', 2400, 2900, false, false, 'Ultra-soft muslin swaddles gentle on newborn skin.', { Pack: '3-Pack', Material: 'Organic Muslin' }, [
+      { sku: 'LR-SWD-3P', attrs: { Pattern: 'Safari' }, price: 2400, compareAt: 2900, physical: 14, reserved: 0, low: 4 }
+    ]],
+    ['p8', 'Pro Grip Yoga Mat (6mm)', 'Apex Fit', 'cat-spor', 3100, 3800, false, true, 'Non-slip TPE exercise mat with alignment lines.', { Thickness: '6mm', Material: 'TPE' }, [
+      { sku: 'AF-YM-CHR', attrs: { Colour: 'Charcoal' }, price: 3100, compareAt: 3800, physical: 9, reserved: 0, low: 3 }
+    ]],
+    ['p9', 'The River and the Source', 'East African Publishers', 'cat-book', 1100, 0, false, false, 'Classic Kenyan novel by Margaret Ogola.', { Format: 'Paperback', Pages: '292' }, [
+      { sku: 'BK-RVR-PB', attrs: { Edition: 'Paperback' }, price: 1100, compareAt: 0, physical: 20, reserved: 0, low: 5 }
+    ]],
+    ['p10', 'Nyeri AA Single-Origin Coffee (500g)', 'dormans', 'cat-groc', 1450, 1700, true, true, 'Medium-roast whole bean Kenyan AA coffee with blackcurrant notes.', { Weight: '500g', Roast: 'Medium' }, [
+      { sku: 'GR-NYR-500-WB', attrs: { Grind: 'Whole Bean' }, price: 1450, compareAt: 1700, physical: 25, reserved: 0, low: 5 },
+      { sku: 'GR-NYR-500-GR', attrs: { Grind: 'Ground' }, price: 1450, compareAt: 1700, physical: 12, reserved: 0, low: 5 }
+    ]]
+  ];
+
+  // Expand to 32 products deterministically
+  const products = baseProducts.map((b, i) => ({
+    id: b[0], name: b[1], brand: b[2], categoryId: b[3],
+    featured: b[6], bestSeller: b[7], active: true,
+    description: b[8], specs: b[9],
+    images: [img(b[0]), img(b[0] + '-2'), img(b[0] + '-3')],
+    variants: b[10],
+    createdAt: new Date(Date.now() - (30 - i) * 86400000).toISOString()
+  }));
+
+  for (let i = 11; i <= 32; i++) {
+    const cat = categories[(i - 1) % categories.length];
+    const price = 1200 + (i * 350) % 8500;
+    products.push({
+      id: `p${i}`,
+      name: `${cat.name.split(' ')[0]} Essential #${i}`,
+      brand: ['Novella Studio', 'Kilimani Home', 'Apex Fit', 'Anker'][i % 4],
+      categoryId: cat.id,
+      featured: i % 5 === 0,
+      bestSeller: i % 4 === 0,
+      active: true,
+      description: `Curated ${cat.name.toLowerCase()} item designed for everyday quality and value in Kenya.`,
+      specs: { Origin: 'Nairobi Curated', Warranty: '6 Months' },
+      images: [img(`p${i}`), img(`p${i}-b`)],
+      variants: [
+        { sku: `NV-P${i}-STD`, attrs: { Edition: 'Standard' }, price, compareAt: price + 500, physical: i === 12 ? 1 : 10 + (i % 8), reserved: 0, low: 3 }
+      ],
+      createdAt: new Date(Date.now() - (32 - i) * 43200000).toISOString()
+    });
+  }
+
+  if (scenario === 'low_stock') {
+    products[0].variants[0].physical = 1;
+    products[0].variants[1].physical = 1;
+  }
+
+  const customers = [
+    { id: 'cust-1', name: 'Amina Wanjiku', email: 'amina@example.co.ke', phone: '0712345678', password: 'demo123', status: 'Active', loyaltyPoints: 420, storeCredit: 500, addresses: [
+      { id: 'addr-1', label: 'Home', recipient: 'Amina Wanjiku', phone: '0712345678', county: 'Nairobi', city: 'Nairobi', area: 'Kilimani', street: 'Argwings Kodhek Rd, Apt 4B', directions: 'Opposite Yaya Centre', isDefault: true }
+    ], notes: 'VIP repeat customer' },
+    { id: 'cust-2', name: 'Brian Ochieng', email: 'brian@example.co.ke', phone: '0722987654', password: 'demo123', status: 'Active', loyaltyPoints: 150, storeCredit: 0, addresses: [
+      { id: 'addr-2', label: 'Office', recipient: 'Brian Ochieng', phone: '0722987654', county: 'Nairobi', city: 'Nairobi', area: 'Westlands', street: 'Waiyaki Way, Delta Corner', directions: 'Reception 3rd floor', isDefault: true }
+    ], notes: '' },
+    { id: 'cust-3', name: 'Faith Mutua', email: 'faith@example.co.ke', phone: '0733456789', password: 'demo123', status: 'Active', loyaltyPoints: 80, storeCredit: 0, addresses: [
+      { id: 'addr-3', label: 'Home', recipient: 'Faith Mutua', phone: '0733456789', county: 'Mombasa', city: 'Mombasa', area: 'Nyali', street: 'Links Road', directions: 'Near Nyali Cinemax', isDefault: true }
+    ], notes: '' }
+  ];
+
+  const orders = [
+    {
+      id: 'NV-1001', customerId: 'cust-1', contact: { name: 'Amina Wanjiku', email: 'amina@example.co.ke', phone: '0712345678' },
+      items: [{ productId: 'p1', sku: 'NV-HD-GRY-M', name: 'Novella Oversized Hoodie', variantLabel: 'Grey / M', unitPrice: 3400, qty: 1, discountAllocated: 0 }],
+      subtotal: 3400, discount: 0, deliveryFee: 300, tax: 0, total: 3700,
+      deliveryMethod: 'Standard Delivery', deliveryZone: 'Nairobi CBD & Environs',
+      addressSnapshot: customers[0].addresses[0],
+      status: 'Delivered',
+      statusHistory: [
+        { status: 'Pending Payment', at: '2026-11-20T09:00:00Z', note: 'Order placed' },
+        { status: 'Payment Confirmed', at: '2026-11-20T09:02:00Z', note: 'Simulated M-Pesa confirmed' },
+        { status: 'Delivered', at: '2026-11-22T14:30:00Z', note: 'Signed by Amina' }
+      ],
+      trackingRef: 'TRK-NV-1001', podNote: 'Delivered to security desk', customerNote: '', internalNote: ''
+    },
+    {
+      id: 'NV-1002', customerId: 'cust-2', contact: { name: 'Brian Ochieng', email: 'brian@example.co.ke', phone: '0722987654' },
+      items: [{ productId: 'p2', sku: 'JBL-720-BLK', name: 'JBL Tune 720BT Wireless Headphones', variantLabel: 'Black', unitPrice: 8900, qty: 1, discountAllocated: 890 }],
+      subtotal: 8900, discount: 890, deliveryFee: 0, tax: 0, total: 8010,
+      deliveryMethod: 'Express Delivery', deliveryZone: 'Nairobi CBD & Environs',
+      addressSnapshot: customers[1].addresses[0],
+      status: 'Processing',
+      statusHistory: [
+        { status: 'Pending Payment', at: '2026-12-01T10:00:00Z', note: 'Order placed' },
+        { status: 'Payment Confirmed', at: '2026-12-01T10:01:00Z', note: 'Simulated Card payment' },
+        { status: 'Processing', at: '2026-12-02T08:00:00Z', note: 'In warehouse queue' }
+      ],
+      trackingRef: 'TRK-NV-1002', podNote: '', customerNote: 'Call on arrival', internalNote: ''
+    }
+  ];
+
+  const payments = [
+    { id: 'PAY-9001', orderId: 'NV-1001', method: 'M-Pesa STK (Demo)', amount: 3700, currency: 'KES', reference: 'MPESA-DEMO-1001', status: 'DEMO_SUCCESS', financialState: 'PAID', createdAt: '2026-11-20T09:02:00Z', updatedAt: '2026-11-20T09:02:00Z', idempotencyKey: 'idem-1001', refunds: [] },
+    { id: 'PAY-9002', orderId: 'NV-1002', method: 'Card (Demo)', amount: 8010, currency: 'KES', reference: 'CARD-DEMO-1002', status: 'DEMO_SUCCESS', financialState: 'PAID', createdAt: '2026-12-01T10:01:00Z', updatedAt: '2026-12-01T10:01:00Z', idempotencyKey: 'idem-1002', refunds: [] }
+  ];
+
+  const coupons = [
+    { code: 'NOVELLA10', type: 'percent', value: 10, minOrder: 2000, startDate: '2026-01-01', endDate: '2027-12-31', maxUsage: 100, perCustomerLimit: 2, usedCount: 1, active: true, categoryId: '' },
+    { code: 'KARIBU500', type: 'fixed', value: 500, minOrder: 3000, startDate: '2026-01-01', endDate: '2027-12-31', maxUsage: 50, perCustomerLimit: 1, usedCount: 0, active: true, categoryId: '' },
+    { code: 'EXPIRED20', type: 'percent', value: 20, minOrder: 1000, startDate: '2025-01-01', endDate: '2025-12-31', maxUsage: 10, perCustomerLimit: 1, usedCount: 0, active: false, categoryId: '' }
+  ];
+
+  const zones = [
+    { id: 'z1', name: 'Nairobi CBD & Environs', county: 'Nairobi', fee: 300, expressFee: 600, eta: '1–2 business days', active: true },
+    { id: 'z2', name: 'Mombasa & Coast', county: 'Mombasa', fee: 550, expressFee: 950, eta: '2–4 business days', active: true },
+    { id: 'z3', name: 'Kisumu & Western', county: 'Kisumu', fee: 550, expressFee: 950, eta: '2–4 business days', active: true },
+    { id: 'z4', name: 'Store Pickup (Kilimani Hub)', county: 'Nairobi', fee: 0, expressFee: 0, eta: 'Ready in 4 hours', active: true }
+  ];
+
+  const campaigns = [
+    { id: 'camp-1', name: 'Nairobi Edit — Up to 20% Off', desc: 'Curated essentials for the season.', banner: img('camp1'), startDate: '2026-01-01', endDate: '2027-01-01', active: true, categoryId: 'cat-fash', position: 'hero' },
+    { id: 'camp-2', name: 'Tech & Audio Week', desc: 'Upgrade your everyday sound and power.', banner: img('camp2'), startDate: '2026-01-01', endDate: '2027-01-01', active: true, categoryId: 'cat-elec', position: 'strip' }
+  ];
+
+  const returns = [
+    { id: 'RET-501', orderId: 'NV-1001', customerId: 'cust-1', sku: 'NV-HD-GRY-M', qty: 1, reason: 'Size too large', notes: 'Would like to exchange or refund', status: 'Requested', inspection: '', refundAmount: 0, createdAt: '2026-11-25T11:00:00Z' }
+  ];
+
+  const tickets = [
+    { id: 'TKT-301', customerId: 'cust-2', orderId: 'NV-1002', subject: 'Delivery timing inquiry', status: 'Open', messages: [{ from: 'Customer', text: 'Can this arrive before 3pm?', at: '2026-12-02T09:15:00Z' }], createdAt: '2026-12-02T09:15:00Z' }
+  ];
+
+  const reviews = [
+    { id: 'REV-1', productId: 'p1', customerId: 'cust-1', customerName: 'Amina Wanjiku', rating: 5, text: 'Heavyweight fabric, feels very premium!', verified: true, createdAt: '2026-11-23T10:00:00Z' },
+    { id: 'REV-2', productId: 'p2', customerId: 'cust-2', customerName: 'Brian Ochieng', rating: 5, text: 'Battery lasts forever. Great value.', verified: true, createdAt: '2026-12-02T12:00:00Z' }
+  ];
+
+  return {
+    version: SCHEMA_VERSION,
+    settings: {
+      storeName: 'Novella',
+      currency: 'KES',
+      freeDeliveryThreshold: 5000,
+      taxRate: 0, // 0% or 16% configurable
+      lowStockDefault: 3,
+      verifiedReviewsOnly: false,
+      supportEmail: 'care@novella.demo.co.ke',
+      supportPhone: '+254 700 000 000',
+      returnWindowDays: 14
+    },
+    categories,
+    products,
+    customers,
+    orders,
+    payments,
+    stockMovements: [
+      { id: 'MOV-1', sku: 'NV-HD-GRY-M', type: 'Initial Stock', qtyChange: 12, prevQty: 0, newQty: 12, reference: 'SEED', reason: 'Initial catalog seed', timestamp: '2026-11-01T08:00:00Z', actor: 'System' }
+    ],
+    coupons,
+    zones,
+    campaigns,
+    returns,
+    tickets,
+    reviews,
+    newsletter: [{ email: 'amina@example.co.ke', subscribedAt: '2026-11-10T08:00:00Z', active: true }],
+    notifications: [
+      { id: 'NTF-1', channel: 'Email (Simulated)', recipient: 'amina@example.co.ke', event: 'Order Delivered', message: 'Your order NV-1001 has been delivered.', at: '2026-11-22T14:30:00Z' }
+    ],
+    auditLog: [
+      { id: 'LOG-1', actor: 'System', action: 'Seed Initialized', detail: `Scenario: ${scenario}`, at: nowISO() }
+    ],
+    // Session state
+    session: {
+      customerId: null,
+      adminRole: null, // 'Store Admin' | 'Operations' | null
+      cart: [],
+      savedForLater: [],
+      wishlist: [],
+      recentlyViewed: [],
+      recentSearches: [],
+      appliedCoupon: null,
+      deliveryZoneId: 'z1',
+      deliveryMethod: 'Standard Delivery',
+      checkoutStep: 1,
+      checkoutDraft: {}
+    }
+  };
+}
+
+let state;
+function loadState() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (raw && raw.version === SCHEMA_VERSION) {
+      state = raw;
+      return;
+    }
+  } catch (e) {}
+  state = defaultSeed('normal');
+  saveState();
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {
+    toast('Storage limit reached. Some changes may not persist.', true);
+  }
+}
+
+function resetDemo(scenario = 'normal') {
+  state = defaultSeed(scenario);
+  saveState();
+  toast(`Demo reset to "${scenario}" baseline.`);
+  route('home');
+}
+
+function audit(actor, action, detail) {
+  state.auditLog.unshift({ id: uid('LOG'), actor, action, detail, at: nowISO() });
+  if (state.auditLog.length > 200) state.auditLog.length = 200;
+}
+
+function notify(channel, recipient, event, message) {
+  state.notifications.unshift({ id: uid('NTF'), channel: `${channel} (Simulated)`, recipient, event, message, at: nowISO() });
+}
+
+// ================= DOMAIN HELPERS =================
+function findVariant(sku) {
+  for (const p of state.products) {
+    const v = p.variants.find(x => x.sku === sku);
+    if (v) return { product: p, variant: v };
+  }
+  return null;
+}
+
+function availableQty(v) {
+  return Math.max(0, (v.physical || 0) - (v.reserved || 0));
+}
+
+function recordStockMovement(sku, type, qtyChange, reference, reason, actor = 'Admin') {
+  const found = findVariant(sku);
+  if (!found) return false;
+  const v = found.variant;
+  const prev = v.physical;
+  v.physical = Math.max(0, prev + qtyChange);
+  state.stockMovements.unshift({
+    id: uid('MOV'), sku, type, qtyChange, prevQty: prev, newQty: v.physical,
+    reference, reason, timestamp: nowISO(), actor
+  });
+  return true;
+}
+
+function reserveStock(sku, qty, reference) {
+  const found = findVariant(sku);
+  if (!found || availableQty(found.variant) < qty) return false;
+  found.variant.reserved = (found.variant.reserved || 0) + qty;
+  state.stockMovements.unshift({
+    id: uid('MOV'), sku, type: 'Order Reservation', qtyChange: 0,
+    prevQty: found.variant.physical, newQty: found.variant.physical,
+    reference, reason: `Reserved ${qty} unit(s)`, timestamp: nowISO(), actor: 'Checkout'
+  });
+  return true;
+}
+
+function releaseStock(sku, qty, reference) {
+  const found = findVariant(sku);
+  if (!found) return;
+  found.variant.reserved = Math.max(0, (found.variant.reserved || 0) - qty);
+  state.stockMovements.unshift({
+    id: uid('MOV'), sku, type: 'Cancellation Release', qtyChange: 0,
+    prevQty: found.variant.physical, newQty: found.variant.physical,
+    reference, reason: `Released ${qty} reserved unit(s)`, timestamp: nowISO(), actor: 'System'
+  });
+}
+
+function commitReservedStock(sku, qty, reference) {
+  const found = findVariant(sku);
+  if (!found) return;
+  found.variant.reserved = Math.max(0, (found.variant.reserved || 0) - qty);
+  recordStockMovement(sku, 'Sale Deduction', -qty, reference, `Fulfilled ${qty} unit(s)`, 'System');
+}
+
+function validateCoupon(code, subtotal) {
+  if (!code) return { valid: false, reason: 'No code' };
+  const c = state.coupons.find(x => x.code.toUpperCase() === code.trim().toUpperCase());
+  if (!c) return { valid: false, reason: 'Coupon not found' };
+  if (!c.active) return { valid: false, reason: 'Coupon is inactive' };
+  const today = new Date().toISOString().slice(0, 10);
+  if (c.startDate && today < c.startDate) return { valid: false, reason: 'Coupon not yet active' };
+  if (c.endDate && today > c.endDate) return { valid: false, reason: 'Coupon has expired' };
+  if (c.maxUsage && c.usedCount >= c.maxUsage) return { valid: false, reason: 'Coupon usage limit reached' };
+  if (subtotal < (c.minOrder || 0)) return { valid: false, reason: `Minimum order ${fmtKES(c.minOrder)} required` };
+  return { valid: true, coupon: c };
+}
+
+function calcCartTotals() {
+  const subtotal = state.session.cart.reduce((s, item) => s + item.unitPrice * item.qty, 0);
+  let discount = 0;
+  if (state.session.appliedCoupon) {
+    const res = validateCoupon(state.session.appliedCoupon, subtotal);
+    if (res.valid) {
+      const c = res.coupon;
+      discount = c.type === 'percent' ? Math.round(subtotal * c.value / 100) : Math.round(c.value);
+      discount = Math.min(discount, subtotal);
+    }
+  }
+  const zone = state.zones.find(z => z.id === state.session.deliveryZoneId && z.active) || state.zones[0];
+  let deliveryFee = 0;
+  if (state.session.deliveryMethod === 'Store Pickup') {
+    deliveryFee = 0;
+  } else if (state.session.deliveryMethod === 'Express Delivery') {
+    deliveryFee = zone ? zone.expressFee : 600;
+  } else {
+    const threshold = Number(state.settings.freeDeliveryThreshold ?? 5000);
+    deliveryFee = subtotal >= threshold ? 0 : (zone ? zone.fee : 300);
+  }
+  const taxable = Math.max(0, subtotal - discount);
+  const tax = Math.round(taxable * (Number(state.settings.taxRate || 0) / 100));
+  const total = Math.max(0, taxable + deliveryFee + tax);
+  return { subtotal, discount, deliveryFee, tax, total, zone };
+}
+
+function dedupeCustomer({ name, email, phone }) {
+  const normEmail = (email || '').trim().toLowerCase();
+  const normPhone = (phone || '').replace(/\s+/g, '');
+  let c = state.customers.find(x => (normEmail && x.email.toLowerCase() === normEmail) || (normPhone && x.phone === normPhone));
+  if (!c) {
+    c = { id: uid('CUST'), name: name || 'Guest Customer', email: normEmail, phone: normPhone, password: '', status: 'Active', loyaltyPoints: 0, storeCredit: 0, addresses: [], notes: 'Created via checkout' };
+    state.customers.push(c);
+  }
+  return c;
+}
+
+loadState();
+
+// ================= NOVELLA POC V2: STOREFRONT, CART & CHECKOUT =================
+let ui = {
+  view: 'home',
+  params: {},
+  filters: { cat: '', brand: '', maxPrice: 20000, inStock: false, minRating: 0, sort: 'featured', q: '', page: 1 },
+  selectedSku: null,
+  adminTab: 'overview',
+  pendingOrderId: null
+};
+
+function toast(msg, isErr = false) {
+  const el = document.createElement('div');
+  el.className = 'toast' + (isErr ? ' error' : '');
+  el.textContent = msg;
+  document.getElementById('toasts').append(el);
+  setTimeout(() => el.remove(), 3400);
+}
+
+function closeOverlay() { document.getElementById('overlay').style.display = 'none'; }
+function openOverlay(html) {
+  const ov = document.getElementById('overlay');
+  ov.innerHTML = `<div class="modal" role="dialog" aria-modal="true" style="max-width:720px;width:94vw;max-height:90vh;overflow-y:auto;background:#fff;padding:24px;border-radius:16px">${html}</div>`;
+  ov.style.display = 'flex';
+}
+
+function openMobileDrawer() {
+  const d = document.getElementById('mobileDrawer');
+  d.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+      <strong>${esc(state.settings.storeName)} Menu</strong>
+      <button class="btn btn-sm" onclick="closeMobileDrawer()">✕</button>
+    </div>
+    <nav style="display:flex;flex-direction:column;gap:10px">
+      <a href="#" onclick="closeMobileDrawer();route('home')">Home</a>
+      <a href="#" onclick="closeMobileDrawer();route('listing')">Shop All</a>
+      <a href="#" onclick="closeMobileDrawer();route('track')">Track Order</a>
+      <a href="#" onclick="closeMobileDrawer();route('wishlist')">Wishlist (${state.session.wishlist.length})</a>
+      <a href="#" onclick="closeMobileDrawer();route('account')">Account</a>
+      <a href="#" onclick="closeMobileDrawer();route('info',{page:'help'})">Help & Support</a>
+      <hr>
+      <button class="btn btn-sm" onclick="closeMobileDrawer();enterAdmin('Store Admin')">Admin Workspace</button>
+    </nav>`;
+  d.classList.add('open');
+  document.getElementById('mobileDrawerBackdrop').classList.add('open');
+}
+function closeMobileDrawer() {
+  document.getElementById('mobileDrawer').classList.remove('open');
+  document.getElementById('mobileDrawerBackdrop').classList.remove('open');
+}
+
+function route(view, params = {}) {
+  ui.view = view;
+  ui.params = params;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  renderApp();
+}
+
+function currentCustomer() {
+  return state.session.customerId ? state.customers.find(c => c.id === state.session.customerId) : null;
+}
+
+function renderHeader() {
+  const cartCount = state.session.cart.reduce((s, x) => s + x.qty, 0);
+  const cust = currentCustomer();
+  return `
+  <div class="demo-banner" style="margin:0;border-radius:0;text-align:center">
+    DEMO POC V2 — Simulated Kenya Retail Store (${esc(state.settings.currency)}) • Free delivery over ${fmtKES(state.settings.freeDeliveryThreshold)} • No real payments or orders
+    <button class="btn btn-sm" style="margin-left:10px" onclick="resetDemo('normal')">Reset Demo</button>
+    <button class="btn btn-sm" onclick="enterAdmin('Store Admin')">Admin Portal</button>
+  </div>
+  <header class="site-header" style="background:#fff;border-bottom:1px solid #ece7df;padding:12px 20px;position:sticky;top:0;z-index:100">
+    <div style="max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:12px">
+        <button class="btn btn-sm mobile-only" aria-label="Open menu" onclick="openMobileDrawer()">☰</button>
+        <a href="#" onclick="route('home')" style="font-size:22px;font-weight:800;letter-spacing:.08em;color:#18181b;text-decoration:none">${esc(state.settings.storeName.toUpperCase())}</a>
+      </div>
+      <nav class="desktop-only" style="display:flex;gap:18px;font-size:14px;font-weight:500">
+        <a href="#" onclick="route('home')">Home</a>
+        <a href="#" onclick="ui.filters.cat='';route('listing')">Shop</a>
+        <a href="#" onclick="route('track')">Track Order</a>
+        <a href="#" onclick="route('info',{page:'about'})">About</a>
+        <a href="#" onclick="route('info',{page:'contact'})">Contact</a>
+        <a href="#" onclick="route('info',{page:'help'})">Help</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:8px">
+        <input type="search" id="globalSearch" placeholder="Search name, SKU, brand..." value="${esc(ui.filters.q)}"
+          onkeydown="if(event.key==='Enter'){ui.filters.q=this.value;addSearchHistory(this.value);route('listing')}"
+          style="padding:7px 12px;border:1px solid #d6d3cd;border-radius:999px;font-size:13px;width:180px">
+        <button class="btn btn-sm" onclick="route('wishlist')" title="Wishlist">♡ ${state.session.wishlist.length}</button>
+        <button class="btn btn-sm" onclick="route('account')">${cust ? esc(cust.name.split(' ')[0]) : 'Account'}</button>
+        <button class="btn btn-sm btn-primary" onclick="openCart()">Cart (${cartCount})</button>
+      </div>
+    </div>
+  </header>`;
+}
+
+function renderFooter() {
+  return `
+  <footer style="background:#18181b;color:#e5e7eb;padding:40px 20px;margin-top:60px">
+    <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px">
+      <div>
+        <h3 style="color:#fff;margin-bottom:8px">${esc(state.settings.storeName)}</h3>
+        <p style="font-size:13px;color:#9ca3af">Single-store curated retail POC for Kenya. All payments, notifications, and deliveries are simulated.</p>
+      </div>
+      <div>
+        <h4 style="color:#fff;margin-bottom:8px">Customer Care</h4>
+        <div style="display:flex;flex-direction:column;gap:6px;font-size:13px">
+          <a href="#" style="color:#d1d5db" onclick="route('info',{page:'help'})">Help Centre & FAQ</a>
+          <a href="#" style="color:#d1d5db" onclick="route('track')">Order Tracking</a>
+          <a href="#" style="color:#d1d5db" onclick="route('info',{page:'shipping'})">Shipping Policy</a>
+          <a href="#" style="color:#d1d5db" onclick="route('info',{page:'returns'})">Returns Policy</a>
+        </div>
+      </div>
+      <div>
+        <h4 style="color:#fff;margin-bottom:8px">Company</h4>
+        <div style="display:flex;flex-direction:column;gap:6px;font-size:13px">
+          <a href="#" style="color:#d1d5db" onclick="route('info',{page:'about'})">About Novella</a>
+          <a href="#" style="color:#d1d5db" onclick="route('info',{page:'contact'})">Contact Us</a>
+          <a href="#" style="color:#d1d5db" onclick="route('info',{page:'privacy'})">Privacy Policy</a>
+          <a href="#" style="color:#d1d5db" onclick="route('info',{page:'terms'})">Terms & Conditions</a>
+        </div>
+      </div>
+      <div>
+        <h4 style="color:#fff;margin-bottom:8px">Newsletter</h4>
+        <div style="display:flex;gap:6px">
+          <input id="nlEmail" type="email" placeholder="you@example.co.ke" style="padding:8px;border-radius:6px;border:none;flex:1;font-size:13px">
+          <button class="btn btn-sm btn-primary" onclick="subscribeNewsletter()">Join</button>
+        </div>
+      </div>
+    </div>
+  </footer>`;
+}
+
+function addSearchHistory(q) {
+  q = (q || '').trim();
+  if (!q) return;
+  state.session.recentSearches = [q, ...state.session.recentSearches.filter(x => x !== q)].slice(0, 6);
+  saveState();
+}
+
+function subscribeNewsletter() {
+  const email = (document.getElementById('nlEmail')?.value || '').trim().toLowerCase();
+  if (!email.includes('@')) return toast('Enter a valid email', true);
+  if (state.newsletter.some(n => n.email === email && n.active)) return toast('Already subscribed');
+  state.newsletter.push({ email, subscribedAt: nowISO(), active: true });
+  saveState();
+  toast('Subscribed to Novella updates (Demo)');
+}
+
+function productCardHTML(p) {
+  const v = p.variants[0];
+  const totalAvail = p.variants.reduce((s, x) => s + availableQty(x), 0);
+  const revs = state.reviews.filter(r => r.productId === p.id);
+  const avg = revs.length ? (revs.reduce((s, r) => s + r.rating, 0) / revs.length).toFixed(1) : 'New';
+  const wished = state.session.wishlist.includes(p.id);
+  return `
+  <article class="card" style="background:#fff;border:1px solid #ece7df;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
+    <div style="position:relative;aspect-ratio:1;background:#f5f5f4;cursor:pointer" onclick="openProduct('${p.id}')">
+      <img src="${esc(p.images[0])}" alt="${esc(p.name)}" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+      ${v.compareAt > v.price ? `<span class="badge-demo" style="position:absolute;top:10px;left:10px">-${Math.round((1-v.price/v.compareAt)*100)}%</span>` : ''}
+      <button onclick="event.stopPropagation();toggleWishlist('${p.id}')" aria-label="Wishlist" style="position:absolute;top:10px;right:10px;background:#fff;border:none;border-radius:999px;width:32px;height:32px;cursor:pointer">${wished ? '♥' : '♡'}</button>
+    </div>
+    <div style="padding:14px;flex:1;display:flex;flex-direction:column;gap:6px">
+      <div style="font-size:11px;color:#64748b;text-transform:uppercase">${esc(p.brand)}</div>
+      <h3 style="font-size:15px;margin:0;cursor:pointer" onclick="openProduct('${p.id}')">${esc(p.name)}</h3>
+      <div style="font-size:12px;color:#64748b">★ ${avg} (${revs.length}) • ${totalAvail > 0 ? `${totalAvail} in stock` : '<span style="color:#dc2626">Out of stock</span>'}</div>
+      <div style="margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding-top:8px">
+        <div>
+          <strong>${fmtKES(v.price)}</strong>
+          ${v.compareAt > v.price ? `<span style="font-size:12px;color:#9ca3af;text-decoration:line-through;margin-left:4px">${fmtKES(v.compareAt)}</span>` : ''}
+        </div>
+        <button class="btn btn-sm btn-primary" ${totalAvail <= 0 ? 'disabled' : ''} onclick="openProduct('${p.id}')">Select</button>
+      </div>
+    </div>
+  </article>`;
+}
+
+function renderHome() {
+  const activeCats = state.categories.filter(c => c.active).sort((a, b) => a.order - b.order);
+  const activeProds = state.products.filter(p => p.active);
+  const featured = activeProds.filter(p => p.featured).slice(0, 4);
+  const bestSellers = activeProds.filter(p => p.bestSeller).slice(0, 4);
+  const heroCamp = state.campaigns.find(c => c.active && c.position === 'hero');
+
+  return `
+  <main style="max-width:1280px;margin:0 auto;padding:24px 20px">
+    <section style="background:linear-gradient(120deg,#18181b,#3f3f46);color:#fff;border-radius:18px;padding:42px 32px;margin-bottom:32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px">
+      <div style="max-width:560px">
+        <span class="badge-demo" style="margin-bottom:10px">NOVELLA KENYA • SINGLE-STORE POC V2</span>
+        <h1 style="font-size:clamp(28px,4vw,42px);margin:8px 0 12px">${heroCamp ? esc(heroCamp.name) : 'Curated Everyday Essentials'}</h1>
+        <p style="color:#d4d4d8;margin-bottom:20px">${heroCamp ? esc(heroCamp.desc) : 'Discover fashion, tech, home & beauty delivered across Kenya.'}</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-primary" onclick="ui.filters.cat='';route('listing')">Shop Catalogue</button>
+          <button class="btn" style="background:#fff;color:#18181b" onclick="route('track')">Track Order</button>
+        </div>
+      </div>
+    </section>
+
+    <section style="margin-bottom:36px">
+      <h2 style="margin-bottom:14px">Shop by Category</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px">
+        ${activeCats.map(c => `
+          <div onclick="ui.filters.cat='${c.id}';route('listing')" style="background:#fff;border:1px solid #ece7df;border-radius:12px;padding:12px;text-align:center;cursor:pointer">
+            <img src="${esc(c.image)}" alt="${esc(c.name)}" style="width:64px;height:64px;border-radius:999px;object-fit:cover;margin-bottom:8px">
+            <div style="font-size:13px;font-weight:600">${esc(c.name)}</div>
+          </div>`).join('')}
+      </div>
+    </section>
+
+    <section style="margin-bottom:36px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <h2>Featured Products</h2>
+        <a href="#" onclick="route('listing')">View all →</a>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px">
+        ${featured.map(productCardHTML).join('')}
+      </div>
+    </section>
+
+    <section>
+      <h2 style="margin-bottom:14px">Best Sellers</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px">
+        ${bestSellers.map(productCardHTML).join('')}
+      </div>
+    </section>
+  </main>`;
+}
+
+function renderListing() {
+  const f = ui.filters;
+  let items = state.products.filter(p => p.active);
+  if (f.cat) items = items.filter(p => p.categoryId === f.cat);
+  if (f.brand) items = items.filter(p => p.brand === f.brand);
+  if (f.inStock) items = items.filter(p => p.variants.some(v => availableQty(v) > 0));
+  if (f.q) {
+    const q = f.q.toLowerCase();
+    items = items.filter(p =>
+      p.name.toLowerCase().includes(q) ||
+      p.brand.toLowerCase().includes(q) ||
+      p.description.toLowerCase().includes(q) ||
+      p.variants.some(v => v.sku.toLowerCase().includes(q))
+    );
+  }
+  items = items.filter(p => p.variants[0].price <= f.maxPrice);
+
+  if (f.sort === 'price_asc') items.sort((a, b) => a.variants[0].price - b.variants[0].price);
+  else if (f.sort === 'price_desc') items.sort((a, b) => b.variants[0].price - a.variants[0].price);
+  else if (f.sort === 'newest') items.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+
+  const brands = [...new Set(state.products.map(p => p.brand))];
+  const filterControls = `
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div>
+        <div class="variant-label">Category</div>
+        <select onchange="ui.filters.cat=this.value;renderApp()" style="width:100%;padding:8px;border:1px solid #d6d3cd;border-radius:8px">
+          <option value="">All Categories</option>
+          ${state.categories.filter(c => c.active).map(c => `<option value="${c.id}" ${f.cat===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}
+        </select>
+      </div>
+      <div>
+        <div class="variant-label">Brand</div>
+        <select onchange="ui.filters.brand=this.value;renderApp()" style="width:100%;padding:8px;border:1px solid #d6d3cd;border-radius:8px">
+          <option value="">All Brands</option>
+          ${brands.map(b => `<option value="${esc(b)}" ${f.brand===b?'selected':''}>${esc(b)}</option>`).join('')}
+        </select>
+      </div>
+      <div>
+        <div class="variant-label">Max Price: ${fmtKES(f.maxPrice)}</div>
+        <input type="range" min="1000" max="20000" step="500" value="${f.maxPrice}" onchange="ui.filters.maxPrice=Number(this.value);renderApp()" style="width:100%">
+      </div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px">
+        <input type="checkbox" ${f.inStock?'checked':''} onchange="ui.filters.inStock=this.checked;renderApp()"> In stock only
+      </label>
+      <button class="btn btn-sm" onclick="ui.filters={cat:'',brand:'',maxPrice:20000,inStock:false,minRating:0,sort:'featured',q:'',page:1};renderApp()">Clear All Filters</button>
+    </div>`;
+
+  return `
+  <main style="max-width:1280px;margin:0 auto;padding:24px 20px">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px">
+      <div>
+        <h1 style="margin:0">Shop Catalogue</h1>
+        <p style="margin:4px 0 0;color:#64748b;font-size:13px">${items.length} product(s) found ${f.q ? `for "${esc(f.q)}"` : ''}</p>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="btn btn-sm mobile-only" onclick="openOverlay('<h3>Filters</h3>'+${JSON.stringify(filterControls)})">Filters</button>
+        <select onchange="ui.filters.sort=this.value;renderApp()" style="padding:8px;border:1px solid #d6d3cd;border-radius:8px;font-size:13px">
+          <option value="featured" ${f.sort==='featured'?'selected':''}>Sort: Featured</option>
+          <option value="newest" ${f.sort==='newest'?'selected':''}>Sort: Newest</option>
+          <option value="price_asc" ${f.sort==='price_asc'?'selected':''}>Price: Low to High</option>
+          <option value="price_desc" ${f.sort==='price_desc'?'selected':''}>Price: High to Low</option>
+        </select>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:240px 1fr;gap:24px;align-items:start">
+      <aside class="desktop-only" style="background:#fff;border:1px solid #ece7df;border-radius:14px;padding:18px">${filterControls}</aside>
+      <div>
+        ${items.length ? `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px">${items.map(productCardHTML).join('')}</div>`
+        : `<div style="background:#fff;padding:40px;text-align:center;border-radius:14px;border:1px solid #ece7df"><h3>No products match your filters</h3><button class="btn btn-primary" onclick="ui.filters.q='';ui.filters.cat='';renderApp()">Reset Filters</button></div>`}
+      </div>
+    </div>
+  </main>`;
+}
+
+function openProduct(id) {
+  const p = state.products.find(x => x.id === id);
+  if (!p) return;
+  ui.selectedSku = p.variants[0]?.sku || null;
+  state.session.recentlyViewed = [id, ...state.session.recentlyViewed.filter(x => x !== id)].slice(0, 6);
+  saveState();
+  route('product', { id });
+}
+
+function renderProductDetail() {
+  const p = state.products.find(x => x.id === ui.params.id);
+  if (!p) return `<main style="padding:40px;text-align:center">Product not found</main>`;
+  const v = p.variants.find(x => x.sku === ui.selectedSku) || p.variants[0];
+  const avail = availableQty(v);
+  const revs = state.reviews.filter(r => r.productId === p.id);
+  const cat = state.categories.find(c => c.id === p.categoryId);
+
+  return `
+  <main style="max-width:1100px;margin:0 auto;padding:24px 20px">
+    <div style="font-size:13px;color:#64748b;margin-bottom:16px">
+      <a href="#" onclick="route('home')">Home</a> / <a href="#" onclick="ui.filters.cat='${p.categoryId}';route('listing')">${esc(cat?.name||'Shop')}</a> / ${esc(p.name)}
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;background:#fff;padding:24px;border-radius:16px;border:1px solid #ece7df">
+      <div>
+        <img src="${esc(p.images[0])}" alt="${esc(p.name)}" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px">
+      </div>
+      <div>
+        <div style="font-size:12px;color:#64748b;text-transform:uppercase">${esc(p.brand)} • SKU: ${esc(v.sku)}</div>
+        <h1 style="margin:6px 0 10px">${esc(p.name)}</h1>
+        <div style="font-size:24px;font-weight:800;margin-bottom:12px">
+          ${fmtKES(v.price)}
+          ${v.compareAt > v.price ? `<span style="font-size:15px;color:#9ca3af;text-decoration:line-through;margin-left:8px">${fmtKES(v.compareAt)}</span>` : ''}
+        </div>
+        <p style="color:#4b5563;line-height:1.6">${esc(p.description)}</p>
+
+        <div class="variant-group">
+          <div class="variant-label">Select Variant</div>
+          <div class="variant-pills">
+            ${p.variants.map(opt => {
+              const label = Object.values(opt.attrs).join(' / ');
+              const optAvail = availableQty(opt);
+              return `<button class="v-pill ${opt.sku===v.sku?'active':''} ${optAvail<=0?'disabled':''}"
+                ${optAvail<=0?'disabled':''}
+                onclick="ui.selectedSku='${opt.sku}';renderApp()">${esc(label)} (${optAvail})</button>`;
+            }).join('')}
+          </div>
+        </div>
+
+        <div style="margin:16px 0;font-size:13px;font-weight:600;color:${avail>0?'#065f46':'#dc2626'}">
+          ${avail > 0 ? `In Stock: ${avail} available (${v.reserved} reserved)` : 'Out of Stock'}
+        </div>
+
+        <div style="display:flex;gap:10px;align-items:center;margin-bottom:20px">
+          <input id="pdpQty" type="number" min="1" max="${Math.max(1,avail)}" value="1" style="width:70px;padding:10px;border:1px solid #d6d3cd;border-radius:8px">
+          <button class="btn btn-primary" ${avail<=0?'disabled':''} onclick="addToCart('${p.id}','${v.sku}',Number(document.getElementById('pdpQty').value||1))">Add to Cart</button>
+          <button class="btn" onclick="toggleWishlist('${p.id}')">${state.session.wishlist.includes(p.id)?'♥ Saved':'♡ Wishlist'}</button>
+        </div>
+
+        <div style="border-top:1px solid #ece7df;padding-top:14px;font-size:13px;color:#4b5563">
+          <strong>Delivery:</strong> 1–4 business days across Kenya. Free over ${fmtKES(state.settings.freeDeliveryThreshold)}.<br>
+          <strong>Returns:</strong> ${state.settings.returnWindowDays}-day return window (Demo policy).
+        </div>
+      </div>
+    </div>
+
+    <section style="margin-top:28px;background:#fff;padding:24px;border-radius:16px;border:1px solid #ece7df">
+      <h3>Customer Reviews (${revs.length})</h3>
+      ${revs.map(r => `<div style="border-bottom:1px solid #f3f4f6;padding:10px 0"><strong>${esc(r.customerName)}</strong> • ${'★'.repeat(r.rating)} ${r.verified?'<span class="badge-demo">Verified Purchase</span>':''}<p style="margin:4px 0 0;font-size:14px">${esc(r.text)}</p></div>`).join('') || '<p style="color:#64748b">No reviews yet.</p>'}
+      <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">
+        <select id="revRating" style="padding:8px;border:1px solid #d6d3cd;border-radius:8px"><option value="5">5 ★</option><option value="4">4 ★</option><option value="3">3 ★</option><option value="2">2 ★</option><option value="1">1 ★</option></select>
+        <input id="revText" placeholder="Write your review..." style="flex:1;min-width:200px;padding:8px;border:1px solid #d6d3cd;border-radius:8px">
+        <button class="btn btn-primary btn-sm" onclick="submitReview('${p.id}')">Submit Review</button>
+      </div>
+    </section>
+  </main>`;
+}
+
+function submitReview(productId) {
+  const cust = currentCustomer();
+  if (!cust) return toast('Please sign in to submit a review', true);
+  const text = (document.getElementById('revText')?.value || '').trim();
+  const rating = Number(document.getElementById('revRating')?.value || 5);
+  if (!text) return toast('Enter review text', true);
+  const hasBought = state.orders.some(o => o.customerId === cust.id && o.items.some(i => i.productId === productId));
+  if (state.settings.verifiedReviewsOnly && !hasBought) return toast('Verified purchase required to review this item', true);
+  if (state.reviews.some(r => r.productId === productId && r.customerId === cust.id)) return toast('You already reviewed this product', true);
+  state.reviews.unshift({ id: uid('REV'), productId, customerId: cust.id, customerName: cust.name, rating, text, verified: hasBought, createdAt: nowISO() });
+  saveState();
+  toast('Review submitted');
+  renderApp();
+}
+
+function toggleWishlist(productId) {
+  const idx = state.session.wishlist.indexOf(productId);
+  if (idx >= 0) state.session.wishlist.splice(idx, 1);
+  else state.session.wishlist.push(productId);
+  saveState();
+  renderApp();
+}
+
+function addToCart(productId, sku, qty = 1) {
+  const found = findVariant(sku);
+  if (!found || !found.product.active) return toast('Product unavailable', true);
+  const avail = availableQty(found.variant);
+  const existing = state.session.cart.find(x => x.sku === sku);
+  const newQty = (existing ? existing.qty : 0) + qty;
+  if (newQty > avail) return toast(`Only ${avail} unit(s) available`, true);
+  if (existing) existing.qty = newQty;
+  else state.session.cart.push({
+    productId, sku, name: found.product.name,
+    variantLabel: Object.values(found.variant.attrs).join(' / '),
+    unitPrice: found.variant.price, qty, image: found.product.images[0]
+  });
+  saveState();
+  toast('Added to cart');
+  renderApp();
+}
+
+function openCart() {
+  const t = calcCartTotals();
+  openOverlay(`
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+      <h2 style="margin:0">Shopping Cart</h2>
+      <button class="btn btn-sm" onclick="closeOverlay()">✕</button>
+    </div>
+    ${state.session.cart.length === 0 ? '<p style="color:#64748b">Your cart is empty.</p>' : `
+      <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:16px">
+        ${state.session.cart.map(item => `
+          <div style="display:flex;gap:12px;align-items:center;border-bottom:1px solid #f3f4f6;padding-bottom:10px">
+            <img src="${esc(item.image)}" style="width:56px;height:56px;border-radius:8px;object-fit:cover">
+            <div style="flex:1">
+              <div style="font-weight:600;font-size:14px">${esc(item.name)}</div>
+              <div style="font-size:12px;color:#64748b">${esc(item.variantLabel)} • ${fmtKES(item.unitPrice)}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px">
+              <button class="btn btn-sm" onclick="updateCartQty('${item.sku}',-1)">-</button>
+              <span>${item.qty}</span>
+              <button class="btn btn-sm" onclick="updateCartQty('${item.sku}',1)">+</button>
+              <button class="btn btn-sm" onclick="removeCartItem('${item.sku}')">🗑</button>
+            </div>
+          </div>`).join('')}
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:16px">
+        <input id="cartCoupon" placeholder="Coupon code (e.g. NOVELLA10)" value="${esc(state.session.appliedCoupon||'')}" style="flex:1;padding:8px;border:1px solid #d6d3cd;border-radius:8px">
+        <button class="btn btn-sm" onclick="applyCartCoupon()">Apply</button>
+      </div>
+      <div style="background:#faf8f5;padding:14px;border-radius:10px;font-size:14px;margin-bottom:16px">
+        <div style="display:flex;justify-content:space-between"><span>Subtotal</span><strong>${fmtKES(t.subtotal)}</strong></div>
+        <div style="display:flex;justify-content:space-between"><span>Discount</span><strong>-${fmtKES(t.discount)}</strong></div>
+        <div style="display:flex;justify-content:space-between"><span>Est. Delivery</span><strong>${t.deliveryFee===0?'FREE':fmtKES(t.deliveryFee)}</strong></div>
+        <div style="display:flex;justify-content:space-between;border-top:1px solid #e5dfd5;margin-top:8px;padding-top:8px;font-size:16px"><span>Total</span><strong>${fmtKES(t.total)}</strong></div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px">
+        <button class="btn" onclick="closeOverlay()">Continue Shopping</button>
+        <button class="btn btn-primary" onclick="closeOverlay();state.session.checkoutStep=1;route('checkout')">Proceed to Checkout</button>
+      </div>
+    `}
+  `);
+}
+
+function updateCartQty(sku, delta) {
+  const item = state.session.cart.find(x => x.sku === sku);
+  if (!item) return;
+  const found = findVariant(sku);
+  const avail = found ? availableQty(found.variant) : 0;
+  const next = item.qty + delta;
+  if (next <= 0) return removeCartItem(sku);
+  if (next > avail) return toast(`Only ${avail} available`, true);
+  item.qty = next;
+  saveState();
+  openCart();
+  renderApp();
+}
+
+function removeCartItem(sku) {
+  state.session.cart = state.session.cart.filter(x => x.sku !== sku);
+  saveState();
+  openCart();
+  renderApp();
+}
+
+function applyCartCoupon() {
+  const code = (document.getElementById('cartCoupon')?.value || '').trim();
+  const sub = state.session.cart.reduce((s, x) => s + x.unitPrice * x.qty, 0);
+  const res = validateCoupon(code, sub);
+  if (!res.valid) return toast(res.reason, true);
+  state.session.appliedCoupon = res.coupon.code;
+  saveState();
+  toast(`Coupon ${res.coupon.code} applied`);
+  openCart();
+}
+
+function renderCheckout() {
+  if (!state.session.cart.length && state.session.checkoutStep < 6) {
+    return `<main style="max-width:800px;margin:40px auto;padding:24px;background:#fff;border-radius:16px;text-align:center"><h2>Your cart is empty</h2><button class="btn btn-primary" onclick="route('listing')">Shop Now</button></main>`;
+  }
+  const step = state.session.checkoutStep || 1;
+  const cust = currentCustomer();
+  const d = state.session.checkoutDraft;
+  const t = calcCartTotals();
+  const steps = ['1. Contact', '2. Address', '3. Delivery', '4. Payment', '5. Review', '6. Confirmation'];
+
+  let body = '';
+  if (step === 1) {
+    body = `
+      <h3>Contact Information</h3>
+      <div style="display:grid;gap:12px;max-width:460px">
+        <input id="ckName" placeholder="Full Name" value="${esc(d.name || cust?.name || '')}" style="padding:10px;border:1px solid #d6d3cd;border-radius:8px">
+        <input id="ckEmail" type="email" placeholder="Email" value="${esc(d.email || cust?.email || '')}" style="padding:10px;border:1px solid #d6d3cd;border-radius:8px">
+        <input id="ckPhone" placeholder="Phone (e.g. 0712345678)" value="${esc(d.phone || cust?.phone || '')}" style="padding:10px;border:1px solid #d6d3cd;border-radius:8px">
+        <button class="btn btn-primary" onclick="saveCheckoutStep1()">Continue to Address</button>
+      </div>`;
+  } else if (step === 2) {
+    body = `
+      <h3>Delivery Address</h3>
+      <div style="display:grid;gap:12px;max-width:460px">
+        <select id="ckZone" onchange="state.session.deliveryZoneId=this.value;saveState()" style="padding:10px;border:1px solid #d6d3cd;border-radius:8px">
+          ${state.zones.filter(z => z.active).map(z => `<option value="${z.id}" ${state.session.deliveryZoneId===z.id?'selected':''}>${esc(z.name)} (${fmtKES(z.fee)})</option>`).join('')}
+        </select>
+        <input id="ckArea" placeholder="Area / Estate (e.g. Kilimani)" value="${esc(d.area || cust?.addresses?.[0]?.area || '')}" style="padding:10px;border:1px solid #d6d3cd;border-radius:8px">
+        <input id="ckStreet" placeholder="Street / Building" value="${esc(d.street || cust?.addresses?.[0]?.street || '')}" style="padding:10px;border:1px solid #d6d3cd;border-radius:8px">
+        <div style="display:flex;gap:8px">
+          <button class="btn" onclick="state.session.checkoutStep=1;renderApp()">Back</button>
+          <button class="btn btn-primary" onclick="saveCheckoutStep2()">Continue to Delivery</button>
+        </div>
+      </div>`;
+  } else if (step === 3) {
+    body = `
+      <h3>Delivery Method</h3>
+      <div style="display:grid;gap:10px;max-width:460px">
+        ${['Standard Delivery', 'Express Delivery', 'Store Pickup'].map(m => `
+          <label style="display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #d6d3cd;border-radius:10px;cursor:pointer">
+            <input type="radio" name="delMethod" ${state.session.deliveryMethod===m?'checked':''} onchange="state.session.deliveryMethod='${m}';saveState();renderApp()">
+            <span><strong>${m}</strong></span>
+          </label>`).join('')}
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button class="btn" onclick="state.session.checkoutStep=2;renderApp()">Back</button>
+          <button class="btn btn-primary" onclick="state.session.checkoutStep=4;renderApp()">Continue to Payment</button>
+        </div>
+      </div>`;
+  } else if (step === 4) {
+    body = `
+      <h3>Payment Method (Simulated)</h3>
+      <div class="demo-banner">Simulated Payment — No real money or M-Pesa charges occur.</div>
+      <div style="display:grid;gap:10px;max-width:460px">
+        ${['M-Pesa STK (Demo)', 'Card (Demo)', 'Cash on Delivery'].map(pm => `
+          <label style="display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #d6d3cd;border-radius:10px;cursor:pointer">
+            <input type="radio" name="payMethod" ${(d.paymentMethod||'M-Pesa STK (Demo)')===pm?'checked':''} onchange="state.session.checkoutDraft.paymentMethod='${pm}';saveState()">
+            <span><strong>${pm}</strong></span>
+          </label>`).join('')}
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button class="btn" onclick="state.session.checkoutStep=3;renderApp()">Back</button>
+          <button class="btn btn-primary" onclick="state.session.checkoutStep=5;renderApp()">Review Order</button>
+        </div>
+      </div>`;
+  } else if (step === 5) {
+    body = `
+      <h3>Order Review</h3>
+      <p><strong>Contact:</strong> ${esc(d.name)} (${esc(d.phone)}, ${esc(d.email)})</p>
+      <p><strong>Delivery:</strong> ${esc(state.session.deliveryMethod)} — ${esc(d.area)}, ${esc(d.street)}</p>
+      <p><strong>Payment:</strong> ${esc(d.paymentMethod || 'M-Pesa STK (Demo)')}</p>
+      <p><strong>Total Payable:</strong> <span style="font-size:18px;font-weight:800">${fmtKES(t.total)}</span></p>
+      <div style="display:flex;gap:8px;margin-top:16px">
+        <button class="btn" onclick="state.session.checkoutStep=4;renderApp()">Back</button>
+        <button class="btn btn-primary" onclick="placeOrderV2()">Place Order & Simulate Payment</button>
+      </div>`;
+  } else if (step === 6) {
+    const ord = state.orders.find(o => o.id === ui.pendingOrderId);
+    const pay = state.payments.find(p => p.orderId === ord?.id);
+    body = ord ? `
+      <h3>Order ${esc(ord.id)} — ${esc(ord.status)}</h3>
+      <p>Payment Status: <span class="badge-demo">${esc(pay?.status || 'COD_PENDING')}</span> (${esc(pay?.financialState || 'PENDING')})</p>
+      ${pay && pay.status === 'DEMO_PENDING' ? `
+        <div style="background:#faf8f5;padding:16px;border-radius:12px;border:1px solid #e5dfd5;margin:14px 0">
+          <strong>Simulated M-Pesa STK Push sent to ${esc(ord.contact.phone)}</strong>
+          <p style="font-size:13px;color:#64748b">Choose the simulated outcome:</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-primary btn-sm" onclick="resolveDemoPayment('${pay.id}','SUCCESS')">Simulate Success</button>
+            <button class="btn btn-sm" onclick="resolveDemoPayment('${pay.id}','FAILED')">Simulate Failure</button>
+          </div>
+        </div>` : ''}
+      ${pay && pay.status === 'DEMO_FAILED' ? `<button class="btn btn-primary btn-sm" onclick="resolveDemoPayment('${pay.id}','RETRY')">Retry Simulated Payment</button>` : ''}
+      <div style="margin-top:16px;display:flex;gap:8px">
+        <button class="btn" onclick="route('track')">Track Order</button>
+        <button class="btn btn-primary" onclick="route('home')">Back to Store</button>
+      </div>` : '<p>Order not found.</p>';
+  }
+
+  return `
+  <main style="max-width:960px;margin:0 auto;padding:24px 20px">
+    <div class="stepper">${steps.map((s, idx) => `<span class="step-pill ${step===idx+1?'active':(step>idx+1?'done':'')}">${s}</span>`).join('')}</div>
+    <div style="background:#fff;padding:24px;border-radius:16px;border:1px solid #ece7df">${body}</div>
+  </main>`;
+}
+
+function saveCheckoutStep1() {
+  const name = document.getElementById('ckName').value.trim();
+  const email = document.getElementById('ckEmail').value.trim();
+  const phone = document.getElementById('ckPhone').value.trim();
+  if (!name || !email || !phone) return toast('All contact fields are required', true);
+  Object.assign(state.session.checkoutDraft, { name, email, phone });
+  state.session.checkoutStep = 2;
+  saveState();
+  renderApp();
+}
+
+function saveCheckoutStep2() {
+  const area = document.getElementById('ckArea').value.trim();
+  const street = document.getElementById('ckStreet').value.trim();
+  if (!area || !street) return toast('Area and street are required', true);
+  Object.assign(state.session.checkoutDraft, { area, street });
+  state.session.checkoutStep = 3;
+  saveState();
+  renderApp();
+}
+
+function placeOrderV2() {
+  for (const item of state.session.cart) {
+    const f = findVariant(item.sku);
+    if (!f || !f.product.active || availableQty(f.variant) < item.qty) {
+      return toast(`${item.name} is no longer available in requested quantity`, true);
+    }
+  }
+  const t = calcCartTotals();
+  const d = state.session.checkoutDraft;
+  const cust = dedupeCustomer({ name: d.name, email: d.email, phone: d.phone });
+  const orderId = uid('NV');
+  for (const item of state.session.cart) {
+    reserveStock(item.sku, item.qty, orderId);
+  }
+  const method = d.paymentMethod || 'M-Pesa STK (Demo)';
+  const isCOD = method === 'Cash on Delivery';
+  const order = {
+    id: orderId, customerId: cust.id,
+    contact: { name: d.name, email: d.email, phone: d.phone },
+    items: state.session.cart.map(x => ({ ...x, discountAllocated: 0 })),
+    subtotal: t.subtotal, discount: t.discount, deliveryFee: t.deliveryFee, tax: t.tax, total: t.total,
+    deliveryMethod: state.session.deliveryMethod, deliveryZone: t.zone?.name || 'Nairobi',
+    addressSnapshot: { area: d.area, street: d.street, zone: t.zone?.name },
+    status: isCOD ? 'COD Accepted' : 'Pending Payment',
+    statusHistory: [{ status: isCOD ? 'COD Accepted' : 'Pending Payment', at: nowISO(), note: 'Order placed via POC V2' }],
+    trackingRef: `TRK-${orderId}`, podNote: '', customerNote: '', internalNote: ''
+  };
+  state.orders.unshift(order);
+
+  const pay = {
+    id: uid('PAY'), orderId, method, amount: t.total, currency: 'KES',
+    reference: `DEMO-${orderId}`,
+    status: isCOD ? 'PENDING' : 'DEMO_PENDING',
+    financialState: 'PENDING',
+    createdAt: nowISO(), updatedAt: nowISO(),
+    idempotencyKey: `idem-${orderId}`, refunds: []
+  };
+  state.payments.unshift(pay);
+  if (state.session.appliedCoupon) {
+    const c = state.coupons.find(x => x.code === state.session.appliedCoupon);
+    if (c) c.usedCount = (c.usedCount || 0) + 1;
+  }
+  state.session.cart = [];
+  state.session.appliedCoupon = null;
+  state.session.checkoutStep = 6;
+  ui.pendingOrderId = orderId;
+  notify('Email', d.email, 'Order Placed', `Order ${orderId} received (${fmtKES(t.total)}).`);
+  audit(cust.name, 'Order Placed', `${orderId} (${fmtKES(t.total)})`);
+  saveState();
+  renderApp();
+}
+
+function resolveDemoPayment(payId, outcome) {
+  const pay = state.payments.find(p => p.id === payId);
+  const ord = state.orders.find(o => o.id === pay?.orderId);
+  if (!pay || !ord) return;
+  if (outcome === 'SUCCESS') {
+    pay.status = 'DEMO_SUCCESS';
+    pay.financialState = 'PAID';
+    ord.status = 'Payment Confirmed';
+    ord.statusHistory.push({ status: 'Payment Confirmed', at: nowISO(), note: `Simulated ${pay.method} success` });
+    toast('Simulated payment succeeded!');
+  } else if (outcome === 'FAILED') {
+    pay.status = 'DEMO_FAILED';
+    pay.financialState = 'FAILED';
+    ord.status = 'Payment Failed';
+    ord.statusHistory.push({ status: 'Payment Failed', at: nowISO(), note: 'Simulated payment failed' });
+    toast('Simulated payment failed', true);
+  } else if (outcome === 'RETRY') {
+    pay.status = 'DEMO_PENDING';
+    pay.financialState = 'PENDING';
+    ord.status = 'Pending Payment';
+    ord.statusHistory.push({ status: 'Pending Payment', at: nowISO(), note: 'Payment retry initiated' });
+  }
+  pay.updatedAt = nowISO();
+  saveState();
+  renderApp();
+}
+
+function renderWishlist() {
+  const items = state.products.filter(p => state.session.wishlist.includes(p.id));
+  return `<main style="max-width:1280px;margin:0 auto;padding:24px 20px"><h1>Wishlist (${items.length})</h1>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px">${items.map(productCardHTML).join('') || '<p>No saved items yet.</p>'}</div></main>`;
+}
+
+function renderTrack() {
+  return `<main style="max-width:720px;margin:24px auto;padding:24px;background:#fff;border-radius:16px;border:1px solid #ece7df">
+    <h1>Track Your Order</h1>
+    <p style="font-size:13px;color:#64748b">Enter your Order ID and the email or phone used at checkout.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
+      <input id="trkId" placeholder="Order ID (e.g. NV-1001)" style="flex:1;padding:10px;border:1px solid #d6d3cd;border-radius:8px">
+      <input id="trkVerify" placeholder="Email or Phone" style="flex:1;padding:10px;border:1px solid #d6d3cd;border-radius:8px">
+      <button class="btn btn-primary" onclick="lookupTrack()">Track</button>
+    </div>
+    <div id="trkResult"></div>
+  </main>`;
+}
+
+function lookupTrack() {
+  const id = (document.getElementById('trkId')?.value || '').trim().toUpperCase();
+  const ver = (document.getElementById('trkVerify')?.value || '').trim().toLowerCase();
+  const o = state.orders.find(x => x.id.toUpperCase() === id && (x.contact.email.toLowerCase() === ver || x.contact.phone === ver));
+  const box = document.getElementById('trkResult');
+  if (!o) { box.innerHTML = '<p style="color:#dc2626">No matching order found. Check your Order ID and verification contact.</p>'; return; }
+  box.innerHTML = `
+    <h3>Order ${esc(o.id)} — ${esc(o.status)}</h3>
+    <p>Total: <strong>${fmtKES(o.total)}</strong> • Tracking Ref: ${esc(o.trackingRef)}</p>
+    <div class="timeline">${o.statusHistory.map(h => `<div class="timeline-item"><strong>${esc(h.status)}</strong> <span style="font-size:12px;color:#64748b">${h.at.slice(0,16).replace('T',' ')}</span><div style="font-size:13px">${esc(h.note||'')}</div></div>`).join('')}</div>`;
+}
+
+function renderAccount() {
+  const cust = currentCustomer();
+  if (!cust) {
+    return `<main style="max-width:460px;margin:40px auto;padding:24px;background:#fff;border-radius:16px;border:1px solid #ece7df">
+      <h2>Customer Sign In (Demo)</h2>
+      <input id="lgEmail" placeholder="Email (e.g. amina@example.co.ke)" style="width:100%;padding:10px;border:1px solid #d6d3cd;border-radius:8px;margin-bottom:10px">
+      <input id="lgPass" type="password" placeholder="Password (demo123)" style="width:100%;padding:10px;border:1px solid #d6d3cd;border-radius:8px;margin-bottom:12px">
+      <button class="btn btn-primary" style="width:100%" onclick="loginDemo()">Sign In</button>
+      <div style="margin-top:14px;font-size:12px;color:#64748b">
+        Quick Demo Login:
+        <button class="btn btn-sm" onclick="quickLogin('cust-1')">Amina (Delivered)</button>
+        <button class="btn btn-sm" onclick="quickLogin('cust-2')">Brian (Processing)</button>
+      </div>
+    </main>`;
+  }
+  const myOrders = state.orders.filter(o => o.customerId === cust.id);
+  return `<main style="max-width:1000px;margin:24px auto;padding:24px;background:#fff;border-radius:16px;border:1px solid #ece7df">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+      <div><h1 style="margin:0">Welcome, ${esc(cust.name)}</h1><span class="badge-demo">Demo Loyalty: ${cust.loyaltyPoints} pts • Store Credit: ${fmtKES(cust.storeCredit)}</span></div>
+      <button class="btn btn-sm" onclick="state.session.customerId=null;saveState();route('home')">Sign Out</button>
+    </div>
+    <h3>Order History (${myOrders.length})</h3>
+    <div class="table-wrap"><table style="width:100%;border-collapse:collapse;font-size:14px">
+      <thead><tr style="text-align:left;border-bottom:1px solid #ece7df"><th>Order</th><th>Date</th><th>Status</th><th>Total</th><th>Action</th></tr></thead>
+      <tbody>${myOrders.map(o => `<tr style="border-bottom:1px solid #f3f4f6">
+        <td style="padding:10px 4px"><strong>${esc(o.id)}</strong></td>
+        <td>${o.statusHistory[0]?.at.slice(0,10)}</td>
+        <td>${esc(o.status)}</td>
+        <td>${fmtKES(o.total)}</td>
+        <td>${o.status==='Delivered'?`<button class="btn btn-sm" onclick="requestReturn('${o.id}')">Request Return</button>`:''}</td>
+      </tr>`).join('')}</tbody>
+    </table></div>
+  </main>`;
+}
+
+function quickLogin(id) { state.session.customerId = id; saveState(); toast('Signed in'); renderApp(); }
+function loginDemo() {
+  const e = document.getElementById('lgEmail').value.trim().toLowerCase();
+  const c = state.customers.find(x => x.email.toLowerCase() === e);
+  if (!c) return toast('Invalid demo credentials', true);
+  quickLogin(c.id);
+}
+
+function requestReturn(orderId) {
+  const o = state.orders.find(x => x.id === orderId);
+  if (!o) return;
+  state.returns.unshift({ id: uid('RET'), orderId, customerId: o.customerId, sku: o.items[0].sku, qty: 1, reason: 'Customer requested return', notes: 'Submitted from account', status: 'Requested', inspection: '', refundAmount: 0, createdAt: nowISO() });
+  o.status = 'Return Requested';
+  o.statusHistory.push({ status: 'Return Requested', at: nowISO(), note: 'Customer submitted return' });
+  saveState();
+  toast('Return request submitted');
+  renderApp();
+}
+
+function renderInfoPage() {
+  const p = ui.params.page || 'about';
+  const titles = { about: 'About Novella', contact: 'Contact Us', help: 'Help Centre & FAQ', shipping: 'Shipping Policy', returns: 'Returns Policy', privacy: 'Privacy Policy', terms: 'Terms & Conditions' };
+  return `<main style="max-width:820px;margin:24px auto;padding:28px;background:#fff;border-radius:16px;border:1px solid #ece7df">
+    <span class="badge-demo">DEMO POLICY CONTENT</span>
+    <h1>${titles[p] || 'Information'}</h1>
+    <p style="line-height:1.7;color:#4b5563">This is a demonstration policy page for Novella POC V2 (Kenya, KES). Support contact: ${esc(state.settings.supportEmail)} • ${esc(state.settings.supportPhone)}.</p>
+    ${p === 'contact' ? `
+      <div style="margin-top:20px;display:grid;gap:10px;max-width:420px">
+        <input id="supSubj" placeholder="Subject" style="padding:10px;border:1px solid #d6d3cd;border-radius:8px">
+        <textarea id="supMsg" placeholder="How can we help?" style="padding:10px;border:1px solid #d6d3cd;border-radius:8px"></textarea>
+        <button class="btn btn-primary" onclick="submitTicket()">Submit Support Ticket</button>
+      </div>` : ''}
+  </main>`;
+}
+
+function submitTicket() {
+  const subject = document.getElementById('supSubj').value.trim();
+  const text = document.getElementById('supMsg').value.trim();
+  if (!subject || !text) return toast('Enter subject and message', true);
+  state.tickets.unshift({ id: uid('TKT'), customerId: state.session.customerId || 'Guest', orderId: '', subject, status: 'Open', messages: [{ from: 'Customer', text, at: nowISO() }], createdAt: nowISO() });
+  saveState();
+  toast('Support ticket created (Demo)');
+}
+
+// ================= NOVELLA POC V2: ADMIN WORKSPACE & APP SHELL =================
+function enterAdmin(role = 'Store Admin') {
+  state.session.adminRole = role;
+  saveState();
+  route('admin');
+}
+
+function exitAdmin() {
+  state.session.adminRole = null;
+  saveState();
+  route('home');
+}
+
+function renderAdmin() {
+  if (!state.session.adminRole) {
+    return `<main style="max-width:420px;margin:60px auto;padding:24px;background:#fff;border-radius:16px;text-align:center">
+      <h2>Protected Admin Workspace</h2>
+      <p style="font-size:13px;color:#64748b">Select a demo role to enter:</p>
+      <div style="display:flex;gap:8px;justify-content:center">
+        <button class="btn btn-primary" onclick="enterAdmin('Store Admin')">Store Admin</button>
+        <button class="btn" onclick="enterAdmin('Operations')">Operations</button>
+      </div>
+    </main>`;
+  }
+
+  const tabs = [
+    ['overview', 'Overview'], ['products', 'Products'], ['categories', 'Categories'],
+    ['inventory', 'Inventory'], ['orders', 'Orders'], ['returns', 'Returns'],
+    ['customers', 'Customers'], ['payments', 'Payments'], ['promotions', 'Promotions'],
+    ['delivery', 'Delivery'], ['reviews', 'Reviews'], ['support', 'Support'],
+    ['reports', 'Reports'], ['settings', 'Settings'], ['audit', 'Activity Log']
+  ];
+
+  return `
+  <div style="display:grid;grid-template-columns:220px 1fr;min-height:100vh">
+    <aside style="background:#18181b;color:#e5e7eb;padding:20px;display:flex;flex-direction:column;gap:6px">
+      <div style="font-weight:800;font-size:16px;margin-bottom:10px;color:#fff">NOVELLA ADMIN</div>
+      <div style="font-size:11px;color:#9ca3af;margin-bottom:12px">Role: ${esc(state.session.adminRole)}</div>
+      ${tabs.map(([id, label]) => `
+        <button onclick="ui.adminTab='${id}';renderApp()" style="text-align:left;padding:8px 12px;border-radius:8px;border:none;cursor:pointer;font-size:13px;background:${ui.adminTab===id?'#b08d57':'transparent'};color:${ui.adminTab===id?'#18181b':'#d1d5db'};font-weight:${ui.adminTab===id?'700':'500'}">${label}</button>
+      `).join('')}
+      <hr style="border-color:#27272a;margin:12px 0">
+      <button class="btn btn-sm" onclick="exitAdmin()">← Back to Storefront</button>
+    </aside>
+    <main style="padding:24px;background:#faf8f5;overflow-x:auto">
+      ${renderAdminTab()}
+    </main>
+  </div>`;
+}
+
+function renderAdminTab() {
+  const tab = ui.adminTab;
+  if (tab === 'overview') {
+    const paidDemo = state.payments.filter(p => p.financialState === 'PAID').reduce((s, p) => s + p.amount, 0);
+    const codPending = state.payments.filter(p => p.method === 'Cash on Delivery' && p.financialState === 'PENDING').reduce((s, p) => s + p.amount, 0);
+    const lowStockCount = state.products.flatMap(p => p.variants).filter(v => availableQty(v) <= v.low).length;
+    const pendingReturns = state.returns.filter(r => r.status === 'Requested').length;
+
+    return `
+      <h1 style="margin-top:0">Store Overview (Derived from Demo Records)</h1>
+      <div class="demo-banner">All metrics below are calculated live from state.orders, state.payments, and state.products.</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:24px">
+        <div style="background:#fff;padding:16px;border-radius:12px;border:1px solid #ece7df"><div style="font-size:12px;color:#64748b">Total Orders</div><strong style="font-size:24px">${state.orders.length}</strong></div>
+        <div style="background:#fff;padding:16px;border-radius:12px;border:1px solid #ece7df"><div style="font-size:12px;color:#64748b">Paid Demo Value</div><strong style="font-size:24px">${fmtKES(paidDemo)}</strong></div>
+        <div style="background:#fff;padding:16px;border-radius:12px;border:1px solid #ece7df"><div style="font-size:12px;color:#64748b">COD Outstanding</div><strong style="font-size:24px">${fmtKES(codPending)}</strong></div>
+        <div style="background:#fff;padding:16px;border-radius:12px;border:1px solid #ece7df"><div style="font-size:12px;color:#64748b">Low-Stock Variants</div><strong style="font-size:24px">${lowStockCount}</strong></div>
+        <div style="background:#fff;padding:16px;border-radius:12px;border:1px solid #ece7df"><div style="font-size:12px;color:#64748b">Returns Awaiting</div><strong style="font-size:24px">${pendingReturns}</strong></div>
+      </div>`;
+  }
+
+  if (tab === 'orders') {
+    return `
+      <h1>Orders (${state.orders.length})</h1>
+      <div class="table-wrap" style="background:#fff;padding:16px;border-radius:12px;border:1px solid #ece7df">
+        <table style="width:100%;border-collapse:collapse;font-size:13px">
+          <thead><tr style="text-align:left;border-bottom:1px solid #ece7df"><th>ID</th><th>Customer</th><th>Total</th><th>Status</th><th>Transition</th></tr></thead>
+          <tbody>${state.orders.map(o => {
+            const nextStates = ORDER_TRANSITIONS[o.status] || [];
+            return `<tr style="border-bottom:1px solid #f3f4f6">
+              <td style="padding:10px 4px"><strong>${esc(o.id)}</strong></td>
+              <td>${esc(o.contact.name)}</td>
+              <td>${fmtKES(o.total)}</td>
+              <td><span class="badge-demo">${esc(o.status)}</span></td>
+              <td>${nextStates.length ? `<select onchange="if(this.value)adminTransitionOrder('${o.id}',this.value)" style="padding:6px;border-radius:6px"><option value="">Move to...</option>${nextStates.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('')}</select>` : 'Terminal'}</td>
+            </tr>`;
+          }).join('')}</tbody>
+        </table>
+      </div>`;
+  }
+
+  if (tab === 'inventory') {
+    const rows = state.products.flatMap(p => p.variants.map(v => ({ p, v })));
+    return `
+      <h1>Inventory & Stock Ledger</h1>
+      <div class="table-wrap" style="background:#fff;padding:16px;border-radius:12px;border:1px solid #ece7df;margin-bottom:20px">
+        <table style="width:100%;border-collapse:collapse;font-size:13px">
+          <thead><tr style="text-align:left;border-bottom:1px solid #ece7df"><th>SKU</th><th>Product</th><th>Physical</th><th>Reserved</th><th>Available</th><th>Adjust</th></tr></thead>
+          <tbody>${rows.slice(0, 20).map(({p, v}) => `<tr style="border-bottom:1px solid #f3f4f6">
+            <td style="padding:8px 4px">${esc(v.sku)}</td>
+            <td>${esc(p.name)} (${esc(Object.values(v.attrs).join('/'))})</td>
+            <td>${v.physical}</td><td>${v.reserved}</td><td><strong>${availableQty(v)}</strong></td>
+            <td><button class="btn btn-sm" onclick="adminAdjustStock('${v.sku}',5)">+5</button> <button class="btn btn-sm" onclick="adminAdjustStock('${v.sku}',-1)">-1</button></td>
+          </tr>`).join('')}</tbody>
+        </table>
+      </div>
+      <h3>Recent Stock Movements (${state.stockMovements.length})</h3>
+      <div style="background:#fff;padding:16px;border-radius:12px;border:1px solid #ece7df;font-size:12px">
+        ${state.stockMovements.slice(0, 12).map(m => `<div style="padding:6px 0;border-bottom:1px solid #f3f4f6"><strong>${esc(m.sku)}</strong> • ${esc(m.type)} (${m.qtyChange>=0?'+':''}${m.qtyChange}) → ${m.newQty} • ${esc(m.reason)}</div>`).join('')}
+      </div>`;
+  }
+
+  if (tab === 'settings') {
+    const s = state.settings;
+    return `
+      <h1>Store Settings</h1>
+      <div style="background:#fff;padding:20px;border-radius:12px;border:1px solid #ece7df;max-width:480px;display:grid;gap:12px">
+        <label>Store Name <input id="setStore" value="${esc(s.storeName)}" style="width:100%;padding:8px;border:1px solid #d6d3cd;border-radius:8px"></label>
+        <label>Free Delivery Threshold (KES) <input id="setFree" type="number" value="${s.freeDeliveryThreshold}" style="width:100%;padding:8px;border:1px solid #d6d3cd;border-radius:8px"></label>
+        <label>Tax Rate (%) <input id="setTax" type="number" value="${s.taxRate}" style="width:100%;padding:8px;border:1px solid #d6d3cd;border-radius:8px"></label>
+        <label><input id="setVerRev" type="checkbox" ${s.verifiedReviewsOnly?'checked':''}> Require verified purchase for reviews</label>
+        <button class="btn btn-primary" onclick="saveAdminSettings()">Save Settings</button>
+      </div>`;
+  }
+
+  if (tab === 'reports') {
+    return `
+      <h1>Reports & CSV Export</h1>
+      <p style="font-size:13px;color:#64748b">Export live demo records to CSV.</p>
+      <button class="btn btn-primary" onclick="exportOrdersCSV()">Download Orders CSV (Demo)</button>`;
+  }
+
+  // Generic operational view for remaining tabs (Products, Categories, Returns, Customers, Payments, Promotions, Delivery, Reviews, Support, Audit)
+  const map = {
+    products: state.products.map(p => `${p.id}: ${p.name} (${p.variants.length} variants)`),
+    categories: state.categories.map(c => `${c.name} — ${c.active ? 'Active' : 'Inactive'}`),
+    returns: state.returns.map(r => `${r.id} | Order ${r.orderId} | ${r.status} | ${r.reason}`),
+    customers: state.customers.map(c => `${c.name} (${c.email}, ${c.phone}) — Loyalty: ${c.loyaltyPoints} pts`),
+    payments: state.payments.map(p => `${p.id} | ${p.orderId} | ${p.method} | ${fmtKES(p.amount)} | ${p.status} (${p.financialState})`),
+    promotions: state.coupons.map(c => `${c.code} | ${c.type} ${c.value} | Used: ${c.usedCount}/${c.maxUsage} | ${c.active?'Active':'Inactive'}`),
+    delivery: state.zones.map(z => `${z.name} | Std: ${fmtKES(z.fee)} | Exp: ${fmtKES(z.expressFee)} | ${z.eta}`),
+    reviews: state.reviews.map(r => `${r.customerName} (${r.rating}★): ${r.text}`),
+    support: state.tickets.map(t => `${t.id} | ${t.subject} | ${t.status}`),
+    audit: state.auditLog.slice(0, 30).map(l => `${l.at.slice(0,16)} | ${l.actor} | ${l.action}: ${l.detail}`)
+  };
+
+  return `
+    <h1 style="text-transform:capitalize">${tab}</h1>
+    <div style="background:#fff;padding:16px;border-radius:12px;border:1px solid #ece7df;font-size:13px">
+      ${(map[tab] || []).map(line => `<div style="padding:8px 0;border-bottom:1px solid #f3f4f6">${esc(line)}</div>`).join('') || '<p>No records.</p>'}
+    </div>`;
+}
+
+function adminTransitionOrder(orderId, nextStatus) {
+  const o = state.orders.find(x => x.id === orderId);
+  if (!o) return;
+  if (nextStatus === 'Cancelled' || nextStatus === 'Cancellation Approved') {
+    o.items.forEach(i => releaseStock(i.sku, i.qty, o.id));
+  } else if (nextStatus === 'Shipped / Out for Delivery') {
+    o.items.forEach(i => commitReservedStock(i.sku, i.qty, o.id));
+  }
+  o.status = nextStatus;
+  o.statusHistory.push({ status: nextStatus, at: nowISO(), note: `Updated by ${state.session.adminRole}` });
+  audit(state.session.adminRole, 'Order Status', `${o.id} → ${nextStatus}`);
+  saveState();
+  toast(`Order ${o.id} moved to ${nextStatus}`);
+  renderApp();
+}
+
+function adminAdjustStock(sku, delta) {
+  recordStockMovement(sku, 'Manual Adjustment', delta, 'ADMIN', 'Admin adjustment', state.session.adminRole);
+  saveState();
+  toast(`Stock adjusted for ${sku}`);
+  renderApp();
+}
+
+function saveAdminSettings() {
+  state.settings.storeName = document.getElementById('setStore').value.trim() || 'Novella';
+  state.settings.freeDeliveryThreshold = Number(document.getElementById('setFree').value || 0);
+  state.settings.taxRate = Number(document.getElementById('setTax').value || 0);
+  state.settings.verifiedReviewsOnly = document.getElementById('setVerRev').checked;
+  audit(state.session.adminRole, 'Settings Updated', `Free delivery: ${fmtKES(state.settings.freeDeliveryThreshold)}`);
+  saveState();
+  toast('Settings saved & applied');
+  renderApp();
+}
+
+function exportOrdersCSV() {
+  const rows = [['OrderID', 'Customer', 'Status', 'Total']].concat(state.orders.map(o => [o.id, o.contact.name, o.status, o.total]));
+  const csv = rows.map(r => r.join(',')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'novella_orders_demo.csv';
+  a.click();
+}
+
+function renderApp() {
+  const app = document.getElementById('app');
+  if (ui.view === 'admin') {
+    app.innerHTML = renderAdmin();
+    return;
+  }
+  let content = '';
+  if (ui.view === 'home') content = renderHome();
+  else if (ui.view === 'listing') content = renderListing();
+  else if (ui.view === 'product') content = renderProductDetail();
+  else if (ui.view === 'wishlist') content = renderWishlist();
+  else if (ui.view === 'checkout') content = renderCheckout();
+  else if (ui.view === 'track') content = renderTrack();
+  else if (ui.view === 'account') content = renderAccount();
+  else if (ui.view === 'info') content = renderInfoPage();
+  else content = renderHome();
+
+  app.innerHTML = renderHeader() + content + renderFooter();
+}
+
+renderApp();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+{
+  "notice": "PLACEHOLDER DEMO DATA ONLY — Not real customers, payments, or inventory.",
+  "storeSettings": {
+    "storeName": "Novella Kenya (Emulator Demo)",
+    "currency": "KES",
+    "freeDeliveryThresholdKes": 5000,
+    "placeholderPaybill": "000000 (Placeholder)"
+  },
+  "deliveryZones": [
+    {
+      "id": "zone-nairobi-cbd",
+      "name": "Nairobi CBD",
+      "feeKes": 200,
+      "estimatedDays": "Same day",
+      "active": true
+    },
+    {
+      "id": "zone-nairobi-suburbs",
+      "name": "Nairobi suburbs",
+      "feeKes": 300,
+      "estimatedDays": "1 day",
+      "active": true
+    },
+    {
+      "id": "zone-kiambu",
+      "name": "Kiambu",
+      "feeKes": 350,
+      "estimatedDays": "1-2 days",
+      "active": true
+    },
+    {
+      "id": "zone-mombasa",
+      "name": "Mombasa",
+      "feeKes": 500,
+      "estimatedDays": "2-3 days",
+      "active": true
+    },
+    {
+      "id": "zone-upcountry",
+      "name": "Other counties",
+      "feeKes": 600,
+      "estimatedDays": "2-4 days",
+      "active": true
+    },
+    {
+      "id": "zone-pickup",
+      "name": "Pickup",
+      "feeKes": 0,
+      "estimatedDays": "Ready in 4h",
+      "active": true
+    }
+  ],
+  "products": [
+    {
+      "id": "P001",
+      "name": "Wireless Earbuds Pro",
+      "category": "Electronics",
+      "priceKes": 5999,
+      "stock": 34,
+      "sku": "NOV-ELE-001",
+      "active": true,
+      "featured": true
+    },
+    {
+      "id": "P002",
+      "name": "Minimalist Backpack",
+      "category": "Fashion",
+      "priceKes": 3499,
+      "stock": 21,
+      "sku": "NOV-FAS-002",
+      "active": true,
+      "featured": true
+    },
+    {
+      "id": "P003",
+      "name": "Scented Candle",
+      "category": "Home & Living",
+      "priceKes": 1899,
+      "stock": 24,
+      "sku": "NOV-HOM-003",
+      "active": true,
+      "featured": true
+    },
+    {
+      "id": "P005",
+      "name": "Skincare Set",
+      "category": "Beauty",
+      "priceKes": 2499,
+      "stock": 29,
+      "sku": "NOV-BEA-005",
+      "active": true,
+      "featured": true
+    }
+  ],
+  "coupons": [
+    {
+      "id": "FESTIVE10",
+      "code": "FESTIVE10",
+      "discountType": "percent",
+      "discountValue": 10,
+      "minOrderKes": 2000,
+      "active": true
+    },
+    {
+      "id": "NOVELLA500",
+      "code": "NOVELLA500",
+      "discountType": "fixed_kes",
+      "discountValue": 500,
+      "minOrderKes": 5000,
+      "active": true
+    },
+    {
+      "id": "WELCOME15",
+      "code": "WELCOME15",
+      "discountType": "percent",
+      "discountValue": 15,
+      "minOrderKes": 3000,
+      "active": true
+    }
+  ],
+  "campaigns": [
+    {
+      "id": "camp-christmas",
+      "title": "Christmas Edit (Demo)",
+      "bannerText": "Free Kenyan delivery from KES 5,000 · Demo coupon FESTIVE10",
+      "active": true
+    }
+  ]
+}

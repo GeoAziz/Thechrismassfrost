@@ -1,0 +1,6 @@
+{
+  "summary": "Comprehensive alignment plan to reconcile all visual, catalog, homepage, navigation, and staff-workspace drifts between the multi-page Novella app and the POC reference, while skipping POC bugs (auto-paid checkout, broken/external image URLs, marketplace claims, and native confirm/prompt dialogs) and keeping the Firebase backend demo updated yet independent.",
+  "updatedAt": "2026-12-05T16:58:34.849533108Z",
+  "requestFeedback": true,
+  "userFacing": true
+}

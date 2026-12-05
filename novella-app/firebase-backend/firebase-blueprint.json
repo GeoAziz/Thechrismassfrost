@@ -1,0 +1,246 @@
+{
+  "entities": {
+    "StaffUser": {
+      "title": "StaffUser",
+      "description": "Trusted staff roster document provisioned out-of-band; never writable from client SDKs.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["staff", "admin"] },
+        "active": { "type": "boolean" },
+        "provisionedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "active", "provisionedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Public storefront catalog product priced in KES.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "category": { "type": "string", "enum": ["Electronics", "Fashion", "Home & Living", "Beauty", "Baby & Kids", "Sports", "Books", "Groceries"] },
+        "priceKes": { "type": "number" },
+        "stock": { "type": "number" },
+        "sku": { "type": "string", "minLength": 3, "maxLength": 40 },
+        "active": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "category", "priceKes", "stock", "sku", "active", "featured", "updatedAt"]
+    },
+    "ProductReview": {
+      "title": "ProductReview",
+      "description": "Customer product review subcollection.",
+      "type": "object",
+      "properties": {
+        "customerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "rating": { "type": "number" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "comment": { "type": "string", "minLength": 2, "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerId", "authorName", "rating", "title", "comment", "createdAt"]
+    },
+    "CustomerProfile": {
+      "title": "CustomerProfile",
+      "description": "Private customer profile containing PII; restricted to owner and staff.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "minLength": 9, "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "email", "phone", "createdAt", "updatedAt"]
+    },
+    "CustomerAddress": {
+      "title": "CustomerAddress",
+      "description": "Kenyan delivery address owned by customer.",
+      "type": "object",
+      "properties": {
+        "label": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "recipientName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 9, "maxLength": 20 },
+        "county": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "area": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "landmark": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "isDefault": { "type": "boolean" }
+      },
+      "required": ["label", "recipientName", "phone", "county", "area", "landmark", "isDefault"]
+    },
+    "WishlistItem": {
+      "title": "WishlistItem",
+      "description": "Saved product reference in customer wishlist.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "addedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer or guest-session order priced in KES; paymentStatus cannot be set paid by customer.",
+      "type": "object",
+      "properties": {
+        "customerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "orderNumber": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "isGuest": { "type": "boolean" },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "customerEmail": { "type": "string", "maxLength": 160 },
+        "customerPhone": { "type": "string", "minLength": 9, "maxLength": 20 },
+        "county": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "area": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "landmark": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "totalKes": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["mpesa_manual", "cod"] },
+        "paymentStatus": { "type": "string", "enum": ["pending_verification", "awaiting_delivery", "paid", "verification_failed", "refunded"] },
+        "mpesaSubmittedCode": { "type": "string", "maxLength": 32 },
+        "status": { "type": "string", "enum": ["placed", "confirmed", "packed", "dispatched", "delivered", "cancelled"] },
+        "cancellationReason": { "type": "string", "maxLength": 240 },
+        "courierNote": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerId", "orderNumber", "isGuest", "customerName", "customerEmail", "customerPhone", "county", "area", "landmark", "totalKes", "paymentMethod", "paymentStatus", "status", "createdAt", "updatedAt"]
+    },
+    "ReturnRequest": {
+      "title": "ReturnRequest",
+      "description": "Customer return request tied to a delivered order.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "customerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "itemSummary": { "type": "string", "minLength": 2, "maxLength": 240 },
+        "reason": { "type": "string", "minLength": 2, "maxLength": 300 },
+        "status": { "type": "string", "enum": ["requested", "approved", "received", "refunded", "rejected"] },
+        "staffNote": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "customerId", "itemSummary", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Customer support inquiry.",
+      "type": "object",
+      "properties": {
+        "customerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "topic": { "type": "string", "maxLength": 80 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "message": { "type": "string", "minLength": 2, "maxLength": 1200 },
+        "status": { "type": "string", "enum": ["open", "in_progress", "resolved"] },
+        "staffReply": { "type": "string", "maxLength": 1200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerId", "topic", "subject", "message", "status", "createdAt", "updatedAt"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Promotional discount code managed by staff.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 3, "maxLength": 32 },
+        "discountType": { "type": "string", "enum": ["percent", "fixed_kes"] },
+        "discountValue": { "type": "number" },
+        "minOrderKes": { "type": "number" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["code", "discountType", "discountValue", "minOrderKes", "active"]
+    },
+    "Campaign": {
+      "title": "Campaign",
+      "description": "Storefront promotional campaign.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "bannerText": { "type": "string", "minLength": 2, "maxLength": 240 },
+        "active": { "type": "boolean" }
+      },
+      "required": ["title", "bannerText", "active"]
+    },
+    "DeliveryZone": {
+      "title": "DeliveryZone",
+      "description": "Configurable Kenyan delivery zone fee & transit window.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "feeKes": { "type": "number" },
+        "estimatedDays": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "active": { "type": "boolean" }
+      },
+      "required": ["name", "feeKes", "estimatedDays", "active"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Non-secret public store delivery threshold and placeholder Paybill config.",
+      "type": "object",
+      "properties": {
+        "storeName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "currency": { "type": "string", "enum": ["KES"] },
+        "freeDeliveryThresholdKes": { "type": "number" },
+        "placeholderPaybill": { "type": "string", "maxLength": 60 }
+      },
+      "required": ["storeName", "currency", "freeDeliveryThresholdKes", "placeholderPaybill"]
+    }
+  },
+  "firestore": {
+    "/staffUsers/{uid}": {
+      "schema": { "$ref": "#/entities/StaffUser" },
+      "description": "Out-of-band provisioned staff roster for RBAC checks."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Publicly readable catalog products; staff-only writes."
+    },
+    "/products/{productId}/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/ProductReview" },
+      "description": "Customer reviews per product."
+    },
+    "/customers/{uid}": {
+      "schema": { "$ref": "#/entities/CustomerProfile" },
+      "description": "Customer PII profile scoped to owner and staff."
+    },
+    "/customers/{uid}/addresses/{addressId}": {
+      "schema": { "$ref": "#/entities/CustomerAddress" },
+      "description": "Customer-owned Kenyan delivery addresses."
+    },
+    "/customers/{uid}/wishlist/{productId}": {
+      "schema": { "$ref": "#/entities/WishlistItem" },
+      "description": "Customer-owned wishlist items."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Orders scoped to owner/anonymous guest session and staff."
+    },
+    "/returns/{returnId}": {
+      "schema": { "$ref": "#/entities/ReturnRequest" },
+      "description": "Customer return requests for delivered orders."
+    },
+    "/supportTickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "Customer support tickets."
+    },
+    "/coupons/{couponId}": {
+      "schema": { "$ref": "#/entities/Coupon" },
+      "description": "Coupon definitions (staff-managed, single-doc lookup for active codes)."
+    },
+    "/campaigns/{campaignId}": {
+      "schema": { "$ref": "#/entities/Campaign" },
+      "description": "Public active storefront campaigns; staff-managed."
+    },
+    "/deliveryZones/{zoneId}": {
+      "schema": { "$ref": "#/entities/DeliveryZone" },
+      "description": "Public active Kenyan delivery zones; staff-managed."
+    },
+    "/storeSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Public storefront configuration; staff-only writes."
+    }
+  }
+}
