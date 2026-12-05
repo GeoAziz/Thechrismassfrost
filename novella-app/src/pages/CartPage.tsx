@@ -73,12 +73,12 @@ export function CartPage() {
             <div className="p-4 bg-[#f5f2eb] border border-[#e9e6df] rounded-[9px] space-y-2 text-xs text-[#4f4b45] tabular-nums">
               {totals.qualifiesFreeDelivery ? (
                 <p className="text-[#47724a] font-semibold">
-                  You qualify for FREE delivery across active zones (order ≥{' '}
+                  Demo estimate: you qualify for free delivery across active zones (order ≥{' '}
                   {formatKes(threshold)}).
                 </p>
               ) : (
                 <p>
-                  Add <strong>{formatKes(remainingForFree)}</strong> more to unlock FREE delivery
+                  Demo estimate: add <strong>{formatKes(remainingForFree)}</strong> more for free delivery
                   (orders from {formatKes(threshold)}).
                 </p>
               )}
@@ -215,7 +215,7 @@ export function CartPage() {
 
             <div className="space-y-1.5">
               <label htmlFor="cart-zone" className="block text-xs font-semibold text-[#4f4b45]">
-                Kenyan Delivery Zone Estimate
+                Demo Kenyan Delivery Zone Estimate
               </label>
               <select
                 id="cart-zone"

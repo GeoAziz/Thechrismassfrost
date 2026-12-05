@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { Heart, Home, Menu, Search, ShoppingBag, Store, User, X } from 'lucide-react';
 import { useDemoStore } from '../context/DemoStoreContext';
-import { formatKes } from '../lib/demoRepository';
 
 export function CustomerLayout() {
   const { state, bagCount, wishlistIds, toast } = useDemoStore();
@@ -21,30 +20,21 @@ export function CustomerLayout() {
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#24221f]">
-      {/* Slim Announcement Strip (Single-Retailer Kenyan Storefront Copy — No Marketplace Claims) */}
-      <div className="bg-[#f2f0eb] text-[#4f4b45] text-[11px] px-4 py-1.5">
+      <div className="bg-[#173d2d] px-4 py-2 text-[11px] text-white">
         <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
-          <span className="tabular-nums">
-            Free shipping on orders over {formatKes(state.settings.freeDeliveryThresholdKes)}
-          </span>
-          <span className="hidden sm:inline border-l border-[#d9d4ca] pl-5">
-            Easy 30-day returns (Demo)
-          </span>
+          <span>Christmas shopping for Kenya · Prices in KES · Local demo data</span>
           <Link
             to="/track"
-            className="sm:border-l sm:border-[#d9d4ca] sm:pl-5 hover:text-[#24221f] hover:underline"
+            className="sm:border-l sm:border-white/30 sm:pl-5 hover:underline"
           >
             Track Order
           </Link>
           <Link
             to="/support"
-            className="sm:border-l sm:border-[#d9d4ca] sm:pl-5 hover:text-[#24221f] hover:underline"
+            className="sm:border-l sm:border-white/30 sm:pl-5 hover:underline"
           >
             Help Center
           </Link>
-          <span className="hidden md:inline border-l border-[#d9d4ca] pl-5 text-[#77736d]">
-            Local Demo Storefront (Placeholder Data)
-          </span>
         </div>
       </div>
 
@@ -152,21 +142,24 @@ export function CustomerLayout() {
           >
             <NavLink
               to="/shop"
-              className="font-bold mr-2 hover:text-[#b18b58] transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex min-h-11 items-center font-bold mr-2 hover:text-[#b18b58] transition-colors whitespace-nowrap shrink-0"
             >
               ☰ &nbsp; Categories
             </NavLink>
-            <Link to="/shop?view=new" className="hover:text-[#b18b58] transition-colors shrink-0">
+            <Link to="/#christmas-gift-guide" className="inline-flex min-h-11 items-center font-semibold text-[#765832] hover:text-[#8d4a3e] transition-colors shrink-0">
+              Christmas Gift Guide
+            </Link>
+            <Link to="/shop?view=new" className="inline-flex min-h-11 items-center hover:text-[#b18b58] transition-colors shrink-0">
               New Arrivals
             </Link>
-            <Link to="/shop?view=deals" className="hover:text-[#b18b58] transition-colors shrink-0">
+            <Link to="/shop?view=deals" className="inline-flex min-h-11 items-center hover:text-[#b18b58] transition-colors shrink-0">
               Top Deals <sup className="text-[#b94b42] font-semibold">Hot</sup>
             </Link>
             <Link
               to="/shop?view=bestsellers"
-              className="hover:text-[#b18b58] transition-colors shrink-0"
+              className="inline-flex min-h-11 items-center hover:text-[#b18b58] transition-colors shrink-0"
             >
-              Best Sellers
+              Featured Picks
             </Link>
             <Link
               to="/shop?category=Home%20%26%20Living"
@@ -241,7 +234,8 @@ export function CustomerLayout() {
                   { to: '/shop', label: 'All Categories' },
                   { to: '/shop?view=new', label: 'New Arrivals' },
                   { to: '/shop?view=deals', label: 'Top Deals' },
-                  { to: '/shop?view=bestsellers', label: 'Best Sellers' },
+                  { to: '/#christmas-gift-guide', label: 'Christmas Gift Guide' },
+                  { to: '/shop?view=bestsellers', label: 'Featured Picks' },
                   { to: '/shop?category=Electronics', label: 'Electronics' },
                   { to: '/shop?category=Fashion', label: 'Fashion' },
                   { to: '/shop?category=Home%20%26%20Living', label: 'Home & Living' },
@@ -383,7 +377,7 @@ export function CustomerLayout() {
                 to="/shop?view=bestsellers"
                 className="block text-[11px] text-[#c8c4bd] hover:text-white"
               >
-                Best Sellers
+                Featured Picks
               </Link>
               <Link to="/wishlist" className="block text-[11px] text-[#c8c4bd] hover:text-white">
                 Wishlist

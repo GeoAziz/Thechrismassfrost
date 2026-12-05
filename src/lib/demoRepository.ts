@@ -113,6 +113,10 @@ export function resolveDeliveryZone(
   );
 }
 
+function isCouponExpired(coupon: Coupon): boolean {
+  return coupon.expiresAt < new Date().toISOString().slice(0, 10);
+}
+
 export function getCartTotals(state: DemoStoreState, deliveryZoneId?: string) {
   let subtotalKes = 0;
   const resolvedItems = state.cart
@@ -143,6 +147,8 @@ export function getCartTotals(state: DemoStoreState, deliveryZoneId?: string) {
       couponError = 'Coupon code not found in demo catalog.';
     } else if (!found.active) {
       couponError = 'This demo coupon is currently paused.';
+    } else if (isCouponExpired(found)) {
+      couponError = 'This coupon has expired.';
     } else if (subtotalKes < found.minOrderKes) {
       couponError = `Requires minimum subtotal of ${formatKes(found.minOrderKes)}.`;
     } else {
@@ -191,6 +197,7 @@ export function validateCouponCode(
   const found = state.coupons.find((c) => c.code.toUpperCase() === code);
   if (!found) return { ok: false, error: 'Invalid or unrecognized coupon code.' };
   if (!found.active) return { ok: false, error: 'This coupon is currently inactive.' };
+  if (isCouponExpired(found)) return { ok: false, error: 'This coupon has expired.' };
   if (subtotalKes < found.minOrderKes) {
     return { ok: false, error: `Minimum order of ${formatKes(found.minOrderKes)} required.` };
   }

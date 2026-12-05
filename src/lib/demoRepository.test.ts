@@ -6,6 +6,7 @@ import {
   cloneInitialState,
   computeDemoAnalytics,
   createReturnRequest,
+  getCartTotals,
   isValidKenyanPhone,
   placeDemoOrder,
   subscribeNewsletterEmail,
@@ -80,6 +81,24 @@ test('validates POC coupons, returns eligibility, newsletter, and analytics', ()
 
   const validCoupon = validateCouponCode(state, 'FESTIVE10', 3000);
   assert.equal(validCoupon.ok, true);
+
+  const expiredState = {
+    ...state,
+    coupons: state.coupons.map((coupon) =>
+      coupon.code === 'FESTIVE10' ? { ...coupon, expiresAt: '2000-01-01' } : coupon,
+    ),
+  };
+  assert.deepEqual(validateCouponCode(expiredState, 'FESTIVE10', 3000), {
+    ok: false,
+    error: 'This coupon has expired.',
+  });
+  const expiredCart = getCartTotals({
+    ...expiredState,
+    cart: [{ productId: 'P001', variantId: 'P001-v1', quantity: 1 }],
+    appliedCouponCode: 'FESTIVE10',
+  });
+  assert.equal(expiredCart.discountKes, 0);
+  assert.equal(expiredCart.couponError, 'This coupon has expired.');
 
   const minFail = validateCouponCode(state, 'THECHRISMASSFROST500', 2500);
   assert.equal(minFail.ok, false);

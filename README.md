@@ -6,6 +6,8 @@ This workspace contains **two completely independent demos** for **TheChrismassF
 2. **Firebase Backend Demo (`/firebase-backend`)** — Independent Firebase Auth + Firestore Spark-plan backend package using `firestore.rules`, `firebase-blueprint.json`, Firebase Emulator Suite seed scripts, and automated security-rule tests.
 3. **Integration Handoff (`/docs/integration-handoff.md`)** — Maps frontend workflows to the Firebase data model, state machines, and pre-integration decisions without wiring them together.
 
+The root frontend (`/src`) is the canonical storefront. `/novella-app` is a standalone compatibility snapshot; keep its matching customer-facing components aligned with the root rather than developing a separate homepage experience there. The two packages currently have some intentional implementation differences, so do not overwrite the entire snapshot when syncing changes.
+
 ---
 
 ## Run & Test: Frontend Demo

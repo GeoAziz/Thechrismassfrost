@@ -52,6 +52,11 @@ export function ProductPage() {
     );
   }
 
+  const verifiedReviews = product.reviews.filter((review) => !review.isPlaceholder);
+  const verifiedRating =
+    verifiedReviews.length > 0
+      ? verifiedReviews.reduce((sum, review) => sum + review.rating, 0) / verifiedReviews.length
+      : null;
   const activeVariant =
     product.variants.find((v) => v.id === selectedVariantId) ?? product.variants[0];
   const isWishlisted = wishlistIds.includes(product.id);
@@ -143,28 +148,14 @@ export function ProductPage() {
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <div className="inline-flex items-center gap-1.5 text-xs">
-                <span className="inline-flex items-center gap-0.5 text-[#c78529]">
-                  {Array.from({ length: 5 }).map((_, idx) => (
-                    <Star
-                      key={idx}
-                      className={`w-3.5 h-3.5 ${
-                        idx < Math.round(product.rating)
-                          ? 'fill-[#c78529] text-[#c78529]'
-                          : 'text-[#d9d4ca]'
-                      }`}
-                      aria-hidden="true"
-                    />
-                  ))}
-                </span>
-                <span className="font-semibold text-[#24221f] tabular-nums">
-                  {product.rating.toFixed(1)}
-                </span>
                 <button
                   type="button"
                   onClick={() => setActiveTab('reviews')}
-                  className="text-[#77736d] hover:text-[#24221f] underline tabular-nums cursor-pointer"
+                  className="text-[#77736d] hover:text-[#24221f] underline cursor-pointer"
                 >
-                  ({product.reviewCount} reviews)
+                  {verifiedRating === null
+                    ? 'No verified reviews yet'
+                    : `${verifiedRating.toFixed(1)} · ${verifiedReviews.length} verified reviews`}
                 </button>
               </div>
               <span className="text-xs font-mono text-[#77736d]">SKU {activeVariant?.sku}</span>
@@ -186,6 +177,9 @@ export function ProductPage() {
               )}
             </div>
 
+            <p className="text-[11px] text-[#77736d]">
+              Demo catalog listing — displayed price, stock and product details are sample data.
+            </p>
             <p className="text-sm leading-relaxed text-[#4f4b45] pt-2">{product.description}</p>
           </div>
 
@@ -203,10 +197,10 @@ export function ProductPage() {
                 }`}
               >
                 {(activeVariant?.stock ?? 0) === 0
-                  ? 'Out of stock'
+                  ? 'Unavailable in demo stock'
                   : (activeVariant?.stock ?? 0) <= 5
                     ? `Only ${activeVariant?.stock} left in demo stock`
-                    : `${activeVariant?.stock} in stock`}
+                    : `${activeVariant?.stock} in demo stock`}
               </span>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -299,29 +293,27 @@ export function ProductPage() {
             </div>
           </div>
 
-          {/* Delivery & Returns Assurance Box */}
+          {/* Demo delivery and returns information */}
           <div className="p-4 bg-[#f5f2eb] border border-[#e9e6df] rounded-[9px] grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-[#4f4b45]">
             <div className="flex items-start gap-2">
               <Truck className="w-4 h-4 text-[#24221f] shrink-0 mt-0.5" aria-hidden="true" />
               <div>
-                <p className="font-semibold text-[#24221f]">Kenyan Delivery</p>
-                <p className="tabular-nums">
-                  Free over {formatKes(state.settings.freeDeliveryThresholdKes)}
-                </p>
+                <p className="font-semibold text-[#24221f]">Delivery estimates</p>
+                <p>Demo zone fees and timings are not verified.</p>
               </div>
             </div>
             <div className="flex items-start gap-2">
               <Undo2 className="w-4 h-4 text-[#24221f] shrink-0 mt-0.5" aria-hidden="true" />
               <div>
-                <p className="font-semibold text-[#24221f]">30-Day Returns</p>
-                <p>Demo return flow supported</p>
+                <p className="font-semibold text-[#24221f]">Returns</p>
+                <p>No live returns policy is configured.</p>
               </div>
             </div>
             <div className="flex items-start gap-2">
               <ShieldCheck className="w-4 h-4 text-[#24221f] shrink-0 mt-0.5" aria-hidden="true" />
               <div>
-                <p className="font-semibold text-[#24221f]">Verified Demo</p>
-                <p>{product.originNote}</p>
+                <p className="font-semibold text-[#24221f]">Preview catalog</p>
+                <p>Product information is sample data.</p>
               </div>
             </div>
           </div>
@@ -339,7 +331,7 @@ export function ProductPage() {
             [
               ['description', 'Description'],
               ['specifications', 'Specifications'],
-              ['reviews', `Reviews (${product.reviews.length})`],
+              ['reviews', `Reviews (${verifiedReviews.length})`],
             ] as const
           ).map(([key, label]) => (
             <button
@@ -400,20 +392,20 @@ export function ProductPage() {
             <div className="lg:col-span-7 space-y-4">
               <div>
                 <h2 className="text-xl font-bold text-[#24221f]">
-                  Placeholder Customer Reviews ({product.reviews.length})
+                  Customer Reviews ({verifiedReviews.length})
                 </h2>
                 <p className="text-xs text-[#77736d]">
-                  Reviews shown here are local demo entries and not live verified purchases.
+                  Only verified customer reviews are shown here.
                 </p>
               </div>
 
-              {product.reviews.length === 0 ? (
+              {verifiedReviews.length === 0 ? (
                 <p className="text-sm text-[#77736d] bg-white border border-[#e9e6df] rounded-[9px] p-5">
-                  No placeholder reviews written yet for this item. Add a demo review on the right.
+                  No verified reviews yet for this item.
                 </p>
               ) : (
                 <div className="space-y-3">
-                  {product.reviews.map((rev) => (
+                  {verifiedReviews.map((rev) => (
                     <div
                       key={rev.id}
                       className="p-5 bg-white border border-[#e9e6df] rounded-[9px] space-y-1.5"
