@@ -41,7 +41,7 @@ function NotFoundPage() {
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-20 text-center space-y-4">
       <h1 className="text-3xl font-bold text-[#24221f]">Page not found</h1>
       <p className="text-sm text-[#77736d]">
-        The route you visited does not exist in the Novella storefront demo.
+        The route you visited does not exist in the TheChrismassFrost storefront demo.
       </p>
       <Link
         to="/shop"

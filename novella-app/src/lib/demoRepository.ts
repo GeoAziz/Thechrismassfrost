@@ -703,7 +703,7 @@ export function replyToTicketByStaff(
                   {
                     id: `msg-${Date.now()}`,
                     sender: 'staff',
-                    senderName: 'Novella Demo Support',
+                    senderName: 'TheChrismassFrost Demo Support',
                     body: replyBody.trim(),
                     createdAt: now,
                   },
@@ -727,7 +727,7 @@ export function signInDemoCustomer(
     return {
       state,
       error:
-        'Demo account not found or password mismatch. Try amina.demo@novella.example / demo-password.',
+        'Demo account not found or password mismatch. Try amina.demo@thechrismassfrost.example / demo-password.',
     };
   }
   return {

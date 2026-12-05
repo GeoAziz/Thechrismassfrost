@@ -235,7 +235,7 @@ export function StaffProductsPage() {
 
   const [name, setName] = useState('');
   const [category, setCategory] = useState<ProductCategory>('Home & Living');
-  const [brand, setBrand] = useState('Novella Home');
+  const [brand, setBrand] = useState('TheChrismassFrost Home');
   const [desc, setDesc] = useState('');
   const [imageUrl, setImageUrl] = useState(ARTWORK_OPTIONS[0].value);
   const [variantLabel, setVariantLabel] = useState('Standard');
@@ -265,7 +265,7 @@ export function StaffProductsPage() {
       slug: name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
       name: name.trim(),
       category,
-      brand: brand.trim() || 'Novella Studio',
+      brand: brand.trim() || 'TheChrismassFrost Studio',
       shortDescription: desc.trim(),
       description: `${desc.trim()} (Added locally in Staff Desk demo).`,
       originNote: 'Staff Portal Demo Entry',

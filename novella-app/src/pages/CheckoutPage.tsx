@@ -44,7 +44,7 @@ export function CheckoutPage() {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [placedOrder, setPlacedOrder] = useState<Order | null>(null);
 
-  const [loginEmail, setLoginEmail] = useState('amina.demo@novella.example');
+  const [loginEmail, setLoginEmail] = useState('amina.demo@thechrismassfrost.example');
   const [loginPassword, setLoginPassword] = useState('demo-password');
   const [loginError, setLoginError] = useState<string | null>(null);
 
@@ -204,7 +204,7 @@ export function CheckoutPage() {
           <span>Back to Shopping Cart</span>
         </Link>
         <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#24221f]">
-          Novella Demo Checkout
+          TheChrismassFrost Demo Checkout
         </h1>
         <p className="text-xs text-[#77736d]">
           Simulated checkout only · No live M-Pesa STK push or automated payment capture
@@ -273,7 +273,7 @@ export function CheckoutPage() {
                 <div className="p-3.5 bg-[#f5f2eb] border border-[#e9e6df] rounded-[6px] space-y-2.5">
                   <p className="text-xs text-[#4f4b45]">
                     Simulated sign-in (local demo only). Pre-seeded:{' '}
-                    <span className="font-mono">amina.demo@novella.example</span> /{' '}
+                    <span className="font-mono">amina.demo@thechrismassfrost.example</span> /{' '}
                     <span className="font-mono">demo-password</span>
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">

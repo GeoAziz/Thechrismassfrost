@@ -136,7 +136,7 @@ export function TrackOrderPage() {
               type="text"
               value={contactQuery}
               onChange={(e) => setContactQuery(e.target.value)}
-              placeholder="amina.demo@novella.example"
+              placeholder="amina.demo@thechrismassfrost.example"
               className="w-full px-3 py-2 text-sm bg-white border border-[#dedad2] rounded-[6px]"
             />
           </div>

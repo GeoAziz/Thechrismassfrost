@@ -28,7 +28,7 @@ export function AccountPage() {
   const wishlistProducts = state.products.filter((p) => p.active && wishlistIds.includes(p.id));
 
   const [authTab, setAuthTab] = useState<'signin' | 'register'>('signin');
-  const [loginEmail, setLoginEmail] = useState('amina.demo@novella.example');
+  const [loginEmail, setLoginEmail] = useState('amina.demo@thechrismassfrost.example');
   const [loginPass, setLoginPass] = useState('demo-password');
   const [regName, setRegName] = useState('');
   const [regEmail, setRegEmail] = useState('');
@@ -225,7 +225,7 @@ export function AccountPage() {
           <div className="lg:col-span-6 p-6 bg-[#f5f2eb] border border-[#e9e6df] rounded-[9px] space-y-3">
             <h2 className="text-lg font-bold text-[#24221f]">Guest Shopping Supported</h2>
             <p className="text-sm text-[#4f4b45] leading-relaxed">
-              You do not need an account to browse Novella, save items to your{' '}
+              You do not need an account to browse TheChrismassFrost, save items to your{' '}
               <Link to="/wishlist" className="underline font-semibold text-[#24221f]">
                 wishlist
               </Link>

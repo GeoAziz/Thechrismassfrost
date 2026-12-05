@@ -25,7 +25,7 @@ test('never marks M-Pesa or COD orders as paid upon checkout submission', () => 
   const mpesaRes = placeDemoOrder(state, {
     isGuest: true,
     customerName: 'Guest Tester',
-    customerEmail: 'guest@novella.example',
+    customerEmail: 'guest@thechrismassfrost.example',
     customerPhone: '+254712000111',
     deliveryZoneId: 'zone-nairobi-cbd',
     county: 'Nairobi',
@@ -56,7 +56,7 @@ test('cancelling an order restores inventory stock', () => {
   const placed = placeDemoOrder(added.state, {
     isGuest: true,
     customerName: 'COD Tester',
-    customerEmail: 'cod@novella.example',
+    customerEmail: 'cod@thechrismassfrost.example',
     customerPhone: '0722111222',
     deliveryZoneId: 'zone-other',
     county: 'Kisumu',
@@ -81,7 +81,7 @@ test('validates POC coupons, returns eligibility, newsletter, and analytics', ()
   const validCoupon = validateCouponCode(state, 'FESTIVE10', 3000);
   assert.equal(validCoupon.ok, true);
 
-  const minFail = validateCouponCode(state, 'NOVELLA500', 2500);
+  const minFail = validateCouponCode(state, 'THECHRISMASSFROST500', 2500);
   assert.equal(minFail.ok, false);
 
   const badReturn = createReturnRequest(state, {
@@ -102,9 +102,9 @@ test('validates POC coupons, returns eligibility, newsletter, and analytics', ()
   });
   assert.ok(okReturn.returnReq);
 
-  const sub1 = subscribeNewsletterEmail(okReturn.state, 'reader@novella.example');
+  const sub1 = subscribeNewsletterEmail(okReturn.state, 'reader@thechrismassfrost.example');
   assert.equal(sub1.alreadySubscribed, false);
-  const sub2 = subscribeNewsletterEmail(sub1.state, 'reader@novella.example');
+  const sub2 = subscribeNewsletterEmail(sub1.state, 'reader@thechrismassfrost.example');
   assert.equal(sub2.alreadySubscribed, true);
 
   const analytics = computeDemoAnalytics(sub2.state);

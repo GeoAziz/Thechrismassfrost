@@ -307,7 +307,7 @@ export function HomePage() {
         <div className="w-24 h-[72px] rounded-[5px] overflow-hidden shrink-0 hidden sm:block">
           <ProductArtwork
             imageUrl="/src/assets/images/product_kisii_carafe_1796488602636.jpg"
-            alt="Novella newsletter showcase"
+            alt="TheChrismassFrost newsletter showcase"
             className="w-full h-full"
           />
         </div>

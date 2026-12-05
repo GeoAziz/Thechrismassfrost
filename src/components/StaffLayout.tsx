@@ -101,10 +101,10 @@ export function StaffLayout() {
             style={{ clipPath: 'polygon(0 0, 100% 0, 100% 70%, 50% 100%, 0 70%)' }}
             aria-hidden="true"
           >
-            N
+            T
           </span>
           <span>
-            NOVELLA
+            THECHRISMASSFROST
             <span className="block text-[9px] font-medium tracking-[0.06em] text-[#9a948c] font-normal">
               Staff Desk (Demo)
             </span>

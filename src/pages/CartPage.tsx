@@ -55,7 +55,7 @@ export function CartPage() {
           <div className="space-y-1">
             <h2 className="text-xl font-bold text-[#24221f]">Your cart is empty</h2>
             <p className="text-sm text-[#77736d]">
-              Browse the Novella demo catalog to add items and test promo codes or checkout.
+              Browse the TheChrismassFrost demo catalog to add items and test promo codes or checkout.
             </p>
           </div>
           <Link
@@ -181,7 +181,7 @@ export function CartPage() {
                   type="text"
                   value={couponInput}
                   onChange={(e) => setCouponInput(e.target.value)}
-                  placeholder="FESTIVE10 or NOVELLA500"
+                  placeholder="FESTIVE10 or THECHRISMASSFROST500"
                   className="flex-1 px-3 py-2 text-sm font-mono uppercase bg-white border border-[#dedad2] rounded-[6px]"
                 />
                 <button

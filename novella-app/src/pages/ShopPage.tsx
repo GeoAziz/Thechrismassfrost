@@ -237,7 +237,7 @@ export function ShopPage() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <p className="text-[10px] font-bold tracking-[0.13em] uppercase text-[#9b7752]">
-            Discover Novella · Prices in KES
+            Discover TheChrismassFrost · Prices in KES
           </p>
           <h1 className="text-2xl sm:text-[28px] font-bold tracking-[-0.03em] text-[#24221f] mt-0.5">
             {pageHeading}

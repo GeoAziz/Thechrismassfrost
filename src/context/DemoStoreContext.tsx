@@ -171,7 +171,7 @@ export function DemoStoreProvider({ children }: { children: ReactNode }) {
         return;
       }
       setState(res.state);
-      showToast('Thanks for subscribing to Novella!');
+      showToast('Thanks for subscribing to TheChrismassFrost!');
     },
     submitOrder: (input) => {
       const res = placeDemoOrder(state, input);
@@ -203,7 +203,7 @@ export function DemoStoreProvider({ children }: { children: ReactNode }) {
       const res = signInDemoCustomer(state, email, pass);
       if (res.error) return res.error;
       setState(res.state);
-      showToast('Welcome back to Novella');
+      showToast('Welcome back to TheChrismassFrost');
       return null;
     },
     registerAccount: (input) => {

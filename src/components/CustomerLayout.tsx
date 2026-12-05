@@ -120,7 +120,7 @@ export function CustomerLayout() {
       <header className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-[#e9e6df]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
           <div className="py-2.5 md:py-3 md:min-h-[72px] flex flex-wrap md:flex-nowrap items-center justify-between gap-x-2 gap-y-2.5 md:gap-8 md:border-b md:border-[#e9e6df]">
-            {/* Brand Shield Emblem + NOVELLA Wordmark */}
+            {/* Brand Shield Emblem + THECHRISMASSFROST Wordmark */}
             <Link
               to="/"
               onClick={() => setMobileMenuOpen(false)}
@@ -131,9 +131,9 @@ export function CustomerLayout() {
                 style={{ clipPath: 'polygon(0 0, 100% 0, 100% 70%, 50% 100%, 0 70%)' }}
                 aria-hidden="true"
               >
-                N
+                T
               </span>
-              <span>NOVELLA</span>
+              <span>THECHRISMASSFROST</span>
             </Link>
 
             {/* Centered Search Form */}
@@ -327,9 +327,9 @@ export function CustomerLayout() {
                   style={{ clipPath: 'polygon(0 0, 100% 0, 100% 70%, 50% 100%, 0 70%)' }}
                   aria-hidden="true"
                 >
-                  N
+                  T
                 </span>
-                <span>NOVELLA</span>
+                <span>THECHRISMASSFROST</span>
               </span>
               <button
                 type="button"
@@ -468,9 +468,9 @@ export function CustomerLayout() {
                   style={{ clipPath: 'polygon(0 0, 100% 0, 100% 70%, 50% 100%, 0 70%)' }}
                   aria-hidden="true"
                 >
-                  N
+                  T
                 </span>
-                <span>NOVELLA</span>
+                <span>THECHRISMASSFROST</span>
               </div>
               <p className="text-[11px] text-[#c8c4bd] leading-relaxed">
                 Single-retailer online store demo for Kenya (KES). Quality products for everyday
@@ -552,7 +552,7 @@ export function CustomerLayout() {
           </div>
 
           <div className="border-t border-[#45423d] mt-7 pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] text-[#aaa69e]">
-            <span>© 2026 NOVELLA Kenya (Demo Storefront). Local placeholder dataset only.</span>
+            <span>© 2026 THECHRISMASSFROST Kenya (Demo Storefront). Local placeholder dataset only.</span>
             <span>Simulated Privacy · Placeholder Terms · Demo Cookie Notice</span>
           </div>
         </div>

@@ -17,11 +17,11 @@ React + Vite for the frontend. The backend demo uses Firebase Authentication and
 
 ## Product Purpose
 
-Novella is being planned as a single-retailer online shop for customers in Kenya, with a staff-facing area to operate the store. The intended launch market is Kenya and prices are in KES.
+TheChrismassFrost is being planned as a single-retailer online shop for customers in Kenya, with a staff-facing area to operate the store. The intended launch market is Kenya and prices are in KES.
 
 ## Positioning
 
-The product's distinctive customer promise or reason to choose Novella over other Kenyan retailers is undecided.
+The product's distinctive customer promise or reason to choose TheChrismassFrost over other Kenyan retailers is undecided.
 
 ## Operating Context
 

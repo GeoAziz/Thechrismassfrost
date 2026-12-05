@@ -52,7 +52,7 @@ export function CustomerLayout() {
       <header className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-[#e9e6df]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
           <div className="min-h-[60px] md:min-h-[72px] py-2.5 md:py-3 flex flex-wrap md:flex-nowrap items-center justify-between gap-2.5 md:gap-8 border-b border-[#e9e6df]">
-            {/* Brand Shield Emblem + NOVELLA Wordmark */}
+            {/* Brand Shield Emblem + THECHRISMASSFROST Wordmark */}
             <Link
               to="/"
               onClick={() => setMobileMenuOpen(false)}
@@ -63,9 +63,9 @@ export function CustomerLayout() {
                 style={{ clipPath: 'polygon(0 0, 100% 0, 100% 70%, 50% 100%, 0 70%)' }}
                 aria-hidden="true"
               >
-                N
+                T
               </span>
-              <span>NOVELLA</span>
+              <span>THECHRISMASSFROST</span>
             </Link>
 
             {/* Centered Search Form */}
@@ -221,7 +221,7 @@ export function CustomerLayout() {
           />
           <aside className="relative z-10 w-[min(300px,85vw)] bg-white h-full shadow-2xl flex flex-col overflow-y-auto">
             <div className="flex items-center justify-between px-4 py-3.5 border-b border-[#e9e6df]">
-              <span className="text-sm font-extrabold tracking-[0.16em] text-[#24221f]">NOVELLA</span>
+              <span className="text-sm font-extrabold tracking-[0.16em] text-[#24221f]">THECHRISMASSFROST</span>
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
@@ -351,9 +351,9 @@ export function CustomerLayout() {
                   style={{ clipPath: 'polygon(0 0, 100% 0, 100% 70%, 50% 100%, 0 70%)' }}
                   aria-hidden="true"
                 >
-                  N
+                  T
                 </span>
-                <span>NOVELLA</span>
+                <span>THECHRISMASSFROST</span>
               </div>
               <p className="text-[11px] text-[#c8c4bd] leading-relaxed">
                 Single-retailer online store demo for Kenya (KES). Quality products for everyday
@@ -435,7 +435,7 @@ export function CustomerLayout() {
           </div>
 
           <div className="border-t border-[#45423d] mt-7 pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] text-[#aaa69e]">
-            <span>© 2026 NOVELLA Kenya (Demo Storefront). Local placeholder dataset only.</span>
+            <span>© 2026 THECHRISMASSFROST Kenya (Demo Storefront). Local placeholder dataset only.</span>
             <span>Simulated Privacy · Placeholder Terms · Demo Cookie Notice</span>
           </div>
         </div>
