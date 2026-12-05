@@ -22,6 +22,11 @@ export function ProductCard({
   const compareAtPrice = primaryVariant?.compareAtPriceKes;
   const hasDiscount = typeof compareAtPrice === 'number' && compareAtPrice > startingPrice;
   const totalStock = product.variants.reduce((acc, v) => acc + v.stock, 0);
+  const verifiedReviews = product.reviews.filter((review) => !review.isPlaceholder);
+  const verifiedRating =
+    verifiedReviews.length > 0
+      ? verifiedReviews.reduce((sum, review) => sum + review.rating, 0) / verifiedReviews.length
+      : null;
 
   return (
     <article className="group border border-[#efede8] rounded-lg overflow-hidden bg-white relative min-w-0 flex flex-col transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_40px_rgba(35,31,26,0.10)]">
@@ -46,7 +51,7 @@ export function ProductCard({
               : `Save ${product.name} to wishlist`
           }
           aria-pressed={isWishlisted}
-          className="absolute right-2.5 top-2.5 w-8 h-8 rounded-full bg-white/90 flex items-center justify-center hover:bg-white transition-colors cursor-pointer"
+          className="absolute right-2.5 top-2.5 w-11 h-11 rounded-full bg-white/90 flex items-center justify-center hover:bg-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b673f] focus-visible:ring-offset-2"
         >
           <Heart
             className={`w-4 h-4 ${
@@ -66,12 +71,18 @@ export function ProductCard({
           </h3>
           <p className="text-[11px] text-[#77736d] mt-0.5 truncate">
             {product.category}
-            {totalStock === 0 ? ' · Out of stock' : ''}
+            {totalStock === 0 ? ' · Demo stock unavailable' : ''}
           </p>
-          <div className="text-[11px] text-[#b28b45] mt-1 flex items-center gap-1 tabular-nums">
-            <span aria-label={`Rated ${product.rating} out of 5`}>★★★★★</span>
-            <span className="text-[#77736d]">({product.reviewCount})</span>
-          </div>
+          {verifiedRating !== null && (
+            <div className="text-[11px] text-[#b28b45] mt-1 flex items-center gap-1 tabular-nums">
+              <span aria-label={`Rated ${verifiedRating.toFixed(1)} out of 5`}>
+                {Array.from({ length: 5 }, (_, index) => (
+                  <span key={index}>{index < Math.round(verifiedRating) ? '★' : '☆'}</span>
+                ))}
+              </span>
+              <span className="text-[#77736d]">({verifiedReviews.length})</span>
+            </div>
+          )}
         </div>
 
         <div className="flex items-center gap-2 pt-1">
@@ -87,15 +98,15 @@ export function ProductCard({
           </div>
           <button
             type="button"
-            title={primaryVariant && primaryVariant.stock > 0 ? 'Add to cart' : 'Out of stock'}
+            title={primaryVariant && primaryVariant.stock > 0 ? 'Add to cart' : 'Unavailable in demo stock'}
             aria-label={
               primaryVariant && primaryVariant.stock > 0
                 ? `Add ${product.name} to cart`
-                : `${product.name} is out of stock`
+                : `${product.name} is unavailable in demo stock`
             }
             disabled={!primaryVariant || primaryVariant.stock <= 0}
             onClick={() => primaryVariant && onQuickAdd(product.id, primaryVariant.id)}
-            className="ml-auto w-7 h-7 rounded-[5px] border border-[#e5e1da] bg-white text-[#24221f] flex items-center justify-center hover:bg-[#24221f] hover:text-white hover:border-[#24221f] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer shrink-0"
+            className="ml-auto w-11 h-11 rounded-[5px] border border-[#e5e1da] bg-white text-[#24221f] flex items-center justify-center hover:bg-[#24221f] hover:text-white hover:border-[#24221f] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b673f] focus-visible:ring-offset-2"
           >
             <Plus className="w-4 h-4" aria-hidden="true" />
           </button>

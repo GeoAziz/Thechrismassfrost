@@ -348,7 +348,12 @@ export function CheckoutPage() {
 
             {/* Step 2: Kenyan Delivery Zone & Address */}
             <div className="p-5 bg-white border border-[#e9e6df] rounded-[9px] space-y-4">
-              <h2 className="text-base font-bold text-[#24221f]">2. Kenyan Delivery Details</h2>
+              <div>
+                <h2 className="text-base font-bold text-[#24221f]">2. Kenyan Delivery Details</h2>
+                <p className="mt-1 text-xs text-[#77736d]">
+                  Zone fees and delivery timings are demo estimates, not verified promises.
+                </p>
+              </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label htmlFor="chk-name" className="block text-xs text-[#4f4b45] mb-1">
@@ -413,7 +418,7 @@ export function CheckoutPage() {
 
               <div>
                 <label htmlFor="chk-zone" className="block text-xs text-[#4f4b45] mb-1">
-                  Delivery Zone / Pickup Option
+                  Demo Delivery Zone / Pickup Option
                 </label>
                 <select
                   id="chk-zone"

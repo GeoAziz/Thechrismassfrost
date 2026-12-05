@@ -2,13 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { ChevronDown, Heart, Menu, Search, ShoppingBag, User, X } from 'lucide-react';
 import { useDemoStore } from '../context/DemoStoreContext';
-import { formatKes } from '../lib/demoRepository';
 import { PRODUCT_CATEGORIES } from '../types/store';
 
 const DISCOVERY_LINKS: readonly { view: string; label: string; badge?: string }[] = [
   { view: 'new', label: 'New Arrivals' },
   { view: 'deals', label: 'Top Deals', badge: 'Hot' },
-  { view: 'bestsellers', label: 'Best Sellers' },
+  { view: 'bestsellers', label: 'Featured Picks' },
 ];
 
 export function CustomerLayout() {
@@ -89,30 +88,21 @@ export function CustomerLayout() {
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#24221f]">
-      {/* Slim Announcement Strip (Single-Retailer Kenyan Storefront Copy — No Marketplace Claims) */}
-      <div className="bg-[#f2f0eb] text-[#4f4b45] text-[11px] px-4 py-1.5">
+      <div className="bg-[#173d2d] px-4 py-2 text-[11px] text-white">
         <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
-          <span className="tabular-nums">
-            Free shipping on orders over {formatKes(state.settings.freeDeliveryThresholdKes)}
-          </span>
-          <span className="hidden sm:inline border-l border-[#d9d4ca] pl-5">
-            Easy 30-day returns (Demo)
-          </span>
+          <span>Christmas shopping for Kenya · Prices in KES · Local demo data</span>
           <Link
             to="/track"
-            className="hidden sm:inline border-l border-[#d9d4ca] pl-5 hover:text-[#24221f] hover:underline"
+            className="hidden sm:inline border-l border-white/30 pl-5 hover:underline"
           >
             Track Order
           </Link>
           <Link
             to="/support"
-            className="hidden sm:inline border-l border-[#d9d4ca] pl-5 hover:text-[#24221f] hover:underline"
+            className="hidden sm:inline border-l border-white/30 pl-5 hover:underline"
           >
             Help Center
           </Link>
-          <span className="hidden md:inline border-l border-[#d9d4ca] pl-5 text-[#77736d]">
-            Local Demo Storefront (Placeholder Data)
-          </span>
         </div>
       </div>
 
@@ -139,7 +129,7 @@ export function CustomerLayout() {
             {/* Centered Search Form */}
             <form
               onSubmit={handleSearchSubmit}
-              className="order-3 md:order-2 w-full md:flex-1 max-w-[600px] h-9 sm:h-10 flex border border-[#d9d6d0] rounded-[5px] overflow-hidden bg-white focus-within:border-[#24221f]"
+              className="order-3 md:order-2 w-full md:flex-1 max-w-[600px] min-h-11 flex border border-[#d9d6d0] rounded-[5px] overflow-hidden bg-white focus-within:border-[#24221f]"
             >
               <input
                 type="search"
@@ -164,7 +154,7 @@ export function CustomerLayout() {
                 to="/account"
                 aria-label="Account"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-9 h-9 sm:w-auto sm:h-auto flex items-center justify-center sm:flex-col sm:gap-0.5 text-[11px] font-medium text-[#24221f] hover:text-[#b18b58] transition-colors whitespace-nowrap rounded-[5px]"
+                className="min-w-11 min-h-11 sm:w-auto sm:h-auto flex items-center justify-center sm:flex-col sm:gap-0.5 text-[11px] font-medium text-[#24221f] hover:text-[#b18b58] transition-colors whitespace-nowrap rounded-[5px]"
               >
                 <User className="w-[18px] h-[18px]" aria-hidden="true" />
                 <span className="hidden sm:inline">Account</span>
@@ -174,7 +164,7 @@ export function CustomerLayout() {
                 to="/wishlist"
                 aria-label={`Wishlist (${wishlistIds.length})`}
                 onClick={() => setMobileMenuOpen(false)}
-                className="relative w-9 h-9 sm:w-auto sm:h-auto flex items-center justify-center sm:flex-col sm:gap-0.5 text-[11px] font-medium text-[#24221f] hover:text-[#b18b58] transition-colors whitespace-nowrap rounded-[5px]"
+                className="relative min-w-11 min-h-11 sm:w-auto sm:h-auto flex items-center justify-center sm:flex-col sm:gap-0.5 text-[11px] font-medium text-[#24221f] hover:text-[#b18b58] transition-colors whitespace-nowrap rounded-[5px]"
               >
                 <Heart className="w-[18px] h-[18px]" aria-hidden="true" />
                 <span className="hidden sm:inline">Wishlist</span>
@@ -189,7 +179,7 @@ export function CustomerLayout() {
                 to="/cart"
                 aria-label={`Cart (${bagCount})`}
                 onClick={() => setMobileMenuOpen(false)}
-                className="relative w-9 h-9 sm:w-auto sm:h-auto flex items-center justify-center sm:flex-col sm:gap-0.5 text-[11px] font-medium text-[#24221f] hover:text-[#b18b58] transition-colors whitespace-nowrap rounded-[5px]"
+                className="relative min-w-11 min-h-11 sm:w-auto sm:h-auto flex items-center justify-center sm:flex-col sm:gap-0.5 text-[11px] font-medium text-[#24221f] hover:text-[#b18b58] transition-colors whitespace-nowrap rounded-[5px]"
               >
                 <ShoppingBag className="w-[18px] h-[18px]" aria-hidden="true" />
                 <span className="hidden sm:inline">Cart</span>
@@ -205,7 +195,7 @@ export function CustomerLayout() {
                 aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
                 aria-expanded={mobileMenuOpen}
                 aria-controls="mobile-catalog-navigation"
-                className="md:hidden ml-0.5 w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center border border-[#d9d6d0] rounded-[5px] text-[#24221f] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b673f] focus-visible:ring-offset-2"
+                className="md:hidden ml-0.5 w-11 h-11 flex items-center justify-center border border-[#d9d6d0] rounded-[5px] text-[#24221f] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b673f] focus-visible:ring-offset-2"
               >
                 {mobileMenuOpen ? (
                   <X className="w-5 h-5" aria-hidden="true" />
@@ -279,6 +269,12 @@ export function CustomerLayout() {
                 </div>
               </div>
             </div>
+            <Link
+              to="/#christmas-gift-guide"
+              className="inline-flex min-h-11 shrink-0 items-center rounded px-2.5 font-semibold text-[#765832] transition-colors hover:text-[#8d4a3e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b673f] focus-visible:ring-offset-2"
+            >
+              Christmas Gift Guide
+            </Link>
             {DISCOVERY_LINKS.map(({ view, label, badge }) => {
               const isActive = activeView === view;
               return (
@@ -348,6 +344,13 @@ export function CustomerLayout() {
               <div className="space-y-2">
                 <p className="px-1 text-xs font-semibold text-[#77736d]">Discover</p>
                 <div className="grid grid-cols-2 gap-1.5">
+                  <Link
+                    to="/#christmas-gift-guide"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex min-h-11 items-center rounded bg-[#173d2d] px-3 text-sm font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b673f] focus-visible:ring-inset"
+                  >
+                    Christmas Gift Guide
+                  </Link>
                   <Link
                     to="/shop"
                     aria-current={isShopAllActive ? 'page' : undefined}
@@ -500,7 +503,7 @@ export function CustomerLayout() {
                 to="/shop?view=bestsellers"
                 className="block text-[11px] text-[#c8c4bd] hover:text-white"
               >
-                Best Sellers
+                Featured Picks
               </Link>
               <Link to="/wishlist" className="block text-[11px] text-[#c8c4bd] hover:text-white">
                 Wishlist

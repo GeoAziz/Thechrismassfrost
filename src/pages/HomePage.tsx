@@ -1,11 +1,45 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Headphones, RotateCcw, ShieldCheck, Truck } from 'lucide-react';
+import {
+  ArrowRight,
+  Gift,
+  ShieldCheck,
+  Snowflake,
+} from 'lucide-react';
+import heroLifestyleImg from '../assets/images/novella_hero_lifestyle_1796488603390.jpg';
+import newsletterProductImg from '../assets/images/product_kisii_carafe_1796488602636.jpg';
 import { ProductArtwork } from '../components/ProductArtwork';
 import { ProductCard } from '../components/ProductCard';
 import { useDemoStore } from '../context/DemoStoreContext';
 import { formatKes } from '../lib/demoRepository';
 import { PRODUCT_CATEGORIES } from '../types/store';
+
+const giftGuideGroups = [
+  {
+    title: 'Shop by recipient',
+    links: [
+      { label: 'For little ones', detail: 'Toys, books & everyday finds', to: '/shop?category=Baby%20%26%20Kids' },
+      { label: 'For home hosts', detail: 'Comforts for a welcoming home', to: '/shop?category=Home%20%26%20Living' },
+      { label: 'For tech lovers', detail: 'Useful gadgets & accessories', to: '/shop?category=Electronics' },
+    ],
+  },
+  {
+    title: 'Shop by budget',
+    links: [
+      { label: 'Under KES 2,000', detail: 'Thoughtful little gifts', to: '/shop?max=2000' },
+      { label: 'KES 2,000–5,000', detail: 'Lovely gifts with room to choose', to: '/shop?min=2000&max=5000' },
+      { label: 'Over KES 5,000', detail: 'A little something extra', to: '/shop?min=5000' },
+    ],
+  },
+  {
+    title: 'Shop by gift type',
+    links: [
+      { label: 'Gourmet gift boxes', detail: 'A Kenyan pantry-inspired treat', to: '/shop?q=gift' },
+      { label: 'Home comforts', detail: 'Cosy, useful pieces for home', to: '/shop?category=Home%20%26%20Living' },
+      { label: 'Beauty & self-care', detail: 'Little moments of care', to: '/shop?category=Beauty' },
+    ],
+  },
+];
 
 export function HomePage() {
   const {
@@ -14,13 +48,35 @@ export function HomePage() {
     toggleSavedProduct,
     addItemToBag,
     subscribeNewsletter,
-    showToast,
   } = useDemoStore();
   const [newsletterEmail, setNewsletterEmail] = useState('');
 
-  const activeProducts = state.products.filter((p) => p.active);
-  const trendingProducts = activeProducts.filter((p) => p.featured).slice(0, 5);
-  const recommendedProducts = activeProducts.slice(5, 10);
+  const today = new Date().toISOString().slice(0, 10);
+  const activeProducts = state.products.filter((product) => product.active);
+  const featuredProducts = activeProducts.filter((product) => product.featured).slice(0, 5);
+  const christmasCampaign = state.campaigns.find(
+    (campaign) =>
+      campaign.id === 'camp-christmas' &&
+      campaign.active &&
+      campaign.startsAt <= today &&
+      campaign.endsAt >= today,
+  );
+  const festiveCoupon = state.coupons.find(
+    (coupon) =>
+      coupon.code.toUpperCase() === 'FESTIVE10' &&
+      coupon.active &&
+      coupon.expiresAt >= today,
+  );
+  const giftBox = activeProducts.find((product) => product.slug === 'gourmet-gift-box');
+  const seasonalDeals = activeProducts
+    .filter((product) =>
+      product.variants.some(
+        (variant) =>
+          typeof variant.compareAtPriceKes === 'number' &&
+          variant.compareAtPriceKes > variant.priceKes,
+      ),
+    )
+    .slice(0, 4);
 
   const handleNewsletterSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -31,101 +87,228 @@ export function HomePage() {
 
   return (
     <div className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-3 pb-4 space-y-8">
-      {/* 1. Hero Showcase */}
       <section
-        className="relative rounded-[9px] overflow-hidden min-h-[290px] sm:min-h-[320px] flex items-center bg-[#f2eee6]"
-        aria-label="Storefront hero"
+        className="relative isolate min-h-[390px] sm:min-h-[420px] overflow-hidden rounded-xl bg-[#173d2d] text-white"
+        aria-label="Christmas storefront"
       >
         <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{
-            backgroundImage: "url('/src/assets/images/novella_hero_lifestyle_1796488603390.jpg')",
-          }}
+          className="absolute inset-0 -z-20 bg-cover bg-center opacity-55"
+          style={{ backgroundImage: `url(${heroLifestyleImg})` }}
           aria-hidden="true"
         />
         <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(90deg, #f2eee6 0%, #f2eee6 44%, rgba(242,238,230,0.82) 62%, rgba(242,238,230,0.22) 100%)',
-          }}
+          className="absolute inset-0 -z-10 bg-gradient-to-r from-[#173d2d] via-[#173d2d]/95 to-[#173d2d]/30"
           aria-hidden="true"
         />
-
-        <div className="relative z-10 py-10 px-6 sm:px-[7%] max-w-[590px]">
-          <p className="text-[11px] font-bold tracking-[0.13em] uppercase text-[#9b7752]">
-            Quality. Style. Everyday.
+        <Snowflake
+          className="absolute right-8 top-8 h-8 w-8 text-white/60 sm:right-12 sm:top-10 sm:h-10 sm:w-10"
+          aria-hidden="true"
+        />
+        <div className="relative max-w-[650px] px-6 py-10 sm:px-[7%] sm:py-14">
+          <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#f1d5a5]">
+            <Gift className="h-4 w-4" aria-hidden="true" />
+            The Christmas Edit · Kenya
           </p>
-          <h1 className="text-3xl sm:text-[43px] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#24221f] mt-2 mb-3 text-balance">
-            Everything You Love,
-            <br />
-            <span className="text-[#a77e5c]">All in One Place.</span>
+          <h1 className="mt-4 text-4xl font-extrabold leading-[1.05] tracking-[-0.035em] text-balance sm:text-6xl">
+            Make their Christmas a little more thoughtful.
           </h1>
-          <p className="text-[13px] sm:text-sm text-[#4f4b45] max-w-[400px] leading-relaxed mb-5">
-            Shop everyday products across 8 categories priced in KES with Kenyan delivery zones,
-            guest or account checkout, and simulated M-Pesa verification.
+          <p className="mt-4 max-w-[460px] text-sm leading-relaxed text-white/85 sm:text-base">
+            Discover festive finds, gourmet gift boxes, and little ways to make the season feel
+            special.
           </p>
-          <Link
-            to="/shop"
-            className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-[5px] bg-[#24221f] text-white text-xs font-semibold hover:bg-[#49443d] transition-colors"
-          >
-            <span>Shop Now</span>
-            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-          </Link>
-
-          <div className="flex flex-wrap items-center gap-5 sm:gap-7 mt-5 text-[11px] font-medium text-[#24221f]">
-            <span className="inline-flex items-center gap-1.5">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#9b7752]" aria-hidden="true" />
-              Secure Payments
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <RotateCcw className="w-3.5 h-3.5 text-[#9b7752]" aria-hidden="true" />
-              Premium Quality
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Truck className="w-3.5 h-3.5 text-[#9b7752]" aria-hidden="true" />
-              Fast Delivery
-            </span>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link
+              to="/shop?category=Electronics&view=deals"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-[#f1d5a5] px-5 text-sm font-bold text-[#173d2d] transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#173d2d]"
+            >
+              Shop the Christmas Edit <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link
+              to="/#christmas-gift-guide"
+              className="inline-flex min-h-11 items-center justify-center rounded-md border border-white/60 px-5 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#173d2d]"
+            >
+              Explore the Gift Guide
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* 2. Shop by Category (8 Circular Category Tiles) */}
-      <section className="space-y-4">
-        <div className="flex items-center justify-between gap-4">
-          <h2 className="text-lg sm:text-[19px] font-bold tracking-[-0.02em] text-[#24221f]">
-            Shop by Category
-          </h2>
-          <Link
-            to="/shop"
-            className="text-xs font-semibold text-[#24221f] hover:text-[#b18b58] inline-flex items-center gap-1"
-          >
-            <span>View all categories</span>
-            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-          </Link>
+      <section aria-labelledby="christmas-edit-heading" className="space-y-5">
+        <div className="grid gap-4 lg:grid-cols-[1.05fr_.95fr]">
+          <div className="relative overflow-hidden rounded-xl bg-[#f5f0e5] p-6 sm:p-8">
+            <Snowflake
+              className="absolute -right-2 -top-2 h-24 w-24 text-[#d9c9a8]/50"
+              aria-hidden="true"
+            />
+            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#8d4a3e]">
+              A season for giving
+            </p>
+            <h2
+              id="christmas-edit-heading"
+              className="mt-2 text-2xl font-extrabold tracking-[-0.03em] text-[#24221f] sm:text-3xl"
+            >
+              {christmasCampaign?.title ?? 'Christmas Edit'}
+            </h2>
+            <p className="mt-2 max-w-md text-sm leading-relaxed text-[#5e5a54]">
+              Browse seasonal picks from the demo collection, including festive gifts and
+              electronics.
+            </p>
+            {festiveCoupon && (
+              <div className="mt-5 inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border border-[#ded4c2] bg-white/80 px-3 py-2 text-sm text-[#24221f]">
+                <span>Use</span>
+                <code className="rounded bg-[#173d2d] px-2 py-1 font-bold text-white">
+                  {festiveCoupon.code}
+                </code>
+                <span>
+                  for{' '}
+                  {festiveCoupon.discountType === 'percent'
+                    ? `${festiveCoupon.discountValue}% off`
+                    : `${formatKes(festiveCoupon.discountValue)} off`}{' '}
+                  orders from {formatKes(festiveCoupon.minOrderKes)}
+                </span>
+              </div>
+            )}
+            <p className="mt-2 text-xs text-[#77736d]">
+              Demo offer and sample catalog pricing. Enter the code in your cart; expiry and
+              eligibility are checked there.
+            </p>
+            <Link
+              to="/shop?category=Electronics&view=deals"
+              className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-[#173d2d] underline decoration-[#b18b58] underline-offset-4 hover:text-[#8d4a3e]"
+            >
+              Explore seasonal deals <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          {giftBox && (
+            <div className="grid grid-cols-1 items-stretch gap-3 rounded-xl border border-[#e9e6df] bg-white p-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] sm:items-center">
+              <div className="space-y-2 px-1 py-2 sm:px-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f5f0e5] px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-[#765832]">
+                  <Gift className="h-3.5 w-3.5" aria-hidden="true" />
+                  Gift pick
+                </span>
+                <h3 className="text-xl font-bold text-[#24221f]">Gourmet gift boxes</h3>
+                <p className="text-xs leading-relaxed text-[#77736d]">
+                  A Kenyan pantry-inspired gift idea, available in the sample catalog.
+                </p>
+              </div>
+              <ProductCard
+                product={giftBox}
+                isWishlisted={wishlistIds.includes(giftBox.id)}
+                onToggleWishlist={toggleSavedProduct}
+                onQuickAdd={(productId, variantId) => addItemToBag(productId, variantId, 1)}
+              />
+            </div>
+          )}
         </div>
 
-        <div className="grid grid-cols-4 lg:grid-cols-8 gap-3 sm:gap-4">
+        {seasonalDeals.length > 0 && (
+          <div className="space-y-3">
+            <div className="flex items-end justify-between gap-3">
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#8d4a3e]">
+                  Seasonal price drops
+                </p>
+                <h3 className="mt-1 text-lg font-bold text-[#24221f]">Festive finds on offer</h3>
+              </div>
+              <Link
+                to="/shop?view=deals"
+                className="inline-flex min-h-11 shrink-0 items-center gap-1 text-xs font-semibold text-[#24221f] hover:text-[#8d4a3e]"
+              >
+                View all deals <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
+              {seasonalDeals.map((product) => (
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  isWishlisted={wishlistIds.includes(product.id)}
+                  onToggleWishlist={toggleSavedProduct}
+                  onQuickAdd={(productId, variantId) => addItemToBag(productId, variantId, 1)}
+                />
+              ))}
+            </div>
+          </div>
+        )}
+      </section>
+
+      <section id="christmas-gift-guide" className="scroll-mt-28 space-y-5">
+        <div className="max-w-2xl">
+          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#8d4a3e]">
+            Find just the right thing
+          </p>
+          <h2 className="mt-1 text-2xl font-extrabold tracking-[-0.03em] text-[#24221f] sm:text-3xl">
+            The Christmas Gift Guide
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-[#77736d]">
+            Start with who you are shopping for, choose a budget, or browse by the kind of gift.
+          </p>
+        </div>
+
+        <div className="grid gap-5 lg:grid-cols-3">
+          {giftGuideGroups.map((group) => (
+            <div key={group.title} className="rounded-xl border border-[#e9e6df] bg-white p-4 sm:p-5">
+              <h3 className="mb-3 text-sm font-bold text-[#24221f]">{group.title}</h3>
+              <div className="space-y-2">
+                {group.links.map((item) => (
+                  <Link
+                    key={item.label}
+                    to={item.to}
+                    className="group flex min-h-14 items-center justify-between gap-3 rounded-lg bg-[#faf9f6] px-3 py-2.5 transition-colors hover:bg-[#f5f0e5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b673f]"
+                  >
+                    <span>
+                      <span className="block text-sm font-semibold text-[#24221f]">{item.label}</span>
+                      <span className="mt-0.5 block text-[11px] text-[#77736d]">{item.detail}</span>
+                    </span>
+                    <ArrowRight
+                      className="h-4 w-4 shrink-0 text-[#8d4a3e] transition-transform group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="space-y-4">
+        <div className="flex items-center justify-between gap-4">
+          <div>
+            <h2 className="text-lg font-bold tracking-[-0.02em] text-[#24221f]">
+              Shop by Category
+            </h2>
+            <p className="mt-1 text-xs text-[#77736d]">Explore the full sample catalog.</p>
+          </div>
+          <Link
+            to="/shop"
+            className="inline-flex min-h-11 items-center gap-1 text-xs font-semibold text-[#24221f] hover:text-[#8d4a3e]"
+          >
+            View all categories <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+        </div>
+        <div className="grid grid-cols-4 gap-3 sm:gap-4 lg:grid-cols-8">
           {PRODUCT_CATEGORIES.map((category) => {
-            const firstMatch = activeProducts.find((p) => p.category === category);
+            const firstMatch = activeProducts.find((product) => product.category === category);
             return (
               <Link
                 key={category}
                 to={`/shop?category=${encodeURIComponent(category)}`}
-                className="group text-center flex flex-col items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#b18b58] rounded-lg p-1"
+                className="group flex min-h-24 flex-col items-center gap-2 rounded-lg p-1 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b673f]"
               >
-                <span className="w-16 h-16 sm:w-[82px] sm:h-[82px] rounded-full bg-[#f5f5f4] border border-[#efede8] overflow-hidden grid place-items-center transition-transform duration-300 group-hover:scale-105">
+                <span className="grid h-16 w-16 place-items-center overflow-hidden rounded-full border border-[#efede8] bg-[#f5f5f4] transition-transform group-hover:scale-105 sm:h-[82px] sm:w-[82px]">
                   {firstMatch ? (
                     <ProductArtwork
                       imageUrl={firstMatch.imageUrl}
-                      alt={category}
-                      className="w-full h-full"
+                      alt=""
+                      className="h-full w-full"
                     />
                   ) : (
-                    <span className="text-sm text-[#77736d]">✦</span>
+                    <span className="text-sm text-[#77736d]" aria-hidden="true">✦</span>
                   )}
                 </span>
-                <span className="text-[11px] sm:text-xs font-medium text-[#24221f] group-hover:text-[#b18b58] transition-colors">
+                <span className="text-[11px] font-medium text-[#24221f] group-hover:text-[#8d4a3e] sm:text-xs">
                   {category}
                 </span>
               </Link>
@@ -134,208 +317,81 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 3. 3-Card Promo Strip */}
-      <section aria-label="Promotional highlights">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-          <div className="min-h-[124px] rounded-[9px] p-5 bg-[#f3eee6] flex items-center justify-between gap-3 overflow-hidden">
-            <div className="space-y-1">
-              <p className="text-[10px] font-bold tracking-[0.13em] uppercase text-[#9b7752]">
-                Deal of the Day
-              </p>
-              <h3 className="text-lg font-bold leading-tight text-[#24221f]">Up to 60% Off</h3>
-              <p className="text-[11px] text-[#5e5a54]">On selected items only</p>
-              <Link
-                to="/shop?view=deals"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#24221f] hover:text-[#b18b58] pt-1"
-              >
-                <span>Shop Deals</span>
-                <ArrowRight className="w-3 h-3" aria-hidden="true" />
-              </Link>
-            </div>
-            <div className="w-24 h-24 rounded-lg overflow-hidden shrink-0">
-              <ProductArtwork imageUrl="svg:smartwatch" alt="Top deals preview" className="w-full h-full" />
-            </div>
-          </div>
-
-          <div className="min-h-[124px] rounded-[9px] p-5 bg-[#f0f1f1] flex items-center justify-between gap-3 overflow-hidden">
-            <div className="space-y-1">
-              <p className="text-[10px] font-bold tracking-[0.13em] uppercase text-[#9b7752]">
-                New Arrivals
-              </p>
-              <h3 className="text-lg font-bold leading-tight text-[#24221f]">Fresh Finds</h3>
-              <p className="text-[11px] text-[#5e5a54]">
-                Check out the latest products just for you
-              </p>
-              <Link
-                to="/shop?view=new"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#24221f] hover:text-[#b18b58] pt-1"
-              >
-                <span>Explore Now</span>
-                <ArrowRight className="w-3 h-3" aria-hidden="true" />
-              </Link>
-            </div>
-            <div className="w-24 h-24 rounded-lg overflow-hidden shrink-0">
-              <ProductArtwork imageUrl="svg:sneakers" alt="New arrivals preview" className="w-full h-full" />
-            </div>
-          </div>
-
-          <div className="min-h-[124px] rounded-[9px] p-5 bg-[#24221f] text-white flex items-center justify-between gap-3 overflow-hidden">
-            <div className="space-y-1">
-              <p className="text-[10px] font-bold tracking-[0.13em] uppercase text-[#d7b88c]">
-                Member Exclusive
-              </p>
-              <h3 className="text-lg font-bold leading-tight text-white">Extra 10% Off</h3>
-              <p className="text-[11px] text-[#d5d0c8]">
-                On qualifying orders above KES 2,000 (Demo)
-              </p>
-              <button
-                type="button"
-                onClick={() => showToast('Use demo code FESTIVE10 at cart or checkout')}
-                className="inline-flex items-center gap-1 text-xs font-semibold text-white hover:text-[#d7b88c] pt-1 cursor-pointer"
-              >
-                <span>Code FESTIVE10</span>
-                <ArrowRight className="w-3 h-3" aria-hidden="true" />
-              </button>
-            </div>
-            <div className="w-24 h-24 rounded-lg overflow-hidden shrink-0">
-              <ProductArtwork imageUrl="svg:headphones" alt="Member promo preview" className="w-full h-full" />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Trending Now (5-Column Desktop Product Grid) */}
       <section className="space-y-4">
         <div className="flex items-center justify-between gap-4">
-          <h2 className="text-lg sm:text-[19px] font-bold tracking-[-0.02em] text-[#24221f]">
-            Trending Now
-          </h2>
+          <h2 className="text-lg font-bold tracking-[-0.02em] text-[#24221f]">Featured Picks</h2>
           <Link
             to="/shop?view=bestsellers"
-            className="text-xs font-semibold text-[#24221f] hover:text-[#b18b58] inline-flex items-center gap-1"
+            className="inline-flex min-h-11 items-center gap-1 text-xs font-semibold text-[#24221f] hover:text-[#8d4a3e]"
           >
-            <span>View all products</span>
-            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            View all picks <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
         </div>
-
-        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3 sm:gap-3.5">
-          {trendingProducts.map((product) => (
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-5">
+          {featuredProducts.map((product) => (
             <ProductCard
               key={product.id}
               product={product}
               isWishlisted={wishlistIds.includes(product.id)}
               onToggleWishlist={toggleSavedProduct}
-              onQuickAdd={(pid, vid) => addItemToBag(pid, vid, 1)}
+              onQuickAdd={(productId, variantId) => addItemToBag(productId, variantId, 1)}
             />
           ))}
         </div>
       </section>
 
-      {/* 5. 4-Column Store Benefits Strip */}
       <section
-        aria-label="Store benefits"
-        className="bg-[#faf9f6] border border-[#efede8] rounded-[9px] px-5 py-4 grid grid-cols-2 lg:grid-cols-4 gap-4"
+        aria-label="Storefront demo information"
+        className="rounded-xl border border-[#e9e6df] bg-[#faf9f6] p-5 sm:p-6"
       >
-        <div className="flex items-center gap-3">
-          <Truck className="w-5 h-5 text-[#24221f] shrink-0" aria-hidden="true" />
+        <div className="flex items-start gap-3">
+          <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#526b55]" aria-hidden="true" />
           <div>
-            <p className="text-xs font-bold text-[#24221f]">Free Shipping</p>
-            <p className="text-[11px] text-[#77736d] tabular-nums">
-              On orders over {formatKes(state.settings.freeDeliveryThresholdKes)}
+            <h2 className="text-sm font-bold text-[#24221f]">Storefront preview</h2>
+            <p className="mt-1 text-xs leading-relaxed text-[#5e5a54]">
+              This is a local demo. Catalog details, ratings, prices, discounts, stock and delivery
+              information are sample data; checkout and M-Pesa/COD flows are simulated. No live
+              purchase or delivery is placed.
             </p>
           </div>
         </div>
-
-        <div className="flex items-center gap-3">
-          <RotateCcw className="w-5 h-5 text-[#24221f] shrink-0" aria-hidden="true" />
-          <div>
-            <p className="text-xs font-bold text-[#24221f]">Easy Returns</p>
-            <p className="text-[11px] text-[#77736d]">30-day return policy (Demo)</p>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-3">
-          <ShieldCheck className="w-5 h-5 text-[#24221f] shrink-0" aria-hidden="true" />
-          <div>
-            <p className="text-xs font-bold text-[#24221f]">Manual M-Pesa &amp; COD</p>
-            <p className="text-[11px] text-[#77736d]">Simulated verification workflow</p>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-3">
-          <Headphones className="w-5 h-5 text-[#24221f] shrink-0" aria-hidden="true" />
-          <div>
-            <p className="text-xs font-bold text-[#24221f]">Customer Support</p>
-            <p className="text-[11px] text-[#77736d]">Track orders &amp; open tickets</p>
-          </div>
-        </div>
       </section>
 
-      {/* 6. Recommended for You (Second 5-Column Product Grid) */}
-      <section className="space-y-4">
-        <div className="flex items-center justify-between gap-4">
-          <h2 className="text-lg sm:text-[19px] font-bold tracking-[-0.02em] text-[#24221f]">
-            Recommended for You
-          </h2>
-          <Link
-            to="/shop"
-            className="text-xs font-semibold text-[#24221f] hover:text-[#b18b58] inline-flex items-center gap-1"
-          >
-            <span>View all recommendations</span>
-            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3 sm:gap-3.5">
-          {recommendedProducts.map((product) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              isWishlisted={wishlistIds.includes(product.id)}
-              onToggleWishlist={toggleSavedProduct}
-              onQuickAdd={(pid, vid) => addItemToBag(pid, vid, 1)}
+      <section className="rounded-xl bg-[#f5f0e5] p-5 sm:px-6 sm:py-6">
+        <div className="flex flex-col items-start gap-5 md:flex-row md:items-center">
+          <div className="hidden h-[72px] w-24 shrink-0 overflow-hidden rounded-md sm:block">
+            <ProductArtwork
+              imageUrl={newsletterProductImg}
+              alt=""
+              className="h-full w-full"
             />
-          ))}
+          </div>
+          <div className="flex-1 space-y-0.5">
+            <h2 className="text-base font-bold text-[#24221f] sm:text-lg">Seasonal updates</h2>
+            <p className="text-xs text-[#4f4b45]">
+              Newsletter signups are saved locally in this demo only.
+            </p>
+          </div>
+          <form onSubmit={handleNewsletterSubmit} className="flex min-h-11 w-full md:w-[390px]">
+            <input
+              type="email"
+              required
+              value={newsletterEmail}
+              onChange={(e) => setNewsletterEmail(e.target.value)}
+              placeholder="Enter your email"
+              aria-label="Newsletter email address"
+              className="min-w-0 flex-1 rounded-l-md border border-r-0 border-[#ded9cf] bg-white px-3 text-sm focus:border-[#24221f] focus:outline-none"
+            />
+            <button
+              type="submit"
+              className="min-h-11 shrink-0 rounded-r-md bg-[#173d2d] px-5 text-xs font-semibold text-white transition-colors hover:bg-[#285a40] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b673f] focus-visible:ring-offset-2"
+            >
+              Subscribe
+            </button>
+          </form>
         </div>
       </section>
 
-      {/* 7. Stay in the Loop Newsletter */}
-      <section className="bg-[#f5f2eb] rounded-[9px] p-5 sm:px-6 flex flex-col md:flex-row items-start md:items-center gap-5">
-        <div className="w-24 h-[72px] rounded-[5px] overflow-hidden shrink-0 hidden sm:block">
-          <ProductArtwork
-            imageUrl="/src/assets/images/product_kisii_carafe_1796488602636.jpg"
-            alt="TheChrismassFrost newsletter showcase"
-            className="w-full h-full"
-          />
-        </div>
-
-        <div className="flex-1 space-y-0.5">
-          <h3 className="text-base sm:text-lg font-bold text-[#24221f]">Stay in the Loop</h3>
-          <p className="text-xs text-[#4f4b45]">
-            Subscribe to get demo offer updates, restock alerts, and seasonal highlights (stored
-            locally).
-          </p>
-        </div>
-
-        <form onSubmit={handleNewsletterSubmit} className="flex w-full md:w-[390px] h-10">
-          <input
-            type="email"
-            required
-            value={newsletterEmail}
-            onChange={(e) => setNewsletterEmail(e.target.value)}
-            placeholder="Enter your email"
-            aria-label="Newsletter email address"
-            className="flex-1 min-w-0 bg-white border border-[#ded9cf] border-r-0 px-3 text-sm rounded-l-[5px] focus:outline-none focus:border-[#24221f]"
-          />
-          <button
-            type="submit"
-            className="px-5 bg-[#24221f] text-white text-xs font-semibold rounded-r-[5px] hover:bg-[#49443d] transition-colors cursor-pointer shrink-0"
-          >
-            Subscribe
-          </button>
-        </form>
-      </section>
     </div>
   );
 }

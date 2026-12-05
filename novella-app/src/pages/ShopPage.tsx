@@ -26,9 +26,9 @@ export function ShopPage() {
   const [minPrice, setMinPrice] = useState(searchParams.get('min') ?? '');
   const [maxPrice, setMaxPrice] = useState(searchParams.get('max') ?? '');
   const [inStockOnly, setInStockOnly] = useState(searchParams.get('inStock') === '1');
-  const [sortBy, setSortBy] = useState<'featured' | 'newest' | 'price_asc' | 'price_desc' | 'rating'>(
-    (['featured', 'newest', 'price_asc', 'price_desc', 'rating'].includes(searchParams.get('sort') ?? '')
-      ? (searchParams.get('sort') as 'featured' | 'newest' | 'price_asc' | 'price_desc' | 'rating')
+  const [sortBy, setSortBy] = useState<'featured' | 'newest' | 'price_asc' | 'price_desc'>(
+    (['featured', 'newest', 'price_asc', 'price_desc'].includes(searchParams.get('sort') ?? '')
+      ? (searchParams.get('sort') as 'featured' | 'newest' | 'price_asc' | 'price_desc')
       : 'featured'),
   );
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
@@ -58,8 +58,8 @@ export function ShopPage() {
     setMinPrice(paramMin);
     setMaxPrice(paramMax);
     setInStockOnly(paramStock);
-    if (paramSort && ['featured', 'newest', 'price_asc', 'price_desc', 'rating'].includes(paramSort)) {
-      setSortBy(paramSort as 'featured' | 'newest' | 'price_asc' | 'price_desc' | 'rating');
+    if (paramSort && ['featured', 'newest', 'price_asc', 'price_desc'].includes(paramSort)) {
+      setSortBy(paramSort as 'featured' | 'newest' | 'price_asc' | 'price_desc');
     } else {
       setSortBy('featured');
     }
@@ -135,12 +135,11 @@ export function ShopPage() {
       const bMin = Math.min(...b.variants.map((v) => v.priceKes));
       if (sortBy === 'price_asc') return aMin - bMin;
       if (sortBy === 'price_desc') return bMin - aMin;
-      if (sortBy === 'rating') return b.rating - a.rating;
       if (sortBy === 'newest' || (sortBy === 'featured' && viewMode === 'new')) {
         return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
       }
       if (sortBy === 'featured' && viewMode === 'bestsellers') {
-        return b.reviewCount - a.reviewCount;
+        return Number(b.featured) - Number(a.featured);
       }
       return Number(b.featured) - Number(a.featured);
     });
@@ -150,13 +149,19 @@ export function ShopPage() {
 
   const pageHeading = searchQuery.trim()
     ? `Search results for “${searchQuery.trim()}”`
-    : selectedCats.length === 1
+    : minPrice || maxPrice
+      ? minPrice && maxPrice
+        ? `Gift ideas from ${formatKes(Number(minPrice))} to ${formatKes(Number(maxPrice))}`
+        : maxPrice
+          ? `Gift ideas under ${formatKes(Number(maxPrice))}`
+          : `Gift ideas from ${formatKes(Number(minPrice))}`
+      : selectedCats.length === 1
       ? selectedCats[0]
       : {
           all: 'Shop All Categories',
           new: 'New Arrivals',
           deals: 'Top Deals',
-          bestsellers: 'Best Sellers',
+          bestsellers: 'Featured Picks',
         }[viewMode];
 
   const filterPanel = (
@@ -266,7 +271,7 @@ export function ShopPage() {
           <button
             type="button"
             onClick={() => setMobileFiltersOpen((v) => !v)}
-            className="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold border border-[#dedbd4] rounded-[5px] bg-white cursor-pointer"
+            className="lg:hidden inline-flex min-h-11 items-center gap-1.5 px-3 py-2 text-xs font-semibold border border-[#dedbd4] rounded-[5px] bg-white cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b673f] focus-visible:ring-offset-2"
           >
             <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Filters</span>
@@ -284,7 +289,6 @@ export function ShopPage() {
               <option value="newest">Newest</option>
               <option value="price_asc">Price: low to high</option>
               <option value="price_desc">Price: high to low</option>
-              <option value="rating">Top rated</option>
             </select>
           </label>
         </div>
@@ -297,7 +301,7 @@ export function ShopPage() {
             ['all', 'All Products'],
             ['new', 'New Arrivals'],
             ['deals', 'Top Deals'],
-            ['bestsellers', 'Best Sellers'],
+            ['bestsellers', 'Featured Picks'],
           ] as const
         ).map(([key, label]) => (
           <button
@@ -317,7 +321,13 @@ export function ShopPage() {
         {(selectedCats.length > 0 || minPrice || maxPrice || inStockOnly || searchQuery) && (
           <span className="text-[11px] text-[#77736d] ml-2 tabular-nums">
             {selectedCats.length > 0 ? `${selectedCats.join(', ')} · ` : ''}
-            {maxPrice ? `Up to ${formatKes(Number(maxPrice))}` : ''}
+            {minPrice && maxPrice
+              ? `${formatKes(Number(minPrice))}–${formatKes(Number(maxPrice))}`
+              : minPrice
+                ? `From ${formatKes(Number(minPrice))}`
+                : maxPrice
+                  ? `Up to ${formatKes(Number(maxPrice))}`
+                  : ''}
           </span>
         )}
       </div>
