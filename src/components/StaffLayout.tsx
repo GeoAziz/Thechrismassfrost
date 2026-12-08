@@ -34,7 +34,11 @@ interface StaffNavItem {
 }
 
 export function StaffLayout() {
-  const { state, resetAllDemoData, toast } = useDemoStore();
+  const { state, resetAllDemoData, refreshStaffState, toast } = useDemoStore();
+
+  useEffect(() => {
+    void refreshStaffState();
+  }, []);
   const analytics = computeDemoAnalytics(state);
   const location = useLocation();
   const navigate = useNavigate();

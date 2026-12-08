@@ -112,6 +112,7 @@ interface DemoStoreContextValue {
   upsertDeliveryZone: (zone: DeliveryZone) => void;
   updateSettings: (settings: StoreSettings) => void;
   resetAllDemoData: () => void;
+  refreshStaffState: () => Promise<void>;
 }
 
 const DemoStoreContext = createContext<DemoStoreContextValue | null>(null);
@@ -432,6 +433,18 @@ export function DemoStoreProvider({ children }: { children: ReactNode }) {
         tokenType: 'staff',
       });
       showToast('Demo data reset to seeded sample values');
+    },
+    refreshStaffState: async () => {
+      if (!getStaffToken()) return;
+      const staffRes = await apiRequest<Partial<DemoStoreState>>('/api/staff/state', {
+        tokenType: 'staff',
+      });
+      if (staffRes.ok) {
+        setState((prev) => ({
+          ...prev,
+          ...staffRes.data,
+        }));
+      }
     },
   };
 

@@ -206,6 +206,10 @@ export async function upsertFirestoreProduct(product: { id: string } & Record<st
   }
 }
 
+export function invalidateFirestoreProductsCache(): void {
+  cachedProducts = null;
+}
+
 export async function fetchFirestoreProducts<T = unknown>(): Promise<T[] | null> {
   if (cachedProducts && cachedProducts.expiresAt > Date.now()) {
     return cachedProducts.data as T[];
