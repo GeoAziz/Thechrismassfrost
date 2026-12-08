@@ -32,7 +32,12 @@ import {
   type AuthenticatedRequest,
 } from './auth.js';
 import { loadServerState, resetServerState, saveServerState } from './persistence.js';
-import { fetchFirestoreProducts, upsertFirestoreProduct } from './firebaseAdmin.js';
+import {
+  fetchFirestoreCollection,
+  fetchFirestoreProducts,
+  upsertFirestoreDoc,
+  upsertFirestoreProduct,
+} from './firebaseAdmin.js';
 import type { Product } from '../src/types/store.js';
 import {
   capturePayPalOrder,
@@ -137,8 +142,16 @@ export function createApp(dataPath?: string) {
   // Public + optional authenticated bootstrap
   app.get('/api/bootstrap', optionalAuth, async (req: AuthenticatedRequest, res) => {
     const state = getState();
-    const firestoreProducts = await fetchFirestoreProducts<Product>();
-    const products = firestoreProducts ?? state.products;
+    const [fsProducts, fsCampaigns, fsZones, fsOrders] = await Promise.all([
+      fetchFirestoreProducts<Product>(),
+      fetchFirestoreCollection<typeof state.campaigns[number]>('campaigns'),
+      fetchFirestoreCollection<typeof state.deliveryZones[number]>('deliveryZones'),
+      fetchFirestoreCollection<typeof state.orders[number]>('orders'),
+    ]);
+    const products = fsProducts ?? state.products;
+    const campaigns = fsCampaigns && fsCampaigns.length > 0 ? fsCampaigns : state.campaigns;
+    const deliveryZones = fsZones && fsZones.length > 0 ? fsZones : state.deliveryZones;
+    const orders = fsOrders && fsOrders.length > 0 ? fsOrders : state.orders;
     const isCustomer = req.auth?.role === 'customer';
     const customer = isCustomer
       ? state.accounts.find((a) => a.id === req.auth?.uid) ?? null
@@ -158,13 +171,13 @@ export function createApp(dataPath?: string) {
       : null;
 
     const customerOrders = customer
-      ? state.orders.filter((o) => o.customerId === customer.id)
+      ? orders.filter((o) => o.customerId === customer.id)
       : [];
 
     res.json({
       products: products.filter((p) => p.active),
-      campaigns: state.campaigns.filter((c) => c.active),
-      deliveryZones: state.deliveryZones.filter((z) => z.active),
+      campaigns: campaigns.filter((c) => c.active),
+      deliveryZones: deliveryZones.filter((z) => z.active),
       settings: state.settings,
       customer: sanitizedCustomer,
       orders: customerOrders,
@@ -426,25 +439,61 @@ export function createApp(dataPath?: string) {
   // ==================== STAFF PORTAL ROUTES (RBAC PROTECTED) ====================
   app.get('/api/staff/state', requireStaff, async (_req, res) => {
     const state = getState();
-    const firestoreProducts = await fetchFirestoreProducts<Product>();
-    const products = firestoreProducts ?? state.products;
-    const analytics = computeDemoAnalytics({ ...state, products });
+    const [
+      fsProducts,
+      fsOrders,
+      fsReturns,
+      fsTickets,
+      fsCoupons,
+      fsCampaigns,
+      fsZones,
+      fsAccounts,
+    ] = await Promise.all([
+      fetchFirestoreProducts<Product>(),
+      fetchFirestoreCollection<typeof state.orders[number]>('orders'),
+      fetchFirestoreCollection<typeof state.returns[number]>('returns'),
+      fetchFirestoreCollection<typeof state.supportTickets[number]>('supportTickets'),
+      fetchFirestoreCollection<typeof state.coupons[number]>('coupons'),
+      fetchFirestoreCollection<typeof state.campaigns[number]>('campaigns'),
+      fetchFirestoreCollection<typeof state.deliveryZones[number]>('deliveryZones'),
+      fetchFirestoreCollection<typeof state.accounts[number]>('accounts'),
+    ]);
+    const products = fsProducts ?? state.products;
+    const orders = fsOrders && fsOrders.length > 0 ? fsOrders : state.orders;
+    const returns = fsReturns && fsReturns.length > 0 ? fsReturns : state.returns;
+    const supportTickets = fsTickets && fsTickets.length > 0 ? fsTickets : state.supportTickets;
+    const coupons = fsCoupons && fsCoupons.length > 0 ? fsCoupons : state.coupons;
+    const campaigns = fsCampaigns && fsCampaigns.length > 0 ? fsCampaigns : state.campaigns;
+    const deliveryZones = fsZones && fsZones.length > 0 ? fsZones : state.deliveryZones;
+    const accounts = fsAccounts && fsAccounts.length > 0 ? fsAccounts : state.accounts;
+
+    const analytics = computeDemoAnalytics({
+      ...state,
+      products,
+      orders,
+      returns,
+      supportTickets,
+      coupons,
+      campaigns,
+      deliveryZones,
+      accounts,
+    });
     res.json({
       products,
-      orders: state.orders,
-      returns: state.returns,
-      supportTickets: state.supportTickets,
-      coupons: state.coupons,
-      campaigns: state.campaigns,
-      deliveryZones: state.deliveryZones,
+      orders,
+      returns,
+      supportTickets,
+      coupons,
+      campaigns,
+      deliveryZones,
       settings: state.settings,
       newsletterSubscriptions: state.newsletterSubscriptions,
-      accounts: state.accounts.map(({ demoPassword: _pw, ...rest }) => rest),
+      accounts: accounts.map(({ demoPassword: _pw, ...rest }) => rest),
       analytics,
     });
   });
 
-  app.post('/api/staff/orders/:id/verify-payment', requireStaff, (req, res) => {
+  app.post('/api/staff/orders/:id/verify-payment', requireStaff, async (req, res) => {
     const state = getState();
     const order = state.orders.find((o) => o.id === req.params.id);
     if (!order) {
@@ -463,10 +512,14 @@ export function createApp(dataPath?: string) {
       String(req.body.staffNote ?? ''),
     );
     commitState({ ...state, orders: next.orders });
+    const updatedOrder = next.orders.find((o) => o.id === req.params.id);
+    if (updatedOrder) {
+      await upsertFirestoreDoc('orders', updatedOrder as unknown as { id: string } & Record<string, unknown>);
+    }
     res.json({ ok: true });
   });
 
-  app.post('/api/staff/orders/:id/advance', requireStaff, (req, res) => {
+  app.post('/api/staff/orders/:id/advance', requireStaff, async (req, res) => {
     const state = getState();
     const order = state.orders.find((o) => o.id === req.params.id);
     if (!order) {
@@ -479,6 +532,10 @@ export function createApp(dataPath?: string) {
     }
     const next = advanceOrderStatusByStaff(state, req.params.id, req.body.nextStatus, req.body.courierNote);
     commitState({ ...state, orders: next.orders });
+    const updatedOrder = next.orders.find((o) => o.id === req.params.id);
+    if (updatedOrder) {
+      await upsertFirestoreDoc('orders', updatedOrder as unknown as { id: string } & Record<string, unknown>);
+    }
     res.json({ ok: true });
   });
 
@@ -520,7 +577,7 @@ export function createApp(dataPath?: string) {
     res.json({ ok: true });
   });
 
-  app.post('/api/staff/returns/:id/status', requireStaff, (req, res) => {
+  app.post('/api/staff/returns/:id/status', requireStaff, async (req, res) => {
     const state = getState();
     const ret = state.returns.find((r) => r.id === req.params.id);
     if (!ret) {
@@ -533,10 +590,14 @@ export function createApp(dataPath?: string) {
     }
     const next = updateReturnStatusByStaff(state, req.params.id, req.body.status, req.body.staffNote);
     commitState({ ...state, returns: next.returns, orders: next.orders });
+    const updatedReturn = next.returns.find((r) => r.id === req.params.id);
+    if (updatedReturn) {
+      await upsertFirestoreDoc('returns', updatedReturn as unknown as { id: string } & Record<string, unknown>);
+    }
     res.json({ ok: true });
   });
 
-  app.post('/api/staff/tickets/:id/reply', requireStaff, (req, res) => {
+  app.post('/api/staff/tickets/:id/reply', requireStaff, async (req, res) => {
     const state = getState();
     const ticket = state.supportTickets.find((t) => t.id === req.params.id);
     if (!ticket) {
@@ -549,34 +610,51 @@ export function createApp(dataPath?: string) {
     }
     const next = replyToTicketByStaff(state, req.params.id, req.body.replyBody, req.body.nextStatus);
     commitState({ ...state, supportTickets: next.supportTickets });
+    const updatedTicket = next.supportTickets.find((t) => t.id === req.params.id);
+    if (updatedTicket) {
+      await upsertFirestoreDoc('supportTickets', updatedTicket as unknown as { id: string } & Record<string, unknown>);
+    }
     res.json({ ok: true });
   });
 
-  app.post('/api/staff/coupons', requireStaff, (req, res) => {
+  app.post('/api/staff/coupons', requireStaff, async (req, res) => {
     const state = getState();
     const next = upsertCouponByStaff(state, req.body);
     commitState({ ...state, coupons: next.coupons });
+    const saved = req.body.id ? next.coupons.find((c) => c.id === req.body.id) : next.coupons[0];
+    if (saved) {
+      await upsertFirestoreDoc('coupons', saved as unknown as { id: string } & Record<string, unknown>);
+    }
     res.json({ ok: true });
   });
 
-  app.post('/api/staff/campaigns', requireStaff, (req, res) => {
+  app.post('/api/staff/campaigns', requireStaff, async (req, res) => {
     const state = getState();
     const next = upsertCampaignByStaff(state, req.body);
     commitState({ ...state, campaigns: next.campaigns });
+    const saved = req.body.id ? next.campaigns.find((c) => c.id === req.body.id) : next.campaigns[0];
+    if (saved) {
+      await upsertFirestoreDoc('campaigns', saved as unknown as { id: string } & Record<string, unknown>);
+    }
     res.json({ ok: true });
   });
 
-  app.post('/api/staff/delivery-zones', requireStaff, (req, res) => {
+  app.post('/api/staff/delivery-zones', requireStaff, async (req, res) => {
     const state = getState();
     const next = upsertDeliveryZoneByStaff(state, req.body);
     commitState({ ...state, deliveryZones: next.deliveryZones });
+    const saved = req.body.id ? next.deliveryZones.find((z) => z.id === req.body.id) : next.deliveryZones[0];
+    if (saved) {
+      await upsertFirestoreDoc('deliveryZones', saved as unknown as { id: string } & Record<string, unknown>);
+    }
     res.json({ ok: true });
   });
 
-  app.post('/api/staff/settings', requireStaff, (req, res) => {
+  app.post('/api/staff/settings', requireStaff, async (req, res) => {
     const state = getState();
     const next = updateStoreSettingsByStaff(state, req.body);
     commitState({ ...state, settings: next.settings });
+    await upsertFirestoreDoc('settings', { id: 'store', ...(next.settings as unknown as Record<string, unknown>) });
     res.json({ ok: true });
   });
 

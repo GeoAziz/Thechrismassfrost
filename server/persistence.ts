@@ -17,7 +17,9 @@ export interface ServerStoreState extends DemoStoreState {
   staffUsers: StaffAccount[];
 }
 
-const DEFAULT_DATA_PATH = path.resolve(import.meta.dirname, 'data', 'store.json');
+const DEFAULT_DATA_PATH = process.env.VERCEL
+  ? '/tmp/store.json'
+  : path.resolve(import.meta.dirname, 'data', 'store.json');
 
 function createInitialServerState(): ServerStoreState {
   const cloned = JSON.parse(JSON.stringify(INITIAL_DEMO_STATE)) as DemoStoreState;

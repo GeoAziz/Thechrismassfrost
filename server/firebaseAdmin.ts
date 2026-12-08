@@ -17,7 +17,7 @@ export function loadServiceAccountKey(): ServiceAccountKey | null {
       if (parsed.project_id && parsed.private_key && parsed.client_email) {
         return {
           project_id: parsed.project_id,
-          private_key: parsed.private_key,
+          private_key: parsed.private_key.replace(/\\n/g, '\n'),
           client_email: parsed.client_email,
           token_uri: parsed.token_uri || 'https://oauth2.googleapis.com/token',
         };
@@ -120,6 +120,62 @@ function toFirestoreValue(val: unknown): Record<string, unknown> {
     return { mapValue: { fields } };
   }
   return { stringValue: String(val) };
+}
+
+export async function fetchFirestoreCollection<T = unknown>(collectionName: string): Promise<T[] | null> {
+  const sa = loadServiceAccountKey();
+  if (!sa) return null;
+  try {
+    const token = await getFirestoreAccessToken(sa);
+    const url = `https://firestore.googleapis.com/v1/projects/${sa.project_id}/databases/(default)/documents/${encodeURIComponent(collectionName)}?pageSize=200`;
+    const res = await fetch(url, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    if (!res.ok) return null;
+    const data = (await res.json()) as {
+      documents?: Array<{ name: string; fields?: Record<string, Record<string, unknown>> }>;
+    };
+    return (data.documents ?? []).map((doc) => {
+      const obj: Record<string, unknown> = {};
+      for (const [k, v] of Object.entries(doc.fields ?? {})) {
+        obj[k] = fromFirestoreValue(v);
+      }
+      if (!obj.id) {
+        const parts = doc.name.split('/');
+        obj.id = parts[parts.length - 1];
+      }
+      return obj as T;
+    });
+  } catch {
+    return null;
+  }
+}
+
+export async function upsertFirestoreDoc(
+  collectionName: string,
+  doc: { id: string } & Record<string, unknown>,
+): Promise<boolean> {
+  const sa = loadServiceAccountKey();
+  if (!sa || !doc.id) return false;
+  try {
+    const token = await getFirestoreAccessToken(sa);
+    const url = `https://firestore.googleapis.com/v1/projects/${sa.project_id}/databases/(default)/documents/${encodeURIComponent(collectionName)}/${encodeURIComponent(doc.id)}`;
+    const fields: Record<string, Record<string, unknown>> = {};
+    for (const [k, v] of Object.entries(doc)) {
+      if (v !== undefined) fields[k] = toFirestoreValue(v);
+    }
+    const res = await fetch(url, {
+      method: 'PATCH',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ fields }),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
 }
 
 export async function upsertFirestoreProduct(product: { id: string } & Record<string, unknown>): Promise<boolean> {
