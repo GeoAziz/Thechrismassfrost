@@ -1,7 +1,6 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { CustomerLayout } from './components/CustomerLayout';
-import { StaffLayout } from './components/StaffLayout';
 import { DemoStoreProvider } from './context/DemoStoreContext';
 import { AccountPage } from './pages/AccountPage';
 import { CartPage } from './pages/CartPage';
@@ -9,24 +8,48 @@ import { CheckoutPage } from './pages/CheckoutPage';
 import { HomePage } from './pages/HomePage';
 import { ProductPage } from './pages/ProductPage';
 import { ShopPage } from './pages/ShopPage';
-import {
-  StaffCustomersPage,
-  StaffDeliveryPage,
-  StaffMarketingPage,
-  StaffPaymentsPage,
-  StaffReportsPage,
-  StaffSettingsPage,
-} from './pages/StaffAdminPages';
-import {
-  StaffInventoryPage,
-  StaffOrdersPage,
-  StaffOverviewPage,
-  StaffProductsPage,
-  StaffServicePage,
-} from './pages/StaffSubPages';
 import { SupportPage } from './pages/SupportPage';
 import { TrackOrderPage } from './pages/TrackOrderPage';
 import { WishlistPage } from './pages/WishlistPage';
+import { StaffLoginPage } from './pages/StaffLoginPage';
+import { getStaffToken } from './services/apiClient';
+
+const StaffLayout = lazy(() =>
+  import('./components/StaffLayout').then((m) => ({ default: m.StaffLayout })),
+);
+const StaffCustomersPage = lazy(() =>
+  import('./pages/StaffAdminPages').then((m) => ({ default: m.StaffCustomersPage })),
+);
+const StaffDeliveryPage = lazy(() =>
+  import('./pages/StaffAdminPages').then((m) => ({ default: m.StaffDeliveryPage })),
+);
+const StaffMarketingPage = lazy(() =>
+  import('./pages/StaffAdminPages').then((m) => ({ default: m.StaffMarketingPage })),
+);
+const StaffPaymentsPage = lazy(() =>
+  import('./pages/StaffAdminPages').then((m) => ({ default: m.StaffPaymentsPage })),
+);
+const StaffReportsPage = lazy(() =>
+  import('./pages/StaffAdminPages').then((m) => ({ default: m.StaffReportsPage })),
+);
+const StaffSettingsPage = lazy(() =>
+  import('./pages/StaffAdminPages').then((m) => ({ default: m.StaffSettingsPage })),
+);
+const StaffInventoryPage = lazy(() =>
+  import('./pages/StaffSubPages').then((m) => ({ default: m.StaffInventoryPage })),
+);
+const StaffOrdersPage = lazy(() =>
+  import('./pages/StaffSubPages').then((m) => ({ default: m.StaffOrdersPage })),
+);
+const StaffOverviewPage = lazy(() =>
+  import('./pages/StaffSubPages').then((m) => ({ default: m.StaffOverviewPage })),
+);
+const StaffProductsPage = lazy(() =>
+  import('./pages/StaffSubPages').then((m) => ({ default: m.StaffProductsPage })),
+);
+const StaffServicePage = lazy(() =>
+  import('./pages/StaffSubPages').then((m) => ({ default: m.StaffServicePage })),
+);
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -57,6 +80,13 @@ function NotFoundPage() {
   );
 }
 
+function StaffAuthGuard({ children }: { children: React.ReactNode }) {
+  if (!getStaffToken()) {
+    return <Navigate to="/staff/login" replace />;
+  }
+  return <>{children}</>;
+}
+
 export default function App() {
   return (
     <DemoStoreProvider>
@@ -78,8 +108,24 @@ export default function App() {
             <Route path="*" element={<NotFoundPage />} />
           </Route>
 
-          {/* Separate Staff Portal Routes */}
-          <Route path="/staff" element={<StaffLayout />}>
+          {/* Separate Staff Portal Routes (Auth-Guarded) */}
+          <Route path="/staff/login" element={<StaffLoginPage />} />
+          <Route
+            path="/staff"
+            element={
+              <StaffAuthGuard>
+                <Suspense
+                  fallback={
+                    <div className="min-h-screen grid place-items-center text-sm text-[#77736d]">
+                      Loading staff portal…
+                    </div>
+                  }
+                >
+                  <StaffLayout />
+                </Suspense>
+              </StaffAuthGuard>
+            }
+          >
             <Route index element={<Navigate to="/staff/overview" replace />} />
             <Route path="overview" element={<StaffOverviewPage />} />
             <Route path="products" element={<StaffProductsPage />} />

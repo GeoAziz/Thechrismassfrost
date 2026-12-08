@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { ChevronDown, Heart, Menu, Search, ShoppingBag, User, X } from 'lucide-react';
+import { ChevronDown, Heart, Home, Menu, Search, ShoppingBag, Store, User, X } from 'lucide-react';
 import { useDemoStore } from '../context/DemoStoreContext';
 import { PRODUCT_CATEGORIES } from '../types/store';
 
@@ -17,6 +17,11 @@ export function CustomerLayout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [desktopCategoryOpen, setDesktopCategoryOpen] = useState(false);
   const [headerSearch, setHeaderSearch] = useState('');
+  const [isMobileHeaderHidden, setIsMobileHeaderHidden] = useState(false);
+  const lastScrollYRef = useRef(0);
+  const downwardDeltaRef = useRef(0);
+  const upwardDeltaRef = useRef(0);
+  const isHiddenRef = useRef(false);
   const desktopCategoryRef = useRef<HTMLDivElement>(null);
   const desktopCategoryButtonRef = useRef<HTMLButtonElement>(null);
   const mobileMenuButtonRef = useRef<HTMLButtonElement>(null);
@@ -86,11 +91,106 @@ export function CustomerLayout() {
     navigate(trimmed ? `/shop?q=${encodeURIComponent(trimmed)}` : '/shop');
   };
 
+  useEffect(() => {
+    isHiddenRef.current = false;
+    setIsMobileHeaderHidden(false);
+    lastScrollYRef.current = Math.max(0, window.scrollY);
+    downwardDeltaRef.current = 0;
+    upwardDeltaRef.current = 0;
+  }, [location.pathname, location.search]);
+
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      isHiddenRef.current = false;
+      setIsMobileHeaderHidden(false);
+      downwardDeltaRef.current = 0;
+      upwardDeltaRef.current = 0;
+    } else {
+      lastScrollYRef.current = Math.max(0, window.scrollY);
+      downwardDeltaRef.current = 0;
+      upwardDeltaRef.current = 0;
+    }
+  }, [mobileMenuOpen]);
+
+  useEffect(() => {
+    const mobileQuery = window.matchMedia('(max-width: 767px)');
+    let rafId: number | null = null;
+
+    const updateHeaderVisibility = () => {
+      rafId = null;
+      if (!mobileQuery.matches || mobileMenuOpen) {
+        if (isHiddenRef.current) {
+          isHiddenRef.current = false;
+          setIsMobileHeaderHidden(false);
+        }
+        return;
+      }
+
+      const currentY = Math.max(0, window.scrollY);
+      const delta = currentY - lastScrollYRef.current;
+      lastScrollYRef.current = currentY;
+
+      if (currentY <= 80) {
+        downwardDeltaRef.current = 0;
+        upwardDeltaRef.current = 0;
+        if (isHiddenRef.current) {
+          isHiddenRef.current = false;
+          setIsMobileHeaderHidden(false);
+        }
+        return;
+      }
+
+      if (delta > 0) {
+        upwardDeltaRef.current = 0;
+        downwardDeltaRef.current += delta;
+        if (downwardDeltaRef.current >= 10 && !isHiddenRef.current) {
+          isHiddenRef.current = true;
+          setIsMobileHeaderHidden(true);
+        }
+      } else if (delta < 0) {
+        downwardDeltaRef.current = 0;
+        upwardDeltaRef.current += Math.abs(delta);
+        if (upwardDeltaRef.current >= 16 && isHiddenRef.current) {
+          isHiddenRef.current = false;
+          setIsMobileHeaderHidden(false);
+        }
+      }
+    };
+
+    const handleScroll = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(updateHeaderVisibility);
+    };
+
+    const handleBreakpointChange = (e: MediaQueryListEvent) => {
+      if (!e.matches) {
+        isHiddenRef.current = false;
+        setIsMobileHeaderHidden(false);
+        downwardDeltaRef.current = 0;
+        upwardDeltaRef.current = 0;
+      } else {
+        lastScrollYRef.current = Math.max(0, window.scrollY);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    mobileQuery.addEventListener('change', handleBreakpointChange);
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      mobileQuery.removeEventListener('change', handleBreakpointChange);
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
+    };
+  }, [mobileMenuOpen]);
+
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#24221f]">
-      <div className="bg-[#173d2d] px-4 py-2 text-[11px] text-white">
+    <div className="min-h-screen flex flex-col bg-white text-[#24221f] pb-16 md:pb-0">
+      <div className="bg-[#173d2d] px-4 py-1.5 text-[11px] text-white">
         <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
-          <span>Christmas shopping for Kenya · Prices in KES · Local demo data</span>
+          <span className="sm:hidden">Prices in KES • Kenya Demo Store</span>
+          <span className="hidden sm:inline">Christmas shopping for Kenya · Prices in KES · Local demo data</span>
           <Link
             to="/track"
             className="hidden sm:inline border-l border-white/30 pl-5 hover:underline"
@@ -107,14 +207,21 @@ export function CustomerLayout() {
       </div>
 
       {/* Main Storefront Header & Discovery Row */}
-      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-[#e9e6df]">
+      <header
+        inert={isMobileHeaderHidden}
+        className={`sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-[#e9e6df] transition-transform duration-250 ease-out md:translate-y-0 ${
+          isMobileHeaderHidden
+            ? '-translate-y-full pointer-events-none md:pointer-events-auto'
+            : 'translate-y-0'
+        }`}
+      >
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
           <div className="py-2.5 md:py-3 md:min-h-[72px] flex flex-wrap md:flex-nowrap items-center justify-between gap-x-2 gap-y-2.5 md:gap-8 md:border-b md:border-[#e9e6df]">
             {/* Brand Shield Emblem + THECHRISMASSFROST Wordmark */}
             <Link
               to="/"
               onClick={() => setMobileMenuOpen(false)}
-              className="inline-flex items-center gap-2 sm:gap-2.5 text-[17px] sm:text-[20px] font-extrabold tracking-[0.14em] sm:tracking-[0.18em] text-[#24221f] whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 min-[360px]:gap-2 sm:gap-2.5 text-[12px] min-[360px]:text-[14px] sm:text-[20px] font-extrabold tracking-[0.06em] min-[360px]:tracking-[0.10em] sm:tracking-[0.18em] text-[#24221f] whitespace-nowrap shrink-0"
             >
               <span
                 className="w-6 h-6 bg-[#24221f] text-white text-xs font-bold grid place-items-center tracking-normal"
@@ -123,7 +230,7 @@ export function CustomerLayout() {
               >
                 T
               </span>
-              <span>THECHRISMASSFROST</span>
+              <span>THECHRISTMASFROST</span>
             </Link>
 
             {/* Centered Search Form */}
@@ -148,13 +255,13 @@ export function CustomerLayout() {
               </button>
             </form>
 
-            {/* Right Utility Links: Account, Wishlist, Cart */}
-            <div className="order-2 md:order-3 flex items-center gap-1 sm:gap-6 shrink-0">
+            {/* Right Utility Links: Account, Wishlist, Cart, Menu */}
+            <div className="order-2 md:order-3 flex items-center gap-1.5 sm:gap-6 shrink-0">
               <Link
                 to="/account"
                 aria-label="Account"
                 onClick={() => setMobileMenuOpen(false)}
-                className="min-w-11 min-h-11 sm:w-auto sm:h-auto flex items-center justify-center sm:flex-col sm:gap-0.5 text-[11px] font-medium text-[#24221f] hover:text-[#b18b58] transition-colors whitespace-nowrap rounded-[5px]"
+                className="hidden md:flex w-9 h-9 sm:w-auto sm:h-auto items-center justify-center sm:flex-col sm:gap-0.5 text-[11px] font-medium text-[#24221f] hover:text-[#b18b58] transition-colors whitespace-nowrap rounded-[5px]"
               >
                 <User className="w-[18px] h-[18px]" aria-hidden="true" />
                 <span className="hidden sm:inline">Account</span>
@@ -164,12 +271,12 @@ export function CustomerLayout() {
                 to="/wishlist"
                 aria-label={`Wishlist (${wishlistIds.length})`}
                 onClick={() => setMobileMenuOpen(false)}
-                className="relative min-w-11 min-h-11 sm:w-auto sm:h-auto flex items-center justify-center sm:flex-col sm:gap-0.5 text-[11px] font-medium text-[#24221f] hover:text-[#b18b58] transition-colors whitespace-nowrap rounded-[5px]"
+                className="relative hidden md:flex w-9 h-9 sm:w-auto sm:h-auto items-center justify-center sm:flex-col sm:gap-0.5 text-[11px] font-medium text-[#24221f] hover:text-[#b18b58] transition-colors whitespace-nowrap rounded-[5px]"
               >
                 <Heart className="w-[18px] h-[18px]" aria-hidden="true" />
                 <span className="hidden sm:inline">Wishlist</span>
                 {wishlistIds.length > 0 && (
-                  <span className="absolute top-0.5 right-0.5 sm:-top-1 sm:-right-2 bg-[#24221f] text-white text-[9px] font-semibold rounded-full min-w-[16px] h-4 px-1 grid place-items-center tabular-nums">
+                  <span className="absolute -top-1 -right-1 sm:-top-1 sm:-right-2 bg-[#24221f] text-white text-[9px] font-semibold rounded-full min-w-[18px] h-[18px] px-1 grid place-items-center tabular-nums">
                     {wishlistIds.length}
                   </span>
                 )}
@@ -179,11 +286,11 @@ export function CustomerLayout() {
                 to="/cart"
                 aria-label={`Cart (${bagCount})`}
                 onClick={() => setMobileMenuOpen(false)}
-                className="relative min-w-11 min-h-11 sm:w-auto sm:h-auto flex items-center justify-center sm:flex-col sm:gap-0.5 text-[11px] font-medium text-[#24221f] hover:text-[#b18b58] transition-colors whitespace-nowrap rounded-[5px]"
+                className="relative hidden md:flex w-9 h-9 sm:w-auto sm:h-auto items-center justify-center sm:flex-col sm:gap-0.5 text-[11px] font-medium text-[#24221f] hover:text-[#b18b58] transition-colors whitespace-nowrap rounded-[5px]"
               >
                 <ShoppingBag className="w-[18px] h-[18px]" aria-hidden="true" />
                 <span className="hidden sm:inline">Cart</span>
-                <span className="absolute top-0.5 right-0.5 sm:-top-1 sm:-right-2 bg-[#24221f] text-white text-[9px] font-semibold rounded-full min-w-[16px] h-4 px-1 grid place-items-center tabular-nums">
+                <span className="absolute -top-1 -right-1 sm:-top-1 sm:-right-2 bg-[#24221f] text-white text-[9px] font-semibold rounded-full min-w-[18px] h-[18px] px-1 grid place-items-center tabular-nums">
                   {bagCount}
                 </span>
               </Link>
@@ -195,7 +302,7 @@ export function CustomerLayout() {
                 aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
                 aria-expanded={mobileMenuOpen}
                 aria-controls="mobile-catalog-navigation"
-                className="md:hidden ml-0.5 w-11 h-11 flex items-center justify-center border border-[#d9d6d0] rounded-[5px] text-[#24221f] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b673f] focus-visible:ring-offset-2"
+                className="md:hidden w-9 h-9 flex items-center justify-center border border-[#d9d6d0] rounded-[5px] text-[#24221f] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b673f] focus-visible:ring-offset-2"
               >
                 {mobileMenuOpen ? (
                   <X className="w-5 h-5" aria-hidden="true" />
@@ -325,7 +432,7 @@ export function CustomerLayout() {
                 >
                   T
                 </span>
-                <span>THECHRISMASSFROST</span>
+                <span>THECHRISTMASFROST</span>
               </span>
               <button
                 type="button"
@@ -473,7 +580,7 @@ export function CustomerLayout() {
                 >
                   T
                 </span>
-                <span>THECHRISMASSFROST</span>
+                <span>THECHRISTMASFROST</span>
               </div>
               <p className="text-[11px] text-[#c8c4bd] leading-relaxed">
                 Single-retailer online store demo for Kenya (KES). Quality products for everyday
@@ -482,49 +589,49 @@ export function CustomerLayout() {
               <p className="text-[10px] text-[#9c9890]">{state.settings.placeholderAddress}</p>
             </div>
 
-            <div className="space-y-1.5">
+            <div className="space-y-0.5 sm:space-y-1.5">
               <h4 className="text-xs font-semibold text-white mb-2.5">Shop</h4>
-              <Link to="/shop" className="block text-[11px] text-[#c8c4bd] hover:text-white">
+              <Link to="/shop" className="flex min-h-11 sm:min-h-0 sm:py-0.5 items-center text-[11px] text-[#c8c4bd] hover:text-white">
                 All Categories
               </Link>
               <Link
                 to="/shop?view=deals"
-                className="block text-[11px] text-[#c8c4bd] hover:text-white"
+                className="flex min-h-11 sm:min-h-0 sm:py-0.5 items-center text-[11px] text-[#c8c4bd] hover:text-white"
               >
                 Top Deals
               </Link>
               <Link
                 to="/shop?view=new"
-                className="block text-[11px] text-[#c8c4bd] hover:text-white"
+                className="flex min-h-11 sm:min-h-0 sm:py-0.5 items-center text-[11px] text-[#c8c4bd] hover:text-white"
               >
                 New Arrivals
               </Link>
               <Link
                 to="/shop?view=bestsellers"
-                className="block text-[11px] text-[#c8c4bd] hover:text-white"
+                className="flex min-h-11 sm:min-h-0 sm:py-0.5 items-center text-[11px] text-[#c8c4bd] hover:text-white"
               >
                 Featured Picks
               </Link>
-              <Link to="/wishlist" className="block text-[11px] text-[#c8c4bd] hover:text-white">
+              <Link to="/wishlist" className="flex min-h-11 sm:min-h-0 sm:py-0.5 items-center text-[11px] text-[#c8c4bd] hover:text-white">
                 Wishlist
               </Link>
             </div>
 
-            <div className="space-y-1.5">
+            <div className="space-y-0.5 sm:space-y-1.5">
               <h4 className="text-xs font-semibold text-white mb-2.5">Customer Service</h4>
-              <Link to="/support" className="block text-[11px] text-[#c8c4bd] hover:text-white">
+              <Link to="/support" className="flex min-h-11 sm:min-h-0 sm:py-0.5 items-center text-[11px] text-[#c8c4bd] hover:text-white">
                 Help Center
               </Link>
-              <Link to="/track" className="block text-[11px] text-[#c8c4bd] hover:text-white">
+              <Link to="/track" className="flex min-h-11 sm:min-h-0 sm:py-0.5 items-center text-[11px] text-[#c8c4bd] hover:text-white">
                 Track Order
               </Link>
-              <Link to="/track" className="block text-[11px] text-[#c8c4bd] hover:text-white">
+              <Link to="/track" className="flex min-h-11 sm:min-h-0 sm:py-0.5 items-center text-[11px] text-[#c8c4bd] hover:text-white">
                 Returns &amp; Refunds
               </Link>
-              <Link to="/cart" className="block text-[11px] text-[#c8c4bd] hover:text-white">
+              <Link to="/cart" className="flex min-h-11 sm:min-h-0 sm:py-0.5 items-center text-[11px] text-[#c8c4bd] hover:text-white">
                 Shipping Info
               </Link>
-              <Link to="/account" className="block text-[11px] text-[#c8c4bd] hover:text-white">
+              <Link to="/account" className="flex min-h-11 sm:min-h-0 sm:py-0.5 items-center text-[11px] text-[#c8c4bd] hover:text-white">
                 My Account
               </Link>
             </div>
@@ -555,11 +662,93 @@ export function CustomerLayout() {
           </div>
 
           <div className="border-t border-[#45423d] mt-7 pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] text-[#aaa69e]">
-            <span>© 2026 THECHRISMASSFROST Kenya (Demo Storefront). Local placeholder dataset only.</span>
+            <span>© 2026 THECHRISTMASFROST Kenya (Demo Storefront). Local placeholder dataset only.</span>
             <span>Simulated Privacy · Placeholder Terms · Demo Cookie Notice</span>
           </div>
         </div>
       </footer>
+
+      {/* Sticky Mobile Bottom Navigation */}
+      <nav
+        aria-label="Mobile bottom navigation"
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-[#e9e6df] px-2 py-1.5"
+      >
+        <div className="grid grid-cols-5 items-center">
+          <Link
+            to="/"
+            onClick={() => setMobileMenuOpen(false)}
+            aria-current={location.pathname === '/' ? 'page' : undefined}
+            className={`flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-medium transition-colors ${
+              location.pathname === '/' ? 'text-[#173d2d] font-semibold' : 'text-[#5e5a54]'
+            }`}
+          >
+            <Home className="w-[18px] h-[18px]" aria-hidden="true" />
+            <span>Home</span>
+          </Link>
+
+          <Link
+            to="/shop"
+            onClick={() => setMobileMenuOpen(false)}
+            aria-current={location.pathname.startsWith('/shop') ? 'page' : undefined}
+            className={`flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-medium transition-colors ${
+              location.pathname.startsWith('/shop') ? 'text-[#173d2d] font-semibold' : 'text-[#5e5a54]'
+            }`}
+          >
+            <Store className="w-[18px] h-[18px]" aria-hidden="true" />
+            <span>Shop</span>
+          </Link>
+
+          <Link
+            to="/wishlist"
+            onClick={() => setMobileMenuOpen(false)}
+            aria-current={location.pathname.startsWith('/wishlist') ? 'page' : undefined}
+            className={`relative flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-medium transition-colors ${
+              location.pathname.startsWith('/wishlist') ? 'text-[#173d2d] font-semibold' : 'text-[#5e5a54]'
+            }`}
+          >
+            <span className="relative">
+              <Heart className="w-[18px] h-[18px]" aria-hidden="true" />
+              {wishlistIds.length > 0 && (
+                <span className="absolute -top-1.5 -right-2 bg-[#173d2d] text-white text-[9px] font-semibold rounded-full min-w-[16px] h-4 px-1 grid place-items-center tabular-nums">
+                  {wishlistIds.length}
+                </span>
+              )}
+            </span>
+            <span>Wishlist</span>
+          </Link>
+
+          <Link
+            to="/cart"
+            onClick={() => setMobileMenuOpen(false)}
+            aria-current={location.pathname.startsWith('/cart') ? 'page' : undefined}
+            className={`relative flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-medium transition-colors ${
+              location.pathname.startsWith('/cart') ? 'text-[#173d2d] font-semibold' : 'text-[#5e5a54]'
+            }`}
+          >
+            <span className="relative">
+              <ShoppingBag className="w-[18px] h-[18px]" aria-hidden="true" />
+              {bagCount > 0 && (
+                <span className="absolute -top-1.5 -right-2 bg-[#173d2d] text-white text-[9px] font-semibold rounded-full min-w-[16px] h-4 px-1 grid place-items-center tabular-nums">
+                  {bagCount}
+                </span>
+              )}
+            </span>
+            <span>Cart</span>
+          </Link>
+
+          <Link
+            to="/account"
+            onClick={() => setMobileMenuOpen(false)}
+            aria-current={location.pathname.startsWith('/account') ? 'page' : undefined}
+            className={`flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-medium transition-colors ${
+              location.pathname.startsWith('/account') ? 'text-[#173d2d] font-semibold' : 'text-[#5e5a54]'
+            }`}
+          >
+            <User className="w-[18px] h-[18px]" aria-hidden="true" />
+            <span>Account</span>
+          </Link>
+        </div>
+      </nav>
     </div>
   );
 }

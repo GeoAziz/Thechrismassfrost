@@ -64,7 +64,7 @@ export function ProductCard({
 
       <div className="p-3 flex-1 flex flex-col justify-between gap-2">
         <div>
-          <h3 className="text-[13px] font-semibold text-[#24221f] truncate">
+          <h3 className="text-[13px] font-semibold text-[#24221f] line-clamp-2 min-h-[2.4em]">
             <Link to={`/product/${product.slug}`} className="hover:text-[#b18b58] transition-colors">
               {product.name}
             </Link>

@@ -38,6 +38,80 @@
   }
 }
 
+/* ---------- Admin Theme Tokens & Animations (inspired by ui.html) ---------- */
+.admin-theme {
+  --adm-bg: #f4f6f5;
+  --adm-surface: #ffffff;
+  --adm-surface-soft: #f8faf9;
+  --adm-sidebar: #f8f9fa;
+  --adm-border: #e7ece9;
+  --adm-border-strong: #d2dbd6;
+  --adm-ink: #111815;
+  --adm-ink-2: #34403a;
+  --adm-muted: #5d6b64;
+  --adm-green-950: #062116;
+  --adm-green-900: #0d3b26;
+  --adm-green-800: #145338;
+  --adm-green-700: #1a6b48;
+  --adm-green-600: #228458;
+  --adm-green-500: #3ba673;
+  --adm-green-100: #e6f4ec;
+  --adm-green-50: #f1f9f4;
+  --adm-shadow-sm: 0 1px 2px rgba(13, 32, 22, 0.04);
+  --adm-shadow-md: 0 10px 30px rgba(13, 32, 22, 0.07);
+  --adm-shadow-lg: 0 24px 60px rgba(10, 26, 18, 0.18);
+  background-color: var(--adm-bg);
+  color: var(--adm-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes admFadeSlideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes admCardRise {
+  from { opacity: 0; transform: translateY(16px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes admBarGrow {
+  from { transform: scaleY(0); opacity: 0.4; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+@keyframes admGaugeDraw {
+  from { stroke-dashoffset: 251.33; }
+  to { stroke-dashoffset: var(--target-offset, 0); }
+}
+@keyframes admWaveDrift {
+  0%, 100% { transform: translateX(0) translateY(0); }
+  50% { transform: translateX(-12px) translateY(5px); }
+}
+@keyframes admDotPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(34, 132, 88, 0.55); }
+  60% { box-shadow: 0 0 0 6px rgba(34, 132, 88, 0); }
+}
+
+.adm-page-enter {
+  animation: admFadeSlideUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.adm-card-rise {
+  animation: admCardRise 0.44s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.adm-bar-grow {
+  transform-origin: bottom center;
+  animation: admBarGrow 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.adm-gauge-arc {
+  stroke-dasharray: 251.33;
+  stroke-dashoffset: var(--target-offset, 251.33);
+  animation: admGaugeDraw 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+}
+.adm-wave-drift {
+  animation: admWaveDrift 10s ease-in-out infinite;
+}
+.adm-dot-pulse {
+  animation: admDotPulse 2.4s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

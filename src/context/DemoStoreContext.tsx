@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { apiRequest, getStaffToken, setCustomerToken } from '../services/apiClient';
 import {
   addDemoReview,
   addOrUpdateCustomerAddress,
@@ -64,7 +65,7 @@ interface DemoStoreContextValue {
   setDeliveryZone: (zoneId: string) => void;
   toggleSavedProduct: (productId: string) => void;
   subscribeNewsletter: (email: string) => void;
-  submitOrder: (input: PlaceOrderInput) => { ok: true; order: Order } | { ok: false; error: string };
+  submitOrder: (input: PlaceOrderInput) => Promise<{ ok: true; order: Order } | { ok: false; error: string }>;
   cancelOrder: (orderId: string, reason: string, actor?: 'customer' | 'staff') => string | null;
   submitReturn: (input: {
     orderId: string;
@@ -124,6 +125,45 @@ export function DemoStoreProvider({ children }: { children: ReactNode }) {
   }, [state]);
 
   useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const boot = await apiRequest<{
+        products: Product[];
+        campaigns: Campaign[];
+        deliveryZones: DeliveryZone[];
+        settings: StoreSettings;
+        customer: DemoCustomerAccount | null;
+        orders: Order[];
+      }>('/api/bootstrap');
+      if (!cancelled && boot.ok) {
+        setState((prev) => ({
+          ...prev,
+          products: boot.data.products.length > 0 ? boot.data.products : prev.products,
+          campaigns: boot.data.campaigns.length > 0 ? boot.data.campaigns : prev.campaigns,
+          deliveryZones: boot.data.deliveryZones.length > 0 ? boot.data.deliveryZones : prev.deliveryZones,
+          settings: boot.data.settings ?? prev.settings,
+          activeCustomerId: boot.data.customer ? boot.data.customer.id : prev.activeCustomerId,
+          orders: boot.data.orders.length > 0 ? boot.data.orders : prev.orders,
+        }));
+      }
+      if (getStaffToken()) {
+        const staffRes = await apiRequest<Partial<DemoStoreState>>('/api/staff/state', {
+          tokenType: 'staff',
+        });
+        if (!cancelled && staffRes.ok) {
+          setState((prev) => ({
+            ...prev,
+            ...staffRes.data,
+          }));
+        }
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
     if (!toast) return;
     const timer = window.setTimeout(() => setToast(null), 3000);
     return () => window.clearTimeout(timer);
@@ -162,6 +202,10 @@ export function DemoStoreProvider({ children }: { children: ReactNode }) {
     toggleSavedProduct: (productId) => {
       const wasSaved = getActiveWishlistIds(state).includes(productId);
       setState((prev) => toggleWishlist(prev, productId));
+      void apiRequest('/api/account/wishlist', {
+        method: 'POST',
+        body: JSON.stringify({ productId }),
+      });
       showToast(wasSaved ? 'Removed from wishlist' : 'Added to wishlist');
     },
     subscribeNewsletter: (email) => {
@@ -171,20 +215,46 @@ export function DemoStoreProvider({ children }: { children: ReactNode }) {
         return;
       }
       setState(res.state);
+      void apiRequest('/api/newsletter', {
+        method: 'POST',
+        tokenType: 'none',
+        body: JSON.stringify({ email }),
+      });
       showToast('Thanks for subscribing to TheChrismassFrost!');
     },
-    submitOrder: (input) => {
+    submitOrder: async (input) => {
       const res = placeDemoOrder(state, input);
       if (res.error || !res.order) {
-        return { ok: false, error: res.error ?? 'Unable to place demo order.' };
+        return { ok: false, error: res.error ?? 'Unable to place order.' };
       }
-      setState(res.state);
-      return { ok: true, order: res.order };
+      const apiRes = await apiRequest<{ order?: Order }>('/api/orders', {
+        method: 'POST',
+        body: JSON.stringify({
+          ...input,
+          items: state.cart,
+          couponCode: state.appliedCouponCode,
+        }),
+      });
+      if (!apiRes.ok) {
+        showToast(apiRes.error, true);
+        return { ok: false, error: apiRes.error };
+      }
+      const finalOrder = apiRes.data.order ?? res.order;
+      setState({
+        ...res.state,
+        orders: [finalOrder, ...res.state.orders.filter((o) => o.id !== res.order!.id && o.id !== finalOrder.id)],
+      });
+      return { ok: true, order: finalOrder };
     },
     cancelOrder: (orderId, reason, actor = 'customer') => {
       const res = cancelDemoOrder(state, orderId, reason, actor);
       if (res.error) return res.error;
       setState(res.state);
+      void apiRequest(`/api/orders/${orderId}/cancel`, {
+        method: 'POST',
+        tokenType: actor === 'staff' ? 'staff' : 'customer',
+        body: JSON.stringify({ reason }),
+      });
       showToast(actor === 'staff' ? 'Order cancelled by staff' : 'Order cancelled');
       return null;
     },
@@ -192,17 +262,32 @@ export function DemoStoreProvider({ children }: { children: ReactNode }) {
       const res = createReturnRequest(state, input);
       if (res.error) return res.error;
       setState(res.state);
+      void apiRequest('/api/returns', {
+        method: 'POST',
+        body: JSON.stringify(input),
+      });
       showToast('Return request submitted');
       return null;
     },
     submitReview: (productId, review) => {
       setState((prev) => addDemoReview(prev, productId, review));
-      showToast('Demo review saved locally');
+      void apiRequest(`/api/products/${productId}/reviews`, {
+        method: 'POST',
+        body: JSON.stringify(review),
+      });
+      showToast('Review saved');
     },
     signIn: (email, pass) => {
       const res = signInDemoCustomer(state, email, pass);
       if (res.error) return res.error;
       setState(res.state);
+      void apiRequest<{ token: string }>('/api/auth/login', {
+        method: 'POST',
+        tokenType: 'none',
+        body: JSON.stringify({ email, password: pass }),
+      }).then((r) => {
+        if (r.ok) setCustomerToken(r.data.token);
+      });
       showToast('Welcome back to TheChrismassFrost');
       return null;
     },
@@ -210,27 +295,51 @@ export function DemoStoreProvider({ children }: { children: ReactNode }) {
       const res = registerDemoCustomer(state, input);
       if (res.error) return res.error;
       setState(res.state);
-      showToast('Created local demo account');
+      void apiRequest<{ token: string }>('/api/auth/register', {
+        method: 'POST',
+        tokenType: 'none',
+        body: JSON.stringify(input),
+      }).then((r) => {
+        if (r.ok) setCustomerToken(r.data.token);
+      });
+      showToast('Account created');
       return null;
     },
     signOut: () => {
+      setCustomerToken(null);
       setState((prev) => ({ ...prev, activeCustomerId: null }));
       showToast('Signed out');
     },
     saveAddress: (customerId, addr) => {
       setState((prev) => addOrUpdateCustomerAddress(prev, customerId, addr));
+      void apiRequest('/api/account/addresses', {
+        method: 'POST',
+        body: JSON.stringify(addr),
+      });
       showToast('Address saved');
     },
     removeAddress: (customerId, addressId) => {
       setState((prev) => deleteCustomerAddress(prev, customerId, addressId));
+      void apiRequest(`/api/account/addresses/${addressId}`, {
+        method: 'DELETE',
+      });
       showToast('Address removed');
     },
     submitTicket: (input) => {
       setState((prev) => createSupportTicket(prev, input));
-      showToast('Demo support ticket created');
+      void apiRequest('/api/support/tickets', {
+        method: 'POST',
+        body: JSON.stringify(input),
+      });
+      showToast('Support ticket created');
     },
     verifyPayment: (orderId, outcome, staffNote) => {
       setState((prev) => verifyOrderPaymentByStaff(prev, orderId, outcome, staffNote));
+      void apiRequest(`/api/staff/orders/${orderId}/verify-payment`, {
+        method: 'POST',
+        tokenType: 'staff',
+        body: JSON.stringify({ outcome, staffNote }),
+      });
       showToast(
         outcome === 'paid' ? 'Order payment verified' : 'Payment flagged as unmatched',
         outcome !== 'paid',
@@ -238,41 +347,90 @@ export function DemoStoreProvider({ children }: { children: ReactNode }) {
     },
     advanceOrder: (orderId, nextStatus, courierNote) => {
       setState((prev) => advanceOrderStatusByStaff(prev, orderId, nextStatus, courierNote));
+      void apiRequest(`/api/staff/orders/${orderId}/advance`, {
+        method: 'POST',
+        tokenType: 'staff',
+        body: JSON.stringify({ nextStatus, courierNote }),
+      });
       showToast(`Order status updated to ${nextStatus}`);
     },
     adjustStock: (productId, variantId, nextStock) => {
       setState((prev) => adjustVariantStockByStaff(prev, productId, variantId, nextStock));
+      void apiRequest('/api/staff/inventory/adjust', {
+        method: 'POST',
+        tokenType: 'staff',
+        body: JSON.stringify({ productId, variantId, nextStock }),
+      });
     },
     upsertProduct: (product) => {
       setState((prev) => upsertProductByStaff(prev, product));
+      void apiRequest('/api/staff/products', {
+        method: 'POST',
+        tokenType: 'staff',
+        body: JSON.stringify(product),
+      });
       showToast('Product saved to demo catalog');
     },
     updateReturn: (returnId, status, staffNote) => {
       setState((prev) => updateReturnStatusByStaff(prev, returnId, status, staffNote));
+      void apiRequest(`/api/staff/returns/${returnId}/status`, {
+        method: 'POST',
+        tokenType: 'staff',
+        body: JSON.stringify({ status, staffNote }),
+      });
       showToast('Return status updated');
     },
     replyTicket: (ticketId, replyBody, nextStatus) => {
       setState((prev) => replyToTicketByStaff(prev, ticketId, replyBody, nextStatus));
+      void apiRequest(`/api/staff/tickets/${ticketId}/reply`, {
+        method: 'POST',
+        tokenType: 'staff',
+        body: JSON.stringify({ replyBody, nextStatus }),
+      });
       showToast('Ticket updated');
     },
     upsertCoupon: (coupon) => {
       setState((prev) => upsertCouponByStaff(prev, coupon));
+      void apiRequest('/api/staff/coupons', {
+        method: 'POST',
+        tokenType: 'staff',
+        body: JSON.stringify(coupon),
+      });
       showToast('Coupon updated');
     },
     upsertCampaign: (campaign) => {
       setState((prev) => upsertCampaignByStaff(prev, campaign));
+      void apiRequest('/api/staff/campaigns', {
+        method: 'POST',
+        tokenType: 'staff',
+        body: JSON.stringify(campaign),
+      });
       showToast('Campaign updated');
     },
     upsertDeliveryZone: (zone) => {
       setState((prev) => upsertDeliveryZoneByStaff(prev, zone));
+      void apiRequest('/api/staff/delivery-zones', {
+        method: 'POST',
+        tokenType: 'staff',
+        body: JSON.stringify(zone),
+      });
       showToast('Delivery zone saved');
     },
     updateSettings: (settings) => {
       setState((prev) => updateStoreSettingsByStaff(prev, settings));
+      void apiRequest('/api/staff/settings', {
+        method: 'POST',
+        tokenType: 'staff',
+        body: JSON.stringify(settings),
+      });
       showToast('Demo settings saved');
     },
     resetAllDemoData: () => {
       setState(resetDemoState());
+      void apiRequest('/api/staff/reset', {
+        method: 'POST',
+        tokenType: 'staff',
+      });
       showToast('Demo data reset to seeded sample values');
     },
   };

@@ -22,7 +22,7 @@ export function SupportPage() {
           t.customerId === customer.id ||
           t.customerEmail.toLowerCase() === customer.email.toLowerCase(),
       )
-    : state.tickets;
+    : [];
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();

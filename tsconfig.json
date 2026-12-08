@@ -24,5 +24,6 @@
     "allowImportingTsExtensions": true,
     "noEmit": true
   },
-  "exclude": ["dist", "firebase-backend"]
+  "include": ["src", "vite.config.ts"],
+  "exclude": ["dist", "firebase-backend", "novella-app"]
 }

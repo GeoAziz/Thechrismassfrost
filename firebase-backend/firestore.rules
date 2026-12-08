@@ -349,5 +349,67 @@ service cloud.firestore {
       allow create, update: if isValidId(settingId) && isStaff() && isValidStoreSettings(incoming());
       allow delete: if false;
     }
+
+    // 8. Categories, Brands & Product Media
+    match /categories/{categoryId} {
+      allow get: if isValidId(categoryId) && (existing().active == true || isStaff());
+      allow list: if resource.data.active == true || isStaff();
+      allow create, update, delete: if isValidId(categoryId) && isStaff();
+    }
+
+    match /brands/{brandId} {
+      allow get: if isValidId(brandId) && (existing().active == true || isStaff());
+      allow list: if resource.data.active == true || isStaff();
+      allow create, update, delete: if isValidId(brandId) && isStaff();
+    }
+
+    match /productMedia/{mediaId} {
+      allow get: if isValidId(mediaId) && (existing().verificationStatus == 'verified' || isStaff());
+      allow list: if resource.data.verificationStatus == 'verified' || isStaff();
+      allow create, update, delete: if isValidId(mediaId) && isStaff();
+    }
+
+    // 9. Inventory & Stock Movements (protected from arbitrary client writes)
+    match /inventory/{variantId} {
+      allow get, list: if isValidId(variantId);
+      allow create, update, delete: if isValidId(variantId) && isStaff();
+    }
+
+    match /stockMovements/{movementId} {
+      allow get, list: if isStaff();
+      allow create: if isValidId(movementId) && isStaff();
+      allow update, delete: if false;
+    }
+
+    // 10. Carts, Deliveries, Notifications, Newsletter & Audit Logs
+    match /carts/{cartId} {
+      allow get, list: if isValidId(cartId) && (isStaff() || (isSignedIn() && (cartId == request.auth.uid || resource.data.customerId == request.auth.uid)));
+      allow create, update: if isValidId(cartId) && (isStaff() || (isSignedIn() && (cartId == request.auth.uid || incoming().customerId == request.auth.uid)));
+      allow delete: if isValidId(cartId) && (isStaff() || (isSignedIn() && cartId == request.auth.uid));
+    }
+
+    match /deliveries/{deliveryId} {
+      allow get, list: if isValidId(deliveryId) && (isStaff() || (isSignedIn() && resource.data.customerId == request.auth.uid));
+      allow create, update: if isValidId(deliveryId) && isStaff();
+      allow delete: if false;
+    }
+
+    match /notifications/{notificationId} {
+      allow get, list: if isValidId(notificationId) && (isStaff() || (isSignedIn() && resource.data.customerId == request.auth.uid));
+      allow create: if isValidId(notificationId) && isStaff();
+      allow update: if isValidId(notificationId) && (isStaff() || (isSignedIn() && resource.data.customerId == request.auth.uid && incoming().diff(existing()).affectedKeys().hasOnly(['isRead', 'readAt'])));
+      allow delete: if false;
+    }
+
+    match /newsletterSubscriptions/{subId} {
+      allow get, list: if isStaff();
+      allow create, update: if isValidId(subId) && (isStaff() || isSignedIn());
+      allow delete: if isValidId(subId) && isStaff();
+    }
+
+    match /auditLogs/{logId} {
+      allow get, list: if isStaff();
+      allow create, update, delete: if false;
+    }
   }
 }

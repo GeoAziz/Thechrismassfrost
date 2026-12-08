@@ -1,7 +1,25 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { Heart, Home, Menu, Search, ShoppingBag, Store, User, X } from 'lucide-react';
+import {
+  ArrowLeft,
+  ChevronRight,
+  Heart,
+  Home,
+  Menu,
+  Search,
+  ShoppingBag,
+  Store,
+  User,
+  X,
+} from 'lucide-react';
 import { useDemoStore } from '../context/DemoStoreContext';
+import { PRODUCT_CATEGORIES } from '../types/store';
+
+const DISCOVERY_LINKS = [
+  { view: 'new', to: '/shop?view=new', label: 'New Arrivals' },
+  { view: 'deals', to: '/shop?view=deals', label: 'Top Deals' },
+  { view: 'bestsellers', to: '/shop?view=bestsellers', label: 'Featured Picks' },
+];
 
 export function CustomerLayout() {
   const { state, bagCount, wishlistIds, toast } = useDemoStore();
@@ -9,7 +27,116 @@ export function CustomerLayout() {
   const location = useLocation();
   const hideBottomNav = location.pathname.startsWith('/checkout');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileCategoryView, setMobileCategoryView] = useState(false);
   const [headerSearch, setHeaderSearch] = useState('');
+  const mobileMenuButtonRef = useRef<HTMLButtonElement>(null);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
+  const mobileCloseButtonRef = useRef<HTMLButtonElement>(null);
+  const mobileCategoryButtonRef = useRef<HTMLButtonElement>(null);
+  const mobileCategoryBackButtonRef = useRef<HTMLButtonElement>(null);
+  const shopParams = new URLSearchParams(location.search);
+  const activeCategory = location.pathname === '/shop' ? shopParams.get('category') : null;
+  const activeView =
+    location.pathname === '/shop' && !activeCategory && !shopParams.has('q')
+      ? shopParams.get('view')
+      : null;
+  const isShopAllActive =
+    location.pathname === '/shop' &&
+    !shopParams.has('category') &&
+    !shopParams.has('view') &&
+    !shopParams.has('q');
+  const isGiftGuideActive =
+    location.pathname === '/' && location.hash === '#christmas-gift-guide';
+  const currentRoute = `${location.pathname}${location.search}${location.hash}`;
+  const previousRouteRef = useRef(currentRoute);
+  const previousMobileCategoryViewRef = useRef(mobileCategoryView);
+  const previousMobileMenuOpenRef = useRef(mobileMenuOpen);
+
+  const closeMobileMenu = () => {
+    setMobileMenuOpen(false);
+    mobileMenuButtonRef.current?.focus();
+  };
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    const previousHtmlOverflow = document.documentElement.style.overflow;
+    const previousBodyOverflow = document.body.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+    mobileCloseButtonRef.current?.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeMobileMenu();
+        return;
+      }
+
+      if (event.key !== 'Tab') return;
+
+      const focusableElements = mobileMenuRef.current?.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      );
+      if (!focusableElements?.length) return;
+
+      const firstElement = focusableElements[0];
+      const lastElement = focusableElements[focusableElements.length - 1];
+      if (!mobileMenuRef.current?.contains(document.activeElement)) {
+        event.preventDefault();
+        (event.shiftKey ? lastElement : firstElement).focus();
+      } else if (event.shiftKey && document.activeElement === firstElement) {
+        event.preventDefault();
+        lastElement.focus();
+      } else if (!event.shiftKey && document.activeElement === lastElement) {
+        event.preventDefault();
+        firstElement.focus();
+      }
+    };
+
+    const closeOnBack = () => closeMobileMenu();
+    const closeOnDesktopResize = () => {
+      if (window.matchMedia('(min-width: 768px)').matches) {
+        setMobileMenuOpen(false);
+        setMobileCategoryView(false);
+      }
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('popstate', closeOnBack);
+    window.addEventListener('resize', closeOnDesktopResize);
+    return () => {
+      document.documentElement.style.overflow = previousHtmlOverflow;
+      document.body.style.overflow = previousBodyOverflow;
+      document.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('popstate', closeOnBack);
+      window.removeEventListener('resize', closeOnDesktopResize);
+    };
+  }, [mobileMenuOpen]);
+
+  useEffect(() => {
+    if (previousRouteRef.current === currentRoute) return;
+    previousRouteRef.current = currentRoute;
+    setMobileMenuOpen(false);
+    setMobileCategoryView(false);
+    if (previousMobileMenuOpenRef.current) {
+      mobileMenuButtonRef.current?.focus();
+    }
+  }, [currentRoute]);
+
+  useEffect(() => {
+    if (
+      mobileMenuOpen &&
+      previousMobileMenuOpenRef.current &&
+      previousMobileCategoryViewRef.current !== mobileCategoryView
+    ) {
+      (mobileCategoryView
+        ? mobileCategoryBackButtonRef.current
+        : mobileCategoryButtonRef.current
+      )?.focus();
+    }
+    previousMobileCategoryViewRef.current = mobileCategoryView;
+    previousMobileMenuOpenRef.current = mobileMenuOpen;
+  }, [mobileCategoryView, mobileMenuOpen]);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -25,13 +152,13 @@ export function CustomerLayout() {
           <span>Christmas shopping for Kenya · Prices in KES · Local demo data</span>
           <Link
             to="/track"
-            className="sm:border-l sm:border-white/30 sm:pl-5 hover:underline"
+            className="hidden sm:inline border-l border-white/30 pl-5 hover:underline"
           >
             Track Order
           </Link>
           <Link
             to="/support"
-            className="sm:border-l sm:border-white/30 sm:pl-5 hover:underline"
+            className="hidden sm:inline border-l border-white/30 pl-5 hover:underline"
           >
             Help Center
           </Link>
@@ -41,15 +168,15 @@ export function CustomerLayout() {
       {/* Main Storefront Header & Discovery Row */}
       <header className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-[#e9e6df]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
-          <div className="min-h-[60px] md:min-h-[72px] py-2.5 md:py-3 flex flex-wrap md:flex-nowrap items-center justify-between gap-2.5 md:gap-8 border-b border-[#e9e6df]">
+          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 py-1 md:flex md:flex-nowrap md:justify-between md:gap-8 md:py-3 md:min-h-[72px] md:border-b md:border-[#e9e6df]">
             {/* Brand Shield Emblem + THECHRISMASSFROST Wordmark */}
             <Link
               to="/"
               onClick={() => setMobileMenuOpen(false)}
-              className="inline-flex items-center gap-2.5 text-[20px] font-extrabold tracking-[0.18em] text-[#24221f] whitespace-nowrap shrink-0"
+              className="inline-flex min-h-11 items-center gap-2 sm:gap-2.5 text-sm sm:text-[20px] font-extrabold tracking-[0.08em] sm:tracking-[0.18em] text-[#24221f] whitespace-nowrap shrink-0"
             >
               <span
-                className="w-6 h-6 bg-[#24221f] text-white text-xs font-bold grid place-items-center tracking-normal"
+                className="w-5 h-5 sm:w-6 sm:h-6 bg-[#24221f] text-white text-[10px] sm:text-xs font-bold grid place-items-center tracking-normal"
                 style={{ clipPath: 'polygon(0 0, 100% 0, 100% 70%, 50% 100%, 0 70%)' }}
                 aria-hidden="true"
               >
@@ -61,7 +188,7 @@ export function CustomerLayout() {
             {/* Centered Search Form */}
             <form
               onSubmit={handleSearchSubmit}
-              className="order-3 md:order-2 w-full md:flex-1 max-w-[600px] h-11 flex border border-[#d9d6d0] rounded-[5px] overflow-hidden bg-white focus-within:border-[#24221f]"
+              className="order-3 col-span-2 md:order-2 md:col-span-1 w-full md:flex-1 max-w-[600px] h-11 flex border border-[#d9d6d0] rounded-[5px] overflow-hidden bg-white focus-within:border-[#24221f]"
             >
               <input
                 type="search"
@@ -74,14 +201,14 @@ export function CustomerLayout() {
               <button
                 type="submit"
                 aria-label="Search catalog"
-                className="w-12 bg-[#24221f] text-white flex items-center justify-center hover:bg-[#3a3631] transition-colors cursor-pointer shrink-0"
+                className="w-11 sm:w-12 bg-[#24221f] text-white flex items-center justify-center hover:bg-[#3a3631] transition-colors cursor-pointer shrink-0"
               >
                 <Search className="w-4 h-4" aria-hidden="true" />
               </button>
             </form>
 
             {/* Right Utility Links: Account, Wishlist, Cart (Desktop) + Mobile Menu */}
-            <div className="order-2 md:order-3 flex items-center gap-4 sm:gap-6 shrink-0">
+            <div className="order-2 md:order-3 flex items-center justify-end md:gap-6 shrink-0">
               <div className="hidden md:flex items-center gap-6">
               <Link
                 to="/account"
@@ -120,11 +247,20 @@ export function CustomerLayout() {
               </div>
 
               <button
+                ref={mobileMenuButtonRef}
                 type="button"
-                onClick={() => setMobileMenuOpen((v) => !v)}
-                aria-label="Toggle category menu"
+                onClick={() => {
+                  if (mobileMenuOpen) {
+                    closeMobileMenu();
+                  } else {
+                    setMobileCategoryView(false);
+                    setMobileMenuOpen(true);
+                  }
+                }}
+                aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
                 aria-expanded={mobileMenuOpen}
-                className="md:hidden w-11 h-11 flex items-center justify-center border border-[#d9d6d0] rounded-[5px] text-[#24221f] cursor-pointer"
+                aria-controls="mobile-catalog-navigation"
+                className="md:hidden w-11 h-11 flex items-center justify-center border border-[#d9d6d0] rounded-[5px] text-[#24221f] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b673f] focus-visible:ring-offset-2"
               >
                 {mobileMenuOpen ? (
                   <X className="w-5 h-5" aria-hidden="true" />
@@ -196,85 +332,241 @@ export function CustomerLayout() {
         </div>
       </header>
 
-      {/* Mobile Slide-Over Drawer */}
-      {mobileMenuOpen && (
+      {/* Mobile Overlay Drawer */}
+      <div
+        ref={mobileMenuRef}
+        id="mobile-catalog-navigation"
+        role="dialog"
+        aria-modal={mobileMenuOpen}
+        aria-label="Mobile navigation"
+        aria-hidden={!mobileMenuOpen}
+        inert={!mobileMenuOpen}
+        className={`md:hidden fixed inset-0 z-50 flex justify-end transition-opacity duration-300 ease-out ${
+          mobileMenuOpen ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
+        }`}
+      >
         <div
-          className="fixed inset-0 z-50 md:hidden flex"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Mobile navigation"
-          onKeyDown={(e) => {
-            if (e.key === 'Escape') setMobileMenuOpen(false);
-          }}
+          className={`fixed inset-0 bg-black/45 transition-opacity duration-300 ease-out ${
+            mobileMenuOpen ? 'opacity-100' : 'opacity-0'
+          }`}
+          onClick={closeMobileMenu}
+          aria-hidden="true"
+        />
+        <aside
+          className={`relative z-10 flex h-[100dvh] w-[min(360px,100vw)] max-w-[88vw] flex-col bg-white pt-[env(safe-area-inset-top)] shadow-2xl transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            mobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
+          }`}
         >
-          <div
-            className="fixed inset-0 bg-black/40 backdrop-blur-[1px]"
-            onClick={() => setMobileMenuOpen(false)}
-            aria-hidden="true"
-          />
-          <aside className="relative z-10 w-[min(300px,85vw)] bg-white h-full shadow-2xl flex flex-col overflow-y-auto">
-            <div className="flex items-center justify-between px-4 py-3.5 border-b border-[#e9e6df]">
-              <span className="text-sm font-extrabold tracking-[0.16em] text-[#24221f]">THECHRISMASSFROST</span>
-              <button
-                type="button"
-                onClick={() => setMobileMenuOpen(false)}
-                aria-label="Close navigation menu"
-                className="w-11 h-11 flex items-center justify-center rounded-[6px] text-[#24221f] hover:bg-[#f5f2eb] cursor-pointer"
+          <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[#e9e6df] px-4 py-2">
+            <Link
+              to="/"
+              onClick={closeMobileMenu}
+              className="inline-flex min-h-11 min-w-0 items-center gap-2 text-[13px] font-extrabold tracking-[0.08em] text-[#24221f]"
+            >
+              <span
+                className="w-5 h-5 bg-[#24221f] text-white text-[10px] font-bold grid place-items-center tracking-normal"
+                style={{ clipPath: 'polygon(0 0, 100% 0, 100% 70%, 50% 100%, 0 70%)' }}
+                aria-hidden="true"
               >
-                <X className="w-5 h-5" aria-hidden="true" />
-              </button>
-            </div>
+                T
+              </span>
+              <span className="truncate">THECHRISMASSFROST</span>
+            </Link>
+            <button
+              ref={mobileCloseButtonRef}
+              type="button"
+              onClick={closeMobileMenu}
+              aria-label="Close navigation menu"
+              className="h-11 w-11 shrink-0 flex items-center justify-center border border-[#d9d6d0] rounded-[5px] text-[#24221f] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b673f] focus-visible:ring-offset-2"
+            >
+              <X className="w-5 h-5" aria-hidden="true" />
+            </button>
+          </div>
 
-            <nav className="p-4 space-y-5 flex-1">
-              <div className="space-y-1">
-                <p className="px-2 text-[10px] font-bold uppercase tracking-[0.12em] text-[#9b7752] mb-1.5">
-                  Shop by Category
-                </p>
-                {[
-                  { to: '/shop', label: 'All Categories' },
-                  { to: '/shop?view=new', label: 'New Arrivals' },
-                  { to: '/shop?view=deals', label: 'Top Deals' },
-                  { to: '/#christmas-gift-guide', label: 'Christmas Gift Guide' },
-                  { to: '/shop?view=bestsellers', label: 'Featured Picks' },
-                  { to: '/shop?category=Electronics', label: 'Electronics' },
-                  { to: '/shop?category=Fashion', label: 'Fashion' },
-                  { to: '/shop?category=Home%20%26%20Living', label: 'Home & Living' },
-                  { to: '/shop?category=Beauty', label: 'Beauty' },
-                  { to: '/shop?category=Baby%20%26%20Kids', label: 'Baby & Kids' },
-                ].map((item) => (
-                  <Link
-                    key={item.to}
-                    to={item.to}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center min-h-[44px] px-3 rounded-[6px] text-sm font-medium text-[#24221f] hover:bg-[#f5f2eb] transition-colors"
+          <nav
+            aria-label="Mobile navigation"
+            className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4"
+          >
+            {!mobileCategoryView ? (
+              <>
+                <div className="space-y-2">
+                  <p className="px-1 text-xs font-semibold text-[#77736d]">Discover</p>
+                  <div className="grid grid-cols-2 gap-1.5">
+                    <Link
+                      to="/#christmas-gift-guide"
+                      aria-current={isGiftGuideActive ? 'location' : undefined}
+                      onClick={closeMobileMenu}
+                      className={`flex min-h-11 items-center rounded bg-[#173d2d] px-3 text-sm font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b673f] focus-visible:ring-inset ${
+                        isGiftGuideActive ? 'underline decoration-2 underline-offset-4' : ''
+                      }`}
+                    >
+                      Christmas Gift Guide
+                    </Link>
+                    <Link
+                      to="/shop"
+                      aria-current={isShopAllActive ? 'page' : undefined}
+                      onClick={closeMobileMenu}
+                      className={`flex min-h-11 items-center rounded px-3 text-sm font-medium transition-colors hover:bg-[#eee9df] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b673f] focus-visible:ring-inset ${
+                        isShopAllActive
+                          ? 'bg-[#eee9df] text-[#765832]'
+                          : 'bg-[#f5f2eb] text-[#24221f]'
+                      }`}
+                    >
+                      Shop all
+                    </Link>
+                    {DISCOVERY_LINKS.map(({ view, to, label }) => {
+                      const isActive = activeView === view;
+                      return (
+                        <Link
+                          key={to}
+                          to={to}
+                          aria-current={isActive ? 'page' : undefined}
+                          onClick={closeMobileMenu}
+                          className={`flex min-h-11 items-center rounded bg-[#f5f2eb] px-3 text-sm font-medium text-[#24221f] transition-colors hover:bg-[#eee9df] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b673f] focus-visible:ring-inset ${
+                            isActive ? 'bg-[#eee9df] text-[#765832]' : ''
+                          }`}
+                        >
+                          {label}
+                        </Link>
+                      );
+                    })}
+                  </div>
+                </div>
+                <div className="mt-4 border-t border-[#e9e6df] pt-3">
+                  <button
+                    ref={mobileCategoryButtonRef}
+                    type="button"
+                    onClick={() => setMobileCategoryView(true)}
+                    className="flex min-h-11 w-full items-center justify-between rounded px-2 text-sm font-semibold text-[#24221f] hover:bg-[#f5f2eb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b673f] focus-visible:ring-inset"
                   >
-                    {item.label}
-                  </Link>
-                ))}
+                    <span>Shop by category</span>
+                    <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </div>
+                <div className="mt-4 space-y-2 border-t border-[#e9e6df] pt-3">
+                  <p className="px-1 text-xs font-semibold text-[#77736d]">Customer care</p>
+                  <div className="grid grid-cols-2 gap-1.5">
+                    <Link
+                      to="/track"
+                      aria-current={location.pathname.startsWith('/track') ? 'page' : undefined}
+                      onClick={closeMobileMenu}
+                      className={`flex min-h-11 items-center rounded px-3 text-sm font-medium hover:bg-[#f5f2eb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b673f] focus-visible:ring-inset ${
+                        location.pathname.startsWith('/track')
+                          ? 'bg-[#f5f2eb] text-[#765832]'
+                          : 'text-[#4f4b45]'
+                      }`}
+                    >
+                      Track Order
+                    </Link>
+                    <Link
+                      to="/support"
+                      aria-current={location.pathname === '/support' ? 'page' : undefined}
+                      onClick={closeMobileMenu}
+                      className={`flex min-h-11 items-center rounded px-3 text-sm font-medium hover:bg-[#f5f2eb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b673f] focus-visible:ring-inset ${
+                        location.pathname === '/support'
+                          ? 'bg-[#f5f2eb] text-[#765832]'
+                          : 'text-[#4f4b45]'
+                      }`}
+                    >
+                      Help Center
+                    </Link>
+                  </div>
+                </div>
+              </>
+            ) : (
+              <div>
+                <button
+                  ref={mobileCategoryBackButtonRef}
+                  type="button"
+                  onClick={() => setMobileCategoryView(false)}
+                  className="mb-3 inline-flex min-h-11 items-center gap-2 rounded px-2 text-sm font-semibold text-[#4f4b45] hover:bg-[#f5f2eb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b673f] focus-visible:ring-inset"
+                >
+                  <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                  Back to menu
+                </button>
+                <h2 className="mb-2 px-2 text-base font-semibold text-[#24221f]">
+                  Shop by category
+                </h2>
+                <div className="space-y-1">
+                  {PRODUCT_CATEGORIES.map((category) => {
+                    const isActive = activeCategory === category;
+                    return (
+                      <Link
+                        key={category}
+                        to={`/shop?category=${encodeURIComponent(category)}`}
+                        aria-current={isActive ? 'page' : undefined}
+                        onClick={closeMobileMenu}
+                        className={`flex min-h-11 items-center rounded px-3 text-sm font-medium transition-colors hover:bg-[#eee9df] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b673f] focus-visible:ring-inset ${
+                          isActive
+                            ? 'bg-[#eee9df] text-[#765832]'
+                            : 'bg-[#f5f2eb] text-[#24221f]'
+                        }`}
+                      >
+                        {category}
+                      </Link>
+                    );
+                  })}
+                </div>
               </div>
+            )}
+          </nav>
 
-              <div className="space-y-1 pt-4 border-t border-[#e9e6df]">
-                <p className="px-2 text-[10px] font-bold uppercase tracking-[0.12em] text-[#77736d] mb-1.5">
-                  Customer Care
-                </p>
-                {[
-                  { to: '/track', label: 'Track Order' },
-                  { to: '/support', label: 'Help Center' },
-                ].map((item) => (
-                  <Link
-                    key={item.to}
-                    to={item.to}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center min-h-[44px] px-3 rounded-[6px] text-sm font-medium text-[#4f4b45] hover:bg-[#f5f2eb] transition-colors"
-                  >
-                    {item.label}
-                  </Link>
-                ))}
-              </div>
-            </nav>
-          </aside>
-        </div>
-      )}
+          <nav
+            aria-label="Account and basket links"
+            className="grid shrink-0 grid-cols-3 gap-1 border-t border-[#e9e6df] px-3 py-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))]"
+          >
+            {[
+              {
+                to: '/account',
+                label: 'Account',
+                icon: User,
+                current: location.pathname === '/account',
+                count: undefined,
+              },
+              {
+                to: '/wishlist',
+                label: 'Wishlist',
+                icon: Heart,
+                current: location.pathname === '/wishlist',
+                count: wishlistIds.length,
+              },
+              {
+                to: '/cart',
+                label: 'Cart',
+                icon: ShoppingBag,
+                current: location.pathname === '/cart',
+                count: bagCount,
+              },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  aria-current={item.current ? 'page' : undefined}
+                  aria-label={
+                    item.count === undefined ? item.label : `${item.label} (${item.count})`
+                  }
+                  onClick={closeMobileMenu}
+                  className={`relative flex min-h-12 flex-col items-center justify-center gap-1 rounded text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b673f] focus-visible:ring-inset ${
+                    item.current
+                      ? 'bg-[#f5f2eb] text-[#765832]'
+                      : 'text-[#4f4b45] hover:bg-[#f5f2eb]'
+                  }`}
+                >
+                  <Icon className="h-5 w-5" aria-hidden="true" />
+                  <span>{item.label}</span>
+                  {item.count !== undefined && item.count > 0 && (
+                    <span className="absolute right-1/4 top-1 rounded-full bg-[#24221f] px-1 text-[9px] leading-4 text-white">
+                      {item.count}
+                    </span>
+                  )}
+                </Link>
+              );
+            })}
+          </nav>
+        </aside>
+      </div>
 
       {/* Responsive Toast */}
       {toast && (
@@ -356,49 +648,49 @@ export function CustomerLayout() {
               <p className="text-[10px] text-[#9c9890]">{state.settings.placeholderAddress}</p>
             </div>
 
-            <div className="space-y-1.5">
+            <div className="space-y-1">
               <h4 className="text-xs font-semibold text-white mb-2.5">Shop</h4>
-              <Link to="/shop" className="block text-[11px] text-[#c8c4bd] hover:text-white">
+              <Link to="/shop" className="block py-1.5 sm:py-0.5 text-[11px] text-[#c8c4bd] hover:text-white">
                 All Categories
               </Link>
               <Link
                 to="/shop?view=deals"
-                className="block text-[11px] text-[#c8c4bd] hover:text-white"
+                className="block py-1.5 sm:py-0.5 text-[11px] text-[#c8c4bd] hover:text-white"
               >
                 Top Deals
               </Link>
               <Link
                 to="/shop?view=new"
-                className="block text-[11px] text-[#c8c4bd] hover:text-white"
+                className="block py-1.5 sm:py-0.5 text-[11px] text-[#c8c4bd] hover:text-white"
               >
                 New Arrivals
               </Link>
               <Link
                 to="/shop?view=bestsellers"
-                className="block text-[11px] text-[#c8c4bd] hover:text-white"
+                className="block py-1.5 sm:py-0.5 text-[11px] text-[#c8c4bd] hover:text-white"
               >
                 Featured Picks
               </Link>
-              <Link to="/wishlist" className="block text-[11px] text-[#c8c4bd] hover:text-white">
+              <Link to="/wishlist" className="block py-1.5 sm:py-0.5 text-[11px] text-[#c8c4bd] hover:text-white">
                 Wishlist
               </Link>
             </div>
 
-            <div className="space-y-1.5">
+            <div className="space-y-1">
               <h4 className="text-xs font-semibold text-white mb-2.5">Customer Service</h4>
-              <Link to="/support" className="block text-[11px] text-[#c8c4bd] hover:text-white">
+              <Link to="/support" className="block py-1.5 sm:py-0.5 text-[11px] text-[#c8c4bd] hover:text-white">
                 Help Center
               </Link>
-              <Link to="/track" className="block text-[11px] text-[#c8c4bd] hover:text-white">
+              <Link to="/track" className="block py-1.5 sm:py-0.5 text-[11px] text-[#c8c4bd] hover:text-white">
                 Track Order
               </Link>
-              <Link to="/track" className="block text-[11px] text-[#c8c4bd] hover:text-white">
+              <Link to="/track" className="block py-1.5 sm:py-0.5 text-[11px] text-[#c8c4bd] hover:text-white">
                 Returns &amp; Refunds
               </Link>
-              <Link to="/cart" className="block text-[11px] text-[#c8c4bd] hover:text-white">
+              <Link to="/cart" className="block py-1.5 sm:py-0.5 text-[11px] text-[#c8c4bd] hover:text-white">
                 Shipping Info
               </Link>
-              <Link to="/account" className="block text-[11px] text-[#c8c4bd] hover:text-white">
+              <Link to="/account" className="block py-1.5 sm:py-0.5 text-[11px] text-[#c8c4bd] hover:text-white">
                 My Account
               </Link>
             </div>

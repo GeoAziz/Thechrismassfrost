@@ -308,12 +308,19 @@ export interface PlaceOrderInput {
   addressLabel?: string;
   paymentMethod: PaymentMethod;
   mpesaSubmittedCode?: string;
+  idempotencyKey?: string;
 }
 
 export function placeDemoOrder(
   state: DemoStoreState,
   input: PlaceOrderInput,
 ): { state: DemoStoreState; order?: Order; error?: string } {
+  if (input.idempotencyKey) {
+    const existing = state.orders.find((o) => o.idempotencyKey === input.idempotencyKey);
+    if (existing) {
+      return { state, order: existing };
+    }
+  }
   const totals = getCartTotals(state, input.deliveryZoneId);
   if (totals.items.length === 0) {
     return { state, error: 'Your shopping bag is empty.' };
@@ -340,8 +347,11 @@ export function placeDemoOrder(
   }
 
   const now = new Date().toISOString();
-  const nextNumber = 10483 + state.orders.length;
-  const orderNumber = `NV-${nextNumber}`;
+  const maxOrderNum = state.orders.reduce((max, o) => {
+    const parsed = Number.parseInt(o.orderNumber.replace(/^NV-/, ''), 10);
+    return Number.isFinite(parsed) && parsed > max ? parsed : max;
+  }, 10482);
+  const orderNumber = `NV-${maxOrderNum + 1}`;
   const orderId = `ord-${Date.now()}`;
   const activeCustomer = input.isGuest ? null : getActiveCustomer(state);
 
@@ -383,6 +393,7 @@ export function placeDemoOrder(
     paymentMethod: input.paymentMethod,
     paymentStatus,
     mpesaSubmittedCode: cleanedMpesa,
+    idempotencyKey: input.idempotencyKey,
     status: 'placed',
     createdAt: now,
     updatedAt: now,
@@ -518,6 +529,7 @@ export function verifyOrderPaymentByStaff(
   orderId: string,
   outcome: 'paid' | 'verification_failed',
   staffNote: string,
+  staffActor = 'Demo Staff Desk',
 ): DemoStoreState {
   const now = new Date().toISOString();
   return {
@@ -530,7 +542,7 @@ export function verifyOrderPaymentByStaff(
         ...o,
         paymentStatus: outcome,
         status: nextStatus,
-        mpesaVerifiedByStaff: outcome === 'paid' ? 'Demo Staff Desk' : undefined,
+        mpesaVerifiedByStaff: outcome === 'paid' ? staffActor : undefined,
         updatedAt: now,
         timeline: [
           ...o.timeline,
@@ -552,35 +564,54 @@ export function verifyOrderPaymentByStaff(
   };
 }
 
+const ALLOWED_ORDER_TRANSITIONS: Record<OrderStatus, OrderStatus[]> = {
+  placed: ['confirmed', 'cancelled'],
+  confirmed: ['packed', 'cancelled'],
+  packed: ['dispatched', 'cancelled'],
+  dispatched: ['delivered'],
+  delivered: [],
+  cancelled: [],
+};
+
 export function advanceOrderStatusByStaff(
   state: DemoStoreState,
   orderId: string,
   nextStatus: OrderStatus,
   courierNote?: string,
+  staffActor = 'Demo Staff Desk',
 ): DemoStoreState {
   const now = new Date().toISOString();
   return {
     ...state,
-    orders: state.orders.map((o) =>
-      o.id === orderId
-        ? {
-            ...o,
-            status: nextStatus,
-            courierNote: courierNote?.trim() || o.courierNote,
-            updatedAt: now,
-            timeline: [
-              ...o.timeline,
-              {
-                id: `tl-${Date.now()}`,
-                timestamp: now,
-                actor: 'staff',
-                label: `Order marked ${nextStatus}`,
-                note: courierNote?.trim() || undefined,
-              },
-            ],
-          }
-        : o,
-    ),
+    orders: state.orders.map((o) => {
+      if (o.id !== orderId) return o;
+      if (!ALLOWED_ORDER_TRANSITIONS[o.status].includes(nextStatus)) {
+        return o;
+      }
+      if (
+        (nextStatus === 'dispatched' || nextStatus === 'delivered') &&
+        o.paymentMethod === 'mpesa_manual' &&
+        o.paymentStatus !== 'paid'
+      ) {
+        return o;
+      }
+      return {
+        ...o,
+        status: nextStatus,
+        courierNote: courierNote?.trim() || o.courierNote,
+        updatedAt: now,
+        timeline: [
+          ...o.timeline,
+          {
+            id: `tl-${Date.now()}`,
+            timestamp: now,
+            actor: 'staff',
+            label: `Order marked ${nextStatus} (${staffActor})`,
+            note: courierNote?.trim() || undefined,
+          },
+        ],
+      };
+    }),
   };
 }
 
@@ -592,6 +623,7 @@ export function createReturnRequest(
     reason: string;
     conditionNote: string;
     refundPreference: 'mpesa_manual_refund' | 'store_credit_demo';
+    requestedAmountKes?: number;
   },
 ): { state: DemoStoreState; returnReq?: ReturnRequest; error?: string } {
   const order = state.orders.find((o) => o.id === input.orderId);
@@ -599,6 +631,16 @@ export function createReturnRequest(
   if (order.status !== 'delivered') {
     return { state, error: 'Returns can only be requested for delivered orders.' };
   }
+  const hasActiveReturn = state.returns.some(
+    (r) => r.orderId === order.id && r.status !== 'rejected',
+  );
+  if (hasActiveReturn) {
+    return { state, error: 'A return request already exists for this order.' };
+  }
+  const requestedAmountKes =
+    typeof input.requestedAmountKes === 'number' && input.requestedAmountKes > 0
+      ? Math.min(input.requestedAmountKes, order.totalKes)
+      : order.totalKes;
   const now = new Date().toISOString();
   const returnReq: ReturnRequest = {
     id: `ret-${Date.now()}`,
@@ -610,7 +652,7 @@ export function createReturnRequest(
     reason: input.reason.trim(),
     conditionNote: input.conditionNote.trim(),
     refundPreference: input.refundPreference,
-    requestedAmountKes: order.totalKes,
+    requestedAmountKes,
     status: 'requested',
     createdAt: now,
     updatedAt: now,
@@ -630,20 +672,50 @@ export function updateReturnStatusByStaff(
   returnId: string,
   status: ReturnStatus,
   staffNote: string,
+  staffActor = 'Demo Staff Desk',
 ): DemoStoreState {
   const now = new Date().toISOString();
+  const targetReturn = state.returns.find((r) => r.id === returnId);
+  if (!targetReturn) return state;
+
+  const nextReturns = state.returns.map((r) =>
+    r.id === returnId
+      ? {
+          ...r,
+          status,
+          staffNote: staffNote.trim() || r.staffNote,
+          updatedAt: now,
+        }
+      : r,
+  );
+
+  const nextOrders =
+    status === 'refunded'
+      ? state.orders.map((o) =>
+          o.id === targetReturn.orderId
+            ? {
+                ...o,
+                paymentStatus: o.paymentStatus === 'paid' ? ('refunded' as const) : o.paymentStatus,
+                updatedAt: now,
+                timeline: [
+                  ...o.timeline,
+                  {
+                    id: `tl-${Date.now()}`,
+                    timestamp: now,
+                    actor: 'staff' as const,
+                    label: `Return refunded & payment marked refunded (${staffActor})`,
+                    note: staffNote.trim() || undefined,
+                  },
+                ],
+              }
+            : o,
+        )
+      : state.orders;
+
   return {
     ...state,
-    returns: state.returns.map((r) =>
-      r.id === returnId
-        ? {
-            ...r,
-            status,
-            staffNote: staffNote.trim() || r.staffNote,
-            updatedAt: now,
-          }
-        : r,
-    ),
+    returns: nextReturns,
+    orders: nextOrders,
   };
 }
 

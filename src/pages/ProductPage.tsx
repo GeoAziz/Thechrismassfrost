@@ -103,16 +103,8 @@ export function ProductPage() {
 
   return (
     <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-6 pb-24 lg:pb-12 space-y-10">
-      {/* Breadcrumb & Back Navigation */}
+      {/* Breadcrumb */}
       <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-[#77736d]">
-        <button
-          type="button"
-          onClick={() => navigate(-1)}
-          className="inline-flex items-center gap-1.5 font-semibold text-[#24221f] hover:text-[#b18b58] mr-2 cursor-pointer"
-        >
-          <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>Back</span>
-        </button>
         <Link to="/" className="hover:text-[#24221f]">
           Home
         </Link>
@@ -128,7 +120,9 @@ export function ProductPage() {
           {product.category}
         </Link>
         <span aria-hidden="true">/</span>
-        <span className="text-[#24221f] font-medium truncate">{product.name}</span>
+        <span aria-current="page" className="text-[#24221f] font-medium truncate">
+          {product.name}
+        </span>
       </nav>
 
       {/* Main Product Purchase Module */}

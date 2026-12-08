@@ -50,6 +50,7 @@ export function HomePage() {
     subscribeNewsletter,
   } = useDemoStore();
   const [newsletterEmail, setNewsletterEmail] = useState('');
+  const [newsletterError, setNewsletterError] = useState<string | null>(null);
 
   const today = new Date().toISOString().slice(0, 10);
   const activeProducts = state.products.filter((product) => product.active);
@@ -80,7 +81,11 @@ export function HomePage() {
 
   const handleNewsletterSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newsletterEmail.trim()) return;
+    if (!newsletterEmail.trim()) {
+      setNewsletterError('Please enter your email address.');
+      return;
+    }
+    setNewsletterError(null);
     subscribeNewsletter(newsletterEmail);
     setNewsletterEmail('');
   };
@@ -118,7 +123,7 @@ export function HomePage() {
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
-              to="/shop?category=Electronics&view=deals"
+              to="/shop?view=deals"
               className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-[#f1d5a5] px-5 text-sm font-bold text-[#173d2d] transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#173d2d]"
             >
               Shop the Christmas Edit <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -372,23 +377,33 @@ export function HomePage() {
               Newsletter signups are saved locally in this demo only.
             </p>
           </div>
-          <form onSubmit={handleNewsletterSubmit} className="flex min-h-11 w-full md:w-[390px]">
-            <input
-              type="email"
-              required
-              value={newsletterEmail}
-              onChange={(e) => setNewsletterEmail(e.target.value)}
-              placeholder="Enter your email"
-              aria-label="Newsletter email address"
-              className="min-w-0 flex-1 rounded-l-md border border-r-0 border-[#ded9cf] bg-white px-3 text-sm focus:border-[#24221f] focus:outline-none"
-            />
-            <button
-              type="submit"
-              className="min-h-11 shrink-0 rounded-r-md bg-[#173d2d] px-5 text-xs font-semibold text-white transition-colors hover:bg-[#285a40] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b673f] focus-visible:ring-offset-2"
-            >
-              Subscribe
-            </button>
-          </form>
+          <div className="w-full md:w-[390px] space-y-1.5">
+            <form onSubmit={handleNewsletterSubmit} noValidate className="flex min-h-11 w-full">
+              <input
+                type="email"
+                value={newsletterEmail}
+                onChange={(e) => {
+                  setNewsletterEmail(e.target.value);
+                  if (newsletterError) setNewsletterError(null);
+                }}
+                placeholder="Enter your email"
+                aria-label="Newsletter email address"
+                aria-invalid={Boolean(newsletterError)}
+                className="min-w-0 flex-1 rounded-l-md border border-r-0 border-[#ded9cf] bg-white px-3 text-base sm:text-sm focus:border-[#24221f] focus:outline-none"
+              />
+              <button
+                type="submit"
+                className="min-h-11 shrink-0 rounded-r-md bg-[#173d2d] px-5 text-xs font-semibold text-white transition-colors hover:bg-[#285a40] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b673f] focus-visible:ring-offset-2 cursor-pointer"
+              >
+                Subscribe
+              </button>
+            </form>
+            {newsletterError && (
+              <p role="alert" className="text-xs font-medium text-[#b94b42]">
+                {newsletterError}
+              </p>
+            )}
+          </div>
         </div>
       </section>
 

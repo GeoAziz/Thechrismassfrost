@@ -124,7 +124,7 @@ export function CartPage() {
                         type="button"
                         onClick={() => updateBagQty(item.product.id, item.variant.id, 0)}
                         aria-label={`Remove ${item.product.name}`}
-                        className="p-1.5 text-[#77736d] hover:text-[#b94b42] cursor-pointer"
+                        className="min-w-11 min-h-11 flex items-center justify-center rounded-[6px] text-[#77736d] hover:text-[#b94b42] hover:bg-[#f5f2eb] transition-colors cursor-pointer shrink-0"
                       >
                         <Trash2 className="w-4 h-4" aria-hidden="true" />
                       </button>

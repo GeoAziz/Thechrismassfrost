@@ -294,32 +294,9 @@ export function ShopPage() {
         </div>
       </div>
 
-      {/* Discovery Mode Pills Row */}
-      <div className="flex flex-wrap items-center gap-2">
-        {(
-          [
-            ['all', 'All Products'],
-            ['new', 'New Arrivals'],
-            ['deals', 'Top Deals'],
-            ['bestsellers', 'Featured Picks'],
-          ] as const
-        ).map(([key, label]) => (
-          <button
-            key={key}
-            type="button"
-            onClick={() => setView(key)}
-            className={`min-h-[44px] sm:min-h-0 px-3.5 py-2 sm:py-1.5 text-xs font-semibold rounded-[5px] border transition-colors cursor-pointer ${
-              viewMode === key
-                ? 'bg-[#24221f] text-white border-[#24221f]'
-                : 'bg-[#f5f2eb] text-[#24221f] border-[#e9e6df] hover:border-[#b18b58]'
-            }`}
-          >
-            {label}
-          </button>
-        ))}
-
-        {(selectedCats.length > 0 || minPrice || maxPrice || inStockOnly || searchQuery) && (
-          <span className="text-[11px] text-[#77736d] ml-2 tabular-nums">
+      {(selectedCats.length > 0 || minPrice || maxPrice || inStockOnly || searchQuery) && (
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-[11px] text-[#77736d] tabular-nums">
             {selectedCats.length > 0 ? `${selectedCats.join(', ')} · ` : ''}
             {minPrice && maxPrice
               ? `${formatKes(Number(minPrice))}–${formatKes(Number(maxPrice))}`
@@ -329,8 +306,8 @@ export function ShopPage() {
                   ? `Up to ${formatKes(Number(maxPrice))}`
                   : ''}
           </span>
-        )}
-      </div>
+        </div>
+      )}
 
       {mobileFiltersOpen && <div className="lg:hidden">{filterPanel}</div>}
 

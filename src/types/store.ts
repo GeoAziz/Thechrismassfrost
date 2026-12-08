@@ -88,7 +88,7 @@ export interface CartItem {
   quantity: number;
 }
 
-export type PaymentMethod = 'mpesa_manual' | 'cod';
+export type PaymentMethod = 'mpesa_manual' | 'cod' | 'stripe' | 'paypal';
 
 export type PaymentStatus =
   | 'pending_verification'
@@ -148,6 +148,7 @@ export interface Order {
   paymentMethod: PaymentMethod;
   paymentStatus: PaymentStatus;
   mpesaSubmittedCode?: string;
+  idempotencyKey?: string;
   mpesaVerifiedByStaff?: string;
   status: OrderStatus;
   courierNote?: string;
@@ -267,4 +268,5 @@ export interface DemoStoreState {
   campaigns: Campaign[];
   newsletterSubscriptions: string[];
   settings: StoreSettings;
+  processedIdempotencyKeys?: Record<string, string>;
 }

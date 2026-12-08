@@ -1,0 +1,1556 @@
+{
+  "products": [
+    {
+      "reviews": [
+        {
+          "title": "Customer Review",
+          "createdAt": "2025-03-10T00:00:00.000Z",
+          "rating": 4.3,
+          "authorName": "Customer 131",
+          "id": "1",
+          "isPlaceholder": false,
+          "comment": "Solid product, matches the description and photos."
+        },
+        {
+          "title": "Customer Review",
+          "comment": "Solid product, matches the description and photos.",
+          "isPlaceholder": false,
+          "authorName": "Customer 118",
+          "rating": 3.9,
+          "createdAt": "2025-03-10T00:00:00.000Z",
+          "id": "2"
+        },
+        {
+          "isPlaceholder": false,
+          "id": "rev_sim_stage5_6_ord_sim_sim_stage4_orders_0001_vo_1",
+          "comment": "Exceptional quality! Exactly as described, fast dispatch in Nairobi.",
+          "rating": 5,
+          "authorName": "Customer 1",
+          "createdAt": "2026-10-12T13:46:37.143Z",
+          "title": "Customer Review"
+        }
+      ],
+      "specs": [],
+      "slug": "essence-mascara-lash-princess-dj_1",
+      "reviewCount": 3,
+      "description": "The Essence Mascara Lash Princess is a popular mascara known for its volumizing and lengthening effects. Achieve dramatic lashes with this long-lasting and cruelty-free formula.",
+      "brand": "Essence",
+      "variants": [
+        {
+          "stock": 97,
+          "label": "Standard",
+          "priceKes": 899,
+          "sku": "BEA-ESS-ESS-001",
+          "id": "dj_1-v1"
+        }
+      ],
+      "dataOrigin": "real",
+      "originNote": "Imported catalogue item",
+      "rating": 2.56,
+      "id": "dj_1",
+      "createdAt": "2026-10-09T04:02:41.316Z",
+      "featured": true,
+      "name": "Essence Mascara Lash Princess",
+      "shortDescription": "The Essence Mascara Lash Princess is a popular mascara known for its volumizing and lengthening effects. Achieve dramatic lashes with this l",
+      "active": true,
+      "imageUrl": "https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/thumbnail.webp",
+      "category": "Beauty"
+    },
+    {
+      "id": "P001",
+      "slug": "wireless-earbuds-pro",
+      "name": "Wireless Earbuds Pro",
+      "category": "Electronics",
+      "brand": "KES Audio",
+      "shortDescription": "Wireless earbuds with active noise cancellation, clear calls, and a compact USB-C charging case.",
+      "description": "Wireless earbuds with active noise cancellation, clear calls, and a compact USB-C charging case. Carefully selected by TheChrismassFrost for quality, everyday usefulness, and KES value (Demo Placeholder).",
+      "originNote": "KES Audio · Demo Collection",
+      "specs": [
+        "Driver: 11 mm dynamic acoustic driver",
+        "Battery: Up to 28 hours combined playback",
+        "Connectivity: Bluetooth 5.3 · USB-C fast charge"
+      ],
+      "imageUrl": "svg:earbuds",
+      "featured": true,
+      "active": true,
+      "rating": 4.8,
+      "reviewCount": 126,
+      "createdAt": "2026-12-05T09:00:00.000Z",
+      "variants": [
+        {
+          "id": "P001-v1",
+          "label": "Black",
+          "sku": "NOV-ELE-001",
+          "priceKes": 5999,
+          "compareAtPriceKes": 7999,
+          "stock": 33
+        },
+        {
+          "id": "P001-v2",
+          "label": "Midnight",
+          "sku": "NOV-ELE-001B",
+          "priceKes": 5999,
+          "compareAtPriceKes": 7999,
+          "stock": 11
+        }
+      ],
+      "reviews": [
+        {
+          "id": "rev-P001",
+          "authorName": "Amina W. (Demo Review)",
+          "rating": 5,
+          "title": "Thoughtful quality and clean finish",
+          "comment": "Placeholder customer feedback for Wireless Earbuds Pro. Accurate sizing and reliable packaging.",
+          "createdAt": "2026-12-05T09:00:00.000Z",
+          "isPlaceholder": true
+        }
+      ]
+    },
+    {
+      "id": "P002",
+      "slug": "minimalist-backpack",
+      "name": "Minimalist Backpack",
+      "category": "Fashion",
+      "brand": "TheChrismassFrost Edit",
+      "shortDescription": "Everyday backpack with a padded 15-inch laptop sleeve and structured water-resistant finish.",
+      "description": "Everyday backpack with a padded 15-inch laptop sleeve and structured water-resistant finish. Carefully selected by TheChrismassFrost for quality, everyday usefulness, and KES value (Demo Placeholder).",
+      "originNote": "TheChrismassFrost Edit · Demo Collection",
+      "specs": [
+        "Capacity: 18 L structured commuter silhouette",
+        "Sleeve: Padded laptop pocket up to 15 inches",
+        "Finish: Water-resistant woven canvas & brushed metal zip"
+      ],
+      "imageUrl": "/src/assets/images/product_nairobi_tote_1796488605155.jpg",
+      "featured": true,
+      "active": true,
+      "rating": 4.7,
+      "reviewCount": 84,
+      "createdAt": "2026-12-04T09:00:00.000Z",
+      "variants": [
+        {
+          "id": "P002-v1",
+          "label": "Black",
+          "sku": "NOV-FAS-002",
+          "priceKes": 3499,
+          "compareAtPriceKes": 4999,
+          "stock": 21
+        },
+        {
+          "id": "P002-v2",
+          "label": "Cognac Tan",
+          "sku": "NOV-FAS-002B",
+          "priceKes": 3499,
+          "compareAtPriceKes": 4999,
+          "stock": 7
+        }
+      ],
+      "reviews": [
+        {
+          "id": "rev-P002",
+          "authorName": "Brian O. (Demo Review)",
+          "rating": 5,
+          "title": "Thoughtful quality and clean finish",
+          "comment": "Placeholder customer feedback for Minimalist Backpack. Accurate sizing and reliable packaging.",
+          "createdAt": "2026-12-04T09:00:00.000Z",
+          "isPlaceholder": true
+        }
+      ]
+    },
+    {
+      "id": "P003",
+      "slug": "scented-candle",
+      "name": "Scented Candle",
+      "category": "Home & Living",
+      "brand": "Casa Living",
+      "shortDescription": "Warm amber and sandalwood scented candle poured for a calm, unhurried home atmosphere.",
+      "description": "Warm amber and sandalwood scented candle poured for a calm, unhurried home atmosphere. Carefully selected by TheChrismassFrost for quality, everyday usefulness, and KES value (Demo Placeholder).",
+      "originNote": "Casa Living · Demo Collection",
+      "specs": [
+        "Notes: Warm amber, cedarwood, sandalwood",
+        "Burn time: Approx. 40 hours",
+        "Vessel: Reusable stoneware / brass accent dish"
+      ],
+      "imageUrl": "/src/assets/images/product_brass_burner_1796488605162.jpg",
+      "featured": true,
+      "active": true,
+      "rating": 4.9,
+      "reviewCount": 62,
+      "createdAt": "2026-12-03T09:00:00.000Z",
+      "variants": [
+        {
+          "id": "P003-v1",
+          "label": "Amber",
+          "sku": "NOV-HOM-003",
+          "priceKes": 1899,
+          "compareAtPriceKes": 2499,
+          "stock": 42
+        },
+        {
+          "id": "P003-v2",
+          "label": "Classic Beeswax",
+          "sku": "NOV-HOM-003B",
+          "priceKes": 1899,
+          "compareAtPriceKes": 2499,
+          "stock": 14
+        }
+      ],
+      "reviews": [
+        {
+          "id": "rev-P003",
+          "authorName": "Faith N. (Demo Review)",
+          "rating": 5,
+          "title": "Thoughtful quality and clean finish",
+          "comment": "Placeholder customer feedback for Scented Candle. Accurate sizing and reliable packaging.",
+          "createdAt": "2026-12-03T09:00:00.000Z",
+          "isPlaceholder": true
+        }
+      ]
+    },
+    {
+      "id": "P004",
+      "slug": "smart-watch-series-8",
+      "name": "Smart Watch Series 8",
+      "category": "Electronics",
+      "brand": "Pulse",
+      "shortDescription": "A smart everyday timepiece with daily activity tracking, workout summaries, and a crisp AMOLED display.",
+      "description": "A smart everyday timepiece with daily activity tracking, workout summaries, and a crisp AMOLED display. Carefully selected by TheChrismassFrost for quality, everyday usefulness, and KES value (Demo Placeholder).",
+      "originNote": "Pulse · Demo Collection",
+      "specs": [
+        "Display: 1.78-inch high-contrast AMOLED",
+        "Water resistance: 5 ATM everyday splash protection",
+        "Battery: Up to 7 days typical demo usage"
+      ],
+      "imageUrl": "svg:smartwatch",
+      "featured": true,
+      "active": true,
+      "rating": 4.6,
+      "reviewCount": 93,
+      "createdAt": "2026-12-02T09:00:00.000Z",
+      "variants": [
+        {
+          "id": "P004-v1",
+          "label": "Black",
+          "sku": "NOV-ELE-004",
+          "priceKes": 12999,
+          "compareAtPriceKes": 15999,
+          "stock": 16
+        },
+        {
+          "id": "P004-v2",
+          "label": "Midnight",
+          "sku": "NOV-ELE-004B",
+          "priceKes": 12999,
+          "compareAtPriceKes": 15999,
+          "stock": 5
+        }
+      ],
+      "reviews": [
+        {
+          "id": "rev-P004",
+          "authorName": "David K. (Demo Review)",
+          "rating": 5,
+          "title": "Thoughtful quality and clean finish",
+          "comment": "Placeholder customer feedback for Smart Watch Series 8. Accurate sizing and reliable packaging.",
+          "createdAt": "2026-12-02T09:00:00.000Z",
+          "isPlaceholder": true
+        }
+      ]
+    },
+    {
+      "id": "P005",
+      "slug": "skincare-set",
+      "name": "Skincare Set",
+      "category": "Beauty",
+      "brand": "Glow Lab",
+      "shortDescription": "A gentle daily three-step skincare set featuring botanical cleanser, hydrating serum, and barrier moisturizer.",
+      "description": "A gentle daily three-step skincare set featuring botanical cleanser, hydrating serum, and barrier moisturizer. Carefully selected by TheChrismassFrost for quality, everyday usefulness, and KES value (Demo Placeholder).",
+      "originNote": "Glow Lab · Demo Collection",
+      "specs": [
+        "Includes: Cleanser 100 ml, Serum 50 ml, Moisturizer 50 ml",
+        "Bottles: UV-protective amber glass dropper & pump",
+        "Skin type: Balanced for dry & combination skin"
+      ],
+      "imageUrl": "/src/assets/images/product_moringa_serum_1796488601935.jpg",
+      "featured": true,
+      "active": true,
+      "rating": 4.8,
+      "reviewCount": 111,
+      "createdAt": "2026-12-01T09:00:00.000Z",
+      "variants": [
+        {
+          "id": "P005-v1",
+          "label": "Rose",
+          "sku": "NOV-BEA-005",
+          "priceKes": 2499,
+          "compareAtPriceKes": 3299,
+          "stock": 29
+        },
+        {
+          "id": "P005-v2",
+          "label": "Unscented",
+          "sku": "NOV-BEA-005B",
+          "priceKes": 2499,
+          "compareAtPriceKes": 3299,
+          "stock": 9
+        }
+      ],
+      "reviews": [
+        {
+          "id": "rev-P005",
+          "authorName": "Grace M. (Demo Review)",
+          "rating": 5,
+          "title": "Thoughtful quality and clean finish",
+          "comment": "Placeholder customer feedback for Skincare Set. Accurate sizing and reliable packaging.",
+          "createdAt": "2026-12-01T09:00:00.000Z",
+          "isPlaceholder": true
+        }
+      ]
+    },
+    {
+      "id": "P006",
+      "slug": "bluetooth-speaker",
+      "name": "Bluetooth Speaker",
+      "category": "Electronics",
+      "brand": "Soundwave",
+      "shortDescription": "Portable wireless speaker with rich 360-degree room sound, woven acoustic grille, and 14-hour battery life.",
+      "description": "Portable wireless speaker with rich 360-degree room sound, woven acoustic grille, and 14-hour battery life. Carefully selected by TheChrismassFrost for quality, everyday usefulness, and KES value (Demo Placeholder).",
+      "originNote": "Soundwave · Demo Collection",
+      "specs": [
+        "Output: 20 W full-range stereo radiator",
+        "Battery: 14 hours continuous playback",
+        "Protection: IPX5 spill-resistant acoustic mesh"
+      ],
+      "imageUrl": "svg:speaker",
+      "featured": true,
+      "active": true,
+      "rating": 4.5,
+      "reviewCount": 73,
+      "createdAt": "2026-11-30T09:00:00.000Z",
+      "variants": [
+        {
+          "id": "P006-v1",
+          "label": "Black",
+          "sku": "NOV-ELE-006",
+          "priceKes": 3999,
+          "compareAtPriceKes": 5999,
+          "stock": 18
+        },
+        {
+          "id": "P006-v2",
+          "label": "Warm Grey",
+          "sku": "NOV-ELE-006B",
+          "priceKes": 3999,
+          "compareAtPriceKes": 5999,
+          "stock": 6
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "P007",
+      "slug": "oversized-hoodie",
+      "name": "Oversized Hoodie",
+      "category": "Fashion",
+      "brand": "TheChrismassFrost Edit",
+      "shortDescription": "Heavyweight brushed cotton fleece hoodie tailored in an easy relaxed silhouette for cool Nairobi evenings.",
+      "description": "Heavyweight brushed cotton fleece hoodie tailored in an easy relaxed silhouette for cool Nairobi evenings. Carefully selected by TheChrismassFrost for quality, everyday usefulness, and KES value (Demo Placeholder).",
+      "originNote": "TheChrismassFrost Edit · Demo Collection",
+      "specs": [
+        "Fabric: 380 gsm ring-spun cotton fleece",
+        "Fit: Relaxed dropped shoulder silhouette",
+        "Care: Cold machine wash, dry flat"
+      ],
+      "imageUrl": "/src/assets/images/product_lamu_throw_1796488601943.jpg",
+      "featured": true,
+      "active": true,
+      "rating": 4.7,
+      "reviewCount": 58,
+      "createdAt": "2026-11-29T09:00:00.000Z",
+      "variants": [
+        {
+          "id": "P007-v1",
+          "label": "Grey",
+          "sku": "NOV-FAS-007",
+          "priceKes": 2999,
+          "compareAtPriceKes": 3999,
+          "stock": 37
+        },
+        {
+          "id": "P007-v2",
+          "label": "Oatmeal",
+          "sku": "NOV-FAS-007B",
+          "priceKes": 2999,
+          "compareAtPriceKes": 3999,
+          "stock": 12
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "P008",
+      "slug": "coffee-maker",
+      "name": "Coffee Maker",
+      "category": "Home & Living",
+      "brand": "Brew House",
+      "shortDescription": "Compact drip & pour-over coffee maker with a reusable stainless filter and matching glass/stoneware carafe.",
+      "description": "Compact drip & pour-over coffee maker with a reusable stainless filter and matching glass/stoneware carafe. Carefully selected by TheChrismassFrost for quality, everyday usefulness, and KES value (Demo Placeholder).",
+      "originNote": "Brew House · Demo Collection",
+      "specs": [
+        "Capacity: 650 ml carafe (4–6 cups)",
+        "Filter: Reusable fine mesh basket included",
+        "Footprint: Compact countertop profile"
+      ],
+      "imageUrl": "/src/assets/images/product_kisii_carafe_1796488602636.jpg",
+      "featured": true,
+      "active": true,
+      "rating": 4.6,
+      "reviewCount": 41,
+      "createdAt": "2026-11-28T09:00:00.000Z",
+      "variants": [
+        {
+          "id": "P008-v1",
+          "label": "Black",
+          "sku": "NOV-HOM-008",
+          "priceKes": 4999,
+          "compareAtPriceKes": 6499,
+          "stock": 12
+        },
+        {
+          "id": "P008-v2",
+          "label": "Matte Bone",
+          "sku": "NOV-HOM-008B",
+          "priceKes": 4999,
+          "compareAtPriceKes": 6499,
+          "stock": 4
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "P009",
+      "slug": "makeup-kit",
+      "name": "Makeup Kit",
+      "category": "Beauty",
+      "brand": "Glow Lab",
+      "shortDescription": "Versatile neutral palette with warm earth mattes and soft satin highlights for everyday wear.",
+      "description": "Versatile neutral palette with warm earth mattes and soft satin highlights for everyday wear. Carefully selected by TheChrismassFrost for quality, everyday usefulness, and KES value (Demo Placeholder).",
+      "originNote": "Glow Lab · Demo Collection",
+      "specs": [
+        "Shades: 9 buildable neutral matte & shimmer tones",
+        "Mirror: Built-in travel compact mirror",
+        "Finish: Talc-free pressed pigments"
+      ],
+      "imageUrl": "svg:makeup",
+      "featured": true,
+      "active": true,
+      "rating": 4.4,
+      "reviewCount": 39,
+      "createdAt": "2026-11-27T09:00:00.000Z",
+      "variants": [
+        {
+          "id": "P009-v1",
+          "label": "Multi",
+          "sku": "NOV-BEA-009",
+          "priceKes": 1999,
+          "compareAtPriceKes": 3499,
+          "stock": 25
+        },
+        {
+          "id": "P009-v2",
+          "label": "Warm Bronze",
+          "sku": "NOV-BEA-009B",
+          "priceKes": 1999,
+          "compareAtPriceKes": 3499,
+          "stock": 8
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "P010",
+      "slug": "baby-stroller",
+      "name": "Baby Stroller",
+      "category": "Baby & Kids",
+      "brand": "Little Steps",
+      "shortDescription": "Lightweight one-hand foldable stroller with canopy shade, storage basket, and five-point safety harness.",
+      "description": "Lightweight one-hand foldable stroller with canopy shade, storage basket, and five-point safety harness. Carefully selected by TheChrismassFrost for quality, everyday usefulness, and KES value (Demo Placeholder).",
+      "originNote": "Little Steps · Demo Collection",
+      "specs": [
+        "Safety: Five-point padded harness + rear link brake",
+        "Fold: Cabin-compact one-hand fold (6.4 kg)",
+        "Canopy: UPF 50+ extendable sun shade"
+      ],
+      "imageUrl": "svg:stroller",
+      "featured": true,
+      "active": true,
+      "rating": 4.8,
+      "reviewCount": 27,
+      "createdAt": "2026-11-26T09:00:00.000Z",
+      "variants": [
+        {
+          "id": "P010-v1",
+          "label": "Black",
+          "sku": "NOV-BAB-010",
+          "priceKes": 9999,
+          "compareAtPriceKes": 12999,
+          "stock": 8
+        },
+        {
+          "id": "P010-v2",
+          "label": "Sand",
+          "sku": "NOV-BAB-010B",
+          "priceKes": 9999,
+          "compareAtPriceKes": 12999,
+          "stock": 2
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "P011",
+      "slug": "wireless-headphones",
+      "name": "Wireless Headphones",
+      "category": "Electronics",
+      "brand": "Soundwave",
+      "shortDescription": "Over-ear wireless headphones with plush memory-foam ear cushions and dual-device pairing.",
+      "description": "Over-ear wireless headphones with plush memory-foam ear cushions and dual-device pairing. Carefully selected by TheChrismassFrost for quality, everyday usefulness, and KES value (Demo Placeholder).",
+      "originNote": "Soundwave · Demo Collection",
+      "specs": [
+        "Battery: Up to 38 hours wireless playback",
+        "Comfort: Memory-foam protein leather ear cups",
+        "Audio: Hybrid active noise isolation + AUX cable"
+      ],
+      "imageUrl": "svg:headphones",
+      "featured": false,
+      "active": true,
+      "rating": 4.7,
+      "reviewCount": 105,
+      "createdAt": "2026-11-25T09:00:00.000Z",
+      "variants": [
+        {
+          "id": "P011-v1",
+          "label": "Black",
+          "sku": "NOV-ELE-011",
+          "priceKes": 7499,
+          "compareAtPriceKes": 9999,
+          "stock": 14
+        },
+        {
+          "id": "P011-v2",
+          "label": "Classic Silver",
+          "sku": "NOV-ELE-011B",
+          "priceKes": 7499,
+          "compareAtPriceKes": 9999,
+          "stock": 4
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "P012",
+      "slug": "ceramic-table-lamp",
+      "name": "Ceramic Table Lamp",
+      "category": "Home & Living",
+      "brand": "Casa Living",
+      "shortDescription": "Soft warm ambient bedside & study lamp featuring a matte glazed ceramic base and linen drum shade.",
+      "description": "Soft warm ambient bedside & study lamp featuring a matte glazed ceramic base and linen drum shade. Carefully selected by TheChrismassFrost for quality, everyday usefulness, and KES value (Demo Placeholder).",
+      "originNote": "Casa Living · Demo Collection",
+      "specs": [
+        "Height: 36 cm overall with linen shade",
+        "Socket: Standard E27 warm LED bulb compatible",
+        "Plug: Kenyan Type-G UK 3-pin inline rocker switch"
+      ],
+      "imageUrl": "svg:lamp",
+      "featured": false,
+      "active": true,
+      "rating": 4.5,
+      "reviewCount": 31,
+      "createdAt": "2026-11-24T09:00:00.000Z",
+      "variants": [
+        {
+          "id": "P012-v1",
+          "label": "Cream",
+          "sku": "NOV-HOM-012",
+          "priceKes": 4299,
+          "compareAtPriceKes": 5499,
+          "stock": 11
+        },
+        {
+          "id": "P012-v2",
+          "label": "Stone Grey",
+          "sku": "NOV-HOM-012B",
+          "priceKes": 4299,
+          "compareAtPriceKes": 5499,
+          "stock": 3
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "P013",
+      "slug": "running-sneakers",
+      "name": "Running Sneakers",
+      "category": "Sports",
+      "brand": "Stride",
+      "shortDescription": "Lightweight road & treadmill daily trainers with breathable knit upper and responsive heel cushioning.",
+      "description": "Lightweight road & treadmill daily trainers with breathable knit upper and responsive heel cushioning. Carefully selected by TheChrismassFrost for quality, everyday usefulness, and KES value (Demo Placeholder).",
+      "originNote": "Stride · Demo Collection",
+      "specs": [
+        "Upper: Breathable engineered knit mesh",
+        "Midsole: Dual-density EVA shock absorption",
+        "Weight: 265 g (EU 42 reference)"
+      ],
+      "imageUrl": "svg:sneakers",
+      "featured": false,
+      "active": true,
+      "rating": 4.6,
+      "reviewCount": 88,
+      "createdAt": "2026-11-23T09:00:00.000Z",
+      "variants": [
+        {
+          "id": "P013-v1",
+          "label": "White",
+          "sku": "NOV-SPO-013",
+          "priceKes": 6499,
+          "compareAtPriceKes": 8999,
+          "stock": 20
+        },
+        {
+          "id": "P013-v2",
+          "label": "Midnight",
+          "sku": "NOV-SPO-013B",
+          "priceKes": 6499,
+          "compareAtPriceKes": 8999,
+          "stock": 6
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "P014",
+      "slug": "classic-sunglasses",
+      "name": "Classic Sunglasses",
+      "category": "Fashion",
+      "brand": "TheChrismassFrost Edit",
+      "shortDescription": "Minimal everyday acetate-frame sunglasses with polarized UV400 lenses and microfiber pouch.",
+      "description": "Minimal everyday acetate-frame sunglasses with polarized UV400 lenses and microfiber pouch. Carefully selected by TheChrismassFrost for quality, everyday usefulness, and KES value (Demo Placeholder).",
+      "originNote": "TheChrismassFrost Edit · Demo Collection",
+      "specs": [
+        "Protection: 100% UVA/UVB UV400 polarized lens",
+        "Frame: Lightweight cellulose acetate with spring hinge",
+        "Included: Protective case & cleaning cloth"
+      ],
+      "imageUrl": "svg:sunglasses",
+      "featured": false,
+      "active": true,
+      "rating": 4.3,
+      "reviewCount": 52,
+      "createdAt": "2026-11-22T09:00:00.000Z",
+      "variants": [
+        {
+          "id": "P014-v1",
+          "label": "Tortoise",
+          "sku": "NOV-FAS-014",
+          "priceKes": 1799,
+          "compareAtPriceKes": 2499,
+          "stock": 44
+        },
+        {
+          "id": "P014-v2",
+          "label": "Classic Black",
+          "sku": "NOV-FAS-014B",
+          "priceKes": 1799,
+          "compareAtPriceKes": 2499,
+          "stock": 14
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "P015",
+      "slug": "daily-moisturizer",
+      "name": "Daily Moisturizer",
+      "category": "Beauty",
+      "brand": "Glow Lab",
+      "shortDescription": "Lightweight oil-free daily hydration lotion with shea and hyaluronic acid for a calm finish.",
+      "description": "Lightweight oil-free daily hydration lotion with shea and hyaluronic acid for a calm finish. Carefully selected by TheChrismassFrost for quality, everyday usefulness, and KES value (Demo Placeholder).",
+      "originNote": "Glow Lab · Demo Collection",
+      "specs": [
+        "Volume: 75 ml recyclable tube",
+        "Actives: 2% hyaluronic complex & shea butter",
+        "Texture: Fast-absorbing non-greasy lotion"
+      ],
+      "imageUrl": "svg:moisturizer",
+      "featured": false,
+      "active": true,
+      "rating": 4.7,
+      "reviewCount": 67,
+      "createdAt": "2026-11-21T09:00:00.000Z",
+      "variants": [
+        {
+          "id": "P015-v1",
+          "label": "White",
+          "sku": "NOV-BEA-015",
+          "priceKes": 1299,
+          "compareAtPriceKes": 1699,
+          "stock": 50
+        },
+        {
+          "id": "P015-v2",
+          "label": "Sensitive",
+          "sku": "NOV-BEA-015B",
+          "priceKes": 1299,
+          "compareAtPriceKes": 1699,
+          "stock": 16
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "P016",
+      "slug": "wooden-building-set",
+      "name": "Wooden Building Set",
+      "category": "Baby & Kids",
+      "brand": "Little Steps",
+      "shortDescription": "Creative 48-piece smooth natural beechwood building blocks with cotton drawstring bag for imaginative play.",
+      "description": "Creative 48-piece smooth natural beechwood building blocks with cotton drawstring bag for imaginative play. Carefully selected by TheChrismassFrost for quality, everyday usefulness, and KES value (Demo Placeholder).",
+      "originNote": "Little Steps · Demo Collection",
+      "specs": [
+        "Pieces: 48 smoothly sanded geometric hardwood blocks",
+        "Finish: Water-based non-toxic clear seal",
+        "Recommended age: 3+ years"
+      ],
+      "imageUrl": "svg:blocks",
+      "featured": false,
+      "active": true,
+      "rating": 4.9,
+      "reviewCount": 23,
+      "createdAt": "2026-11-20T09:00:00.000Z",
+      "variants": [
+        {
+          "id": "P016-v1",
+          "label": "Natural",
+          "sku": "NOV-BAB-016",
+          "priceKes": 2799,
+          "compareAtPriceKes": 3599,
+          "stock": 15
+        },
+        {
+          "id": "P016-v2",
+          "label": "Pastel",
+          "sku": "NOV-BAB-016B",
+          "priceKes": 2799,
+          "compareAtPriceKes": 3599,
+          "stock": 5
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "P017",
+      "slug": "yoga-mat",
+      "name": "Yoga Mat",
+      "category": "Sports",
+      "brand": "Stride",
+      "shortDescription": "Comfortable 6 mm non-slip textured TPE mat for home workouts, stretching, and studio sessions.",
+      "description": "Comfortable 6 mm non-slip textured TPE mat for home workouts, stretching, and studio sessions. Carefully selected by TheChrismassFrost for quality, everyday usefulness, and KES value (Demo Placeholder).",
+      "originNote": "Stride · Demo Collection",
+      "specs": [
+        "Dimensions: 183 cm × 61 cm × 6 mm thick",
+        "Grip: Double-sided non-slip texture + carry strap",
+        "Material: Closed-cell wipe-clean TPE foam"
+      ],
+      "imageUrl": "svg:yogamat",
+      "featured": false,
+      "active": true,
+      "rating": 4.6,
+      "reviewCount": 47,
+      "createdAt": "2026-11-19T09:00:00.000Z",
+      "variants": [
+        {
+          "id": "P017-v1",
+          "label": "Purple",
+          "sku": "NOV-SPO-017",
+          "priceKes": 2499,
+          "compareAtPriceKes": 3299,
+          "stock": 32
+        },
+        {
+          "id": "P017-v2",
+          "label": "Slate Olive",
+          "sku": "NOV-SPO-017B",
+          "priceKes": 2499,
+          "compareAtPriceKes": 3299,
+          "stock": 10
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "P018",
+      "slug": "the-art-of-living",
+      "name": "The Art of Living",
+      "category": "Books",
+      "brand": "Paper & Ink",
+      "shortDescription": "An inspiring hardcover/paperback read on thoughtful routines, intentional craft, and calmer everyday spaces.",
+      "description": "An inspiring hardcover/paperback read on thoughtful routines, intentional craft, and calmer everyday spaces. Carefully selected by TheChrismassFrost for quality, everyday usefulness, and KES value (Demo Placeholder).",
+      "originNote": "Paper & Ink · Demo Collection",
+      "specs": [
+        "Pages: 248 pages on 100 gsm cream stock",
+        "Format: 148 × 210 mm sewn paperback",
+        "Edition: Placeholder Editorial Press"
+      ],
+      "imageUrl": "svg:book",
+      "featured": false,
+      "active": true,
+      "rating": 4.5,
+      "reviewCount": 35,
+      "createdAt": "2026-11-18T09:00:00.000Z",
+      "variants": [
+        {
+          "id": "P018-v1",
+          "label": "Paperback",
+          "sku": "NOV-BOO-018",
+          "priceKes": 1499,
+          "compareAtPriceKes": 1999,
+          "stock": 19
+        },
+        {
+          "id": "P018-v2",
+          "label": "Hardcover",
+          "sku": "NOV-BOO-018B",
+          "priceKes": 1499,
+          "compareAtPriceKes": 1999,
+          "stock": 6
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "P019",
+      "slug": "storage-basket-set",
+      "name": "Storage Basket Set",
+      "category": "Home & Living",
+      "brand": "Casa Living",
+      "shortDescription": "Woven natural storage baskets sized for living room throws, entryway essentials, or closet shelving.",
+      "description": "Woven natural storage baskets sized for living room throws, entryway essentials, or closet shelving. Carefully selected by TheChrismassFrost for quality, everyday usefulness, and KES value (Demo Placeholder).",
+      "originNote": "Casa Living · Demo Collection",
+      "specs": [
+        "Set: Nested 2-piece (28 cm + 22 cm diameter)",
+        "Material: Natural woven fiber with reinforced handles",
+        "Use: Dry storage & home organization"
+      ],
+      "imageUrl": "/src/assets/images/novella_hero_lifestyle_1796488603390.jpg",
+      "featured": false,
+      "active": true,
+      "rating": 4.7,
+      "reviewCount": 29,
+      "createdAt": "2026-11-17T09:00:00.000Z",
+      "variants": [
+        {
+          "id": "P019-v1",
+          "label": "Natural",
+          "sku": "NOV-HOM-019",
+          "priceKes": 2199,
+          "compareAtPriceKes": 2899,
+          "stock": 27
+        },
+        {
+          "id": "P019-v2",
+          "label": "Charcoal Rim",
+          "sku": "NOV-HOM-019B",
+          "priceKes": 2199,
+          "compareAtPriceKes": 2899,
+          "stock": 9
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "P020",
+      "slug": "gourmet-gift-box",
+      "name": "Gourmet Gift Box",
+      "category": "Groceries",
+      "brand": "TheChrismassFrost Pantry",
+      "shortDescription": "Curated Kenyan pantry gift box with highland roasted coffee beans, wildflower honey, and spiced shortbread.",
+      "description": "Curated Kenyan pantry gift box with highland roasted coffee beans, wildflower honey, and spiced shortbread. Carefully selected by TheChrismassFrost for quality, everyday usefulness, and KES value (Demo Placeholder).",
+      "originNote": "TheChrismassFrost Pantry · Demo Collection",
+      "specs": [
+        "Contents: 250 g AA coffee, 220 g honey, 180 g biscuits",
+        "Presentation: Ribboned keepsake presentation box",
+        "Notice: Placeholder pantry bundle for demo checkout"
+      ],
+      "imageUrl": "svg:gourmet",
+      "featured": false,
+      "active": true,
+      "rating": 4.8,
+      "reviewCount": 18,
+      "createdAt": "2026-11-16T09:00:00.000Z",
+      "variants": [
+        {
+          "id": "P020-v1",
+          "label": "Gift set",
+          "sku": "NOV-GRO-020",
+          "priceKes": 3299,
+          "compareAtPriceKes": 4299,
+          "stock": 13
+        },
+        {
+          "id": "P020-v2",
+          "label": "Tea Edition",
+          "sku": "NOV-GRO-020B",
+          "priceKes": 3299,
+          "compareAtPriceKes": 4299,
+          "stock": 4
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "P021",
+      "slug": "travel-mug",
+      "name": "Travel Mug",
+      "category": "Home & Living",
+      "brand": "Brew House",
+      "shortDescription": "Double-wall vacuum insulated stainless travel mug engineered to keep coffee hot on morning commutes.",
+      "description": "Double-wall vacuum insulated stainless travel mug engineered to keep coffee hot on morning commutes. Carefully selected by TheChrismassFrost for quality, everyday usefulness, and KES value (Demo Placeholder).",
+      "originNote": "Brew House · Demo Collection",
+      "specs": [
+        "Capacity: 380 ml cup-holder friendly base",
+        "Insulation: 6 hrs hot / 12 hrs cold",
+        "Lid: Leak-resistant flip sip closure"
+      ],
+      "imageUrl": "svg:mug",
+      "featured": false,
+      "active": true,
+      "rating": 4.4,
+      "reviewCount": 44,
+      "createdAt": "2026-11-15T09:00:00.000Z",
+      "variants": [
+        {
+          "id": "P021-v1",
+          "label": "Steel",
+          "sku": "NOV-HOM-021",
+          "priceKes": 1599,
+          "compareAtPriceKes": 2199,
+          "stock": 38
+        },
+        {
+          "id": "P021-v2",
+          "label": "Matte Black",
+          "sku": "NOV-HOM-021B",
+          "priceKes": 1599,
+          "compareAtPriceKes": 2199,
+          "stock": 12
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "P022",
+      "slug": "kids-backpack",
+      "name": "Kids Backpack",
+      "category": "Baby & Kids",
+      "brand": "Little Steps",
+      "shortDescription": "Lightweight everyday school & weekend backpack with cushioned straps, side bottle pocket, and playful contrast trim.",
+      "description": "Lightweight everyday school & weekend backpack with cushioned straps, side bottle pocket, and playful contrast trim. Carefully selected by TheChrismassFrost for quality, everyday usefulness, and KES value (Demo Placeholder).",
+      "originNote": "Little Steps · Demo Collection",
+      "specs": [
+        "Capacity: 11 L padded back panel",
+        "Compartments: Main A4 sleeve + front zip pocket + side bottle sleeve",
+        "Care: Wipe-clean coated canvas"
+      ],
+      "imageUrl": "svg:kids-backpack",
+      "featured": false,
+      "active": true,
+      "rating": 4.5,
+      "reviewCount": 19,
+      "createdAt": "2026-11-14T09:00:00.000Z",
+      "variants": [
+        {
+          "id": "P022-v1",
+          "label": "Blue",
+          "sku": "NOV-BAB-022",
+          "priceKes": 2499,
+          "compareAtPriceKes": 3199,
+          "stock": 22
+        },
+        {
+          "id": "P022-v2",
+          "label": "Ochre",
+          "sku": "NOV-BAB-022B",
+          "priceKes": 2499,
+          "compareAtPriceKes": 3199,
+          "stock": 7
+        }
+      ],
+      "reviews": []
+    }
+  ],
+  "accounts": [
+    {
+      "id": "cust-amina",
+      "name": "Amina Wanjiku",
+      "email": "amina.demo@thechrismassfrost.example",
+      "phone": "+254 712 345 678",
+      "demoPassword": "7c8516672f251a3667b860a7d3158b95:7621c6ca31e68e36e68ba626993d5e901c859392b6a7b36ffa48ae4623cf439100709373ff685573104580860fb30ae57fa9d6d0eee188af5218f5d31cbc8fe1",
+      "addresses": [
+        {
+          "id": "addr-amina-1",
+          "label": "Westlands Home (Placeholder)",
+          "recipientName": "Amina Wanjiku",
+          "phone": "+254 712 345 678",
+          "county": "Nairobi",
+          "area": "Westlands, Riverside Drive",
+          "landmark": "Near Westgate Mall (Placeholder)",
+          "isDefault": true
+        },
+        {
+          "id": "addr-amina-2",
+          "label": "Kilimani Studio (Placeholder)",
+          "recipientName": "Amina Wanjiku",
+          "phone": "+254 712 345 678",
+          "county": "Nairobi",
+          "area": "Kilimani, Argwings Kodhek Rd",
+          "landmark": "Near Yaya Centre, Gate 14B (Placeholder)",
+          "isDefault": false
+        }
+      ],
+      "wishlistProductIds": [
+        "P001",
+        "P003"
+      ],
+      "createdAt": "2026-10-05T09:00:00Z",
+      "isPlaceholder": true
+    },
+    {
+      "id": "cust-brian",
+      "name": "Brian Otieno",
+      "email": "brian.demo@thechrismassfrost.example",
+      "phone": "+254 722 345 678",
+      "demoPassword": "6266786e2aa0e8d2fa2a0b73995e9c01:c80ccde61e81ecae240420ce331de3934009f6b5be09026a0ee6da78ba1d9948ad47496612c5d4c310bb045776c80f5b51d34986f6fdf90f52b4a6bb6ba32dc6",
+      "addresses": [
+        {
+          "id": "addr-brian-1",
+          "label": "Kilimani Apartment (Placeholder)",
+          "recipientName": "Brian Otieno",
+          "phone": "+254 722 345 678",
+          "county": "Nairobi",
+          "area": "Kilimani, Dennis Pritt Rd",
+          "landmark": "Opposite Kilimani Primary (Placeholder)",
+          "isDefault": true
+        }
+      ],
+      "wishlistProductIds": [
+        "P002"
+      ],
+      "createdAt": "2026-10-18T11:20:00Z",
+      "isPlaceholder": true
+    },
+    {
+      "id": "cust-faith",
+      "name": "Faith Njeri",
+      "email": "faith.demo@thechrismassfrost.example",
+      "phone": "+254 700 345 678",
+      "demoPassword": "3d9238c33cb8649d59752b38aa5489cd:4dd97378ab31c03961e7a33d61ed1e1ddac615665a56727476b9a86b68afc31cffa57cb09d4e53a8485d68017e4c356ef58d2a129f32496adcff759ec340651c",
+      "addresses": [
+        {
+          "id": "addr-faith-1",
+          "label": "Kileleshwa House (Placeholder)",
+          "recipientName": "Faith Njeri",
+          "phone": "+254 700 345 678",
+          "county": "Nairobi",
+          "area": "Kileleshwa, Oloitokitok Rd",
+          "landmark": "Kasuku Centre Junction (Placeholder)",
+          "isDefault": true
+        }
+      ],
+      "wishlistProductIds": [
+        "P005",
+        "P012"
+      ],
+      "createdAt": "2026-11-01T14:00:00Z",
+      "isPlaceholder": true
+    }
+  ],
+  "activeCustomerId": "cust-amina",
+  "guestWishlistIds": [],
+  "cart": [
+    {
+      "productId": "P001",
+      "variantId": "P001-v1",
+      "quantity": 1
+    }
+  ],
+  "appliedCouponCode": null,
+  "selectedDeliveryZoneId": "zone-nairobi-cbd",
+  "deliveryZones": [
+    {
+      "id": "zone-nairobi-cbd",
+      "name": "Nairobi CBD",
+      "feeKes": 200,
+      "estimatedDays": "1–2 days",
+      "active": true
+    },
+    {
+      "id": "zone-nairobi-suburbs",
+      "name": "Nairobi suburbs",
+      "feeKes": 300,
+      "estimatedDays": "1–2 days",
+      "active": true
+    },
+    {
+      "id": "zone-kiambu",
+      "name": "Kiambu",
+      "feeKes": 350,
+      "estimatedDays": "2–3 days",
+      "active": true
+    },
+    {
+      "id": "zone-mombasa",
+      "name": "Mombasa",
+      "feeKes": 500,
+      "estimatedDays": "2–4 days",
+      "active": true
+    },
+    {
+      "id": "zone-other",
+      "name": "Other counties",
+      "feeKes": 500,
+      "estimatedDays": "3–5 days",
+      "active": true
+    },
+    {
+      "id": "zone-pickup",
+      "name": "Pickup",
+      "feeKes": 0,
+      "estimatedDays": "Same day",
+      "active": true
+    }
+  ],
+  "orders": [
+    {
+      "id": "ord-1796731324907",
+      "orderNumber": "NV-10483",
+      "customerId": null,
+      "isGuest": true,
+      "customerName": "Amins",
+      "customerEmail": "amina@email.com",
+      "customerPhone": "0708662185",
+      "deliveryZone": "Nairobi CBD",
+      "shippingAddress": {
+        "county": "Nairobi",
+        "area": "Kilimani",
+        "landmark": "Near Yaya Center"
+      },
+      "items": [
+        {
+          "productId": "P001",
+          "variantId": "P001-v1",
+          "productName": "Wireless Earbuds Pro",
+          "variantLabel": "Black",
+          "sku": "NOV-ELE-001",
+          "unitPriceKes": 5999,
+          "quantity": 1,
+          "lineTotalKes": 5999
+        }
+      ],
+      "subtotalKes": 5999,
+      "discountKes": 0,
+      "couponCode": null,
+      "deliveryFeeKes": 0,
+      "totalKes": 5999,
+      "paymentMethod": "cod",
+      "paymentStatus": "awaiting_delivery",
+      "status": "placed",
+      "createdAt": "2026-12-08T12:02:04.907Z",
+      "updatedAt": "2026-12-08T12:02:04.907Z",
+      "isPlaceholder": true,
+      "timeline": [
+        {
+          "id": "tl-1796731324907",
+          "timestamp": "2026-12-08T12:02:04.907Z",
+          "actor": "customer",
+          "label": "Demo order placed — Cash on Delivery"
+        }
+      ]
+    },
+    {
+      "id": "ord-10482",
+      "orderNumber": "NV-10482",
+      "customerId": "cust-amina",
+      "isGuest": false,
+      "customerName": "Amina Wanjiku",
+      "customerEmail": "amina.demo@thechrismassfrost.example",
+      "customerPhone": "+254 712 345 678",
+      "deliveryZone": "Nairobi CBD",
+      "shippingAddress": {
+        "county": "Nairobi",
+        "area": "Westlands, Riverside Drive",
+        "landmark": "Near Westgate Mall (Placeholder)",
+        "deliveryNotes": "Call guard at gate on arrival"
+      },
+      "items": [
+        {
+          "productId": "P001",
+          "variantId": "P001-v1",
+          "productName": "Wireless Earbuds Pro",
+          "variantLabel": "Black",
+          "sku": "NOV-ELE-001",
+          "unitPriceKes": 5999,
+          "quantity": 1,
+          "lineTotalKes": 5999
+        }
+      ],
+      "subtotalKes": 5999,
+      "discountKes": 0,
+      "couponCode": null,
+      "deliveryFeeKes": 0,
+      "totalKes": 5999,
+      "paymentMethod": "mpesa_manual",
+      "paymentStatus": "pending_verification",
+      "mpesaSubmittedCode": "UD48DEMO2K",
+      "status": "placed",
+      "createdAt": "2026-12-04T15:10:00Z",
+      "updatedAt": "2026-12-04T15:10:00Z",
+      "isPlaceholder": true,
+      "timeline": [
+        {
+          "id": "tl-10482-1",
+          "timestamp": "2026-12-04T15:10:00Z",
+          "actor": "customer",
+          "label": "Order placed — awaiting manual M-Pesa verification",
+          "note": "Submitted M-Pesa ref UD48DEMO2K (unverified)"
+        }
+      ]
+    },
+    {
+      "id": "ord-10481",
+      "orderNumber": "NV-10481",
+      "customerId": "cust-brian",
+      "isGuest": false,
+      "customerName": "Brian Otieno",
+      "customerEmail": "brian.demo@thechrismassfrost.example",
+      "customerPhone": "+254 722 345 678",
+      "deliveryZone": "Nairobi suburbs",
+      "shippingAddress": {
+        "county": "Nairobi",
+        "area": "Kilimani, Dennis Pritt Rd",
+        "landmark": "Opposite Kilimani Primary (Placeholder)"
+      },
+      "items": [
+        {
+          "productId": "P002",
+          "variantId": "P002-v1",
+          "productName": "Minimalist Backpack",
+          "variantLabel": "Black",
+          "sku": "NOV-FAS-002",
+          "unitPriceKes": 3499,
+          "quantity": 1,
+          "lineTotalKes": 3499
+        }
+      ],
+      "subtotalKes": 3499,
+      "discountKes": 0,
+      "couponCode": null,
+      "deliveryFeeKes": 300,
+      "totalKes": 3799,
+      "paymentMethod": "cod",
+      "paymentStatus": "awaiting_delivery",
+      "status": "dispatched",
+      "courierNote": "Nairobi Rider Dispatch (Demo)",
+      "createdAt": "2026-12-03T11:40:00Z",
+      "updatedAt": "2026-12-04T08:00:00Z",
+      "isPlaceholder": true,
+      "timeline": [
+        {
+          "id": "tl-10481-1",
+          "timestamp": "2026-12-03T11:40:00Z",
+          "actor": "customer",
+          "label": "Order placed (Cash on Delivery)"
+        },
+        {
+          "id": "tl-10481-2",
+          "timestamp": "2026-12-03T14:00:00Z",
+          "actor": "staff",
+          "label": "Confirmed & packed for Kilimani delivery"
+        },
+        {
+          "id": "tl-10481-3",
+          "timestamp": "2026-12-04T08:00:00Z",
+          "actor": "staff",
+          "label": "Dispatched with Nairobi courier (Demo)"
+        }
+      ]
+    },
+    {
+      "id": "ord-10480",
+      "orderNumber": "NV-10480",
+      "customerId": "cust-faith",
+      "isGuest": false,
+      "customerName": "Faith Njeri",
+      "customerEmail": "faith.demo@thechrismassfrost.example",
+      "customerPhone": "+254 700 345 678",
+      "deliveryZone": "Nairobi CBD",
+      "shippingAddress": {
+        "county": "Nairobi",
+        "area": "Kileleshwa, Oloitokitok Rd",
+        "landmark": "Kasuku Centre Junction (Placeholder)"
+      },
+      "items": [
+        {
+          "productId": "P005",
+          "variantId": "P005-v1",
+          "productName": "Skincare Set",
+          "variantLabel": "Rose",
+          "sku": "NOV-BEA-005",
+          "unitPriceKes": 2499,
+          "quantity": 2,
+          "lineTotalKes": 4998
+        }
+      ],
+      "subtotalKes": 4998,
+      "discountKes": 0,
+      "couponCode": null,
+      "deliveryFeeKes": 200,
+      "totalKes": 5198,
+      "paymentMethod": "mpesa_manual",
+      "paymentStatus": "paid",
+      "mpesaSubmittedCode": "UD40DEMO5M",
+      "mpesaVerifiedByStaff": "Demo Staff #01",
+      "status": "delivered",
+      "courierNote": "Delivered to Kileleshwa reception (Demo)",
+      "createdAt": "2026-11-29T09:15:00Z",
+      "updatedAt": "2026-12-01T14:20:00Z",
+      "isPlaceholder": true,
+      "timeline": [
+        {
+          "id": "tl-10480-1",
+          "timestamp": "2026-11-29T09:15:00Z",
+          "actor": "customer",
+          "label": "Order placed (Manual M-Pesa pending verification)",
+          "note": "Submitted M-Pesa ref UD40DEMO5M"
+        },
+        {
+          "id": "tl-10480-2",
+          "timestamp": "2026-11-29T10:05:00Z",
+          "actor": "staff",
+          "label": "M-Pesa verified manually & order confirmed"
+        },
+        {
+          "id": "tl-10480-3",
+          "timestamp": "2026-12-01T14:20:00Z",
+          "actor": "staff",
+          "label": "Delivered to Kileleshwa address"
+        }
+      ]
+    },
+    {
+      "id": "ord-10479",
+      "orderNumber": "NV-10479",
+      "customerId": "cust-amina",
+      "isGuest": false,
+      "customerName": "Amina Wanjiku",
+      "customerEmail": "amina.demo@thechrismassfrost.example",
+      "customerPhone": "+254 712 345 678",
+      "deliveryZone": "Nairobi CBD",
+      "shippingAddress": {
+        "county": "Nairobi",
+        "area": "Westlands, Riverside Drive",
+        "landmark": "Near Westgate Mall (Placeholder)"
+      },
+      "items": [
+        {
+          "productId": "P003",
+          "variantId": "P003-v1",
+          "productName": "Scented Candle",
+          "variantLabel": "Amber",
+          "sku": "NOV-HOM-003",
+          "unitPriceKes": 1899,
+          "quantity": 1,
+          "lineTotalKes": 1899
+        },
+        {
+          "productId": "P008",
+          "variantId": "P008-v1",
+          "productName": "Coffee Maker",
+          "variantLabel": "Black",
+          "sku": "NOV-HOM-008",
+          "unitPriceKes": 4999,
+          "quantity": 1,
+          "lineTotalKes": 4999
+        }
+      ],
+      "subtotalKes": 6898,
+      "discountKes": 690,
+      "couponCode": "FESTIVE10",
+      "deliveryFeeKes": 0,
+      "totalKes": 6208,
+      "paymentMethod": "mpesa_manual",
+      "paymentStatus": "paid",
+      "mpesaSubmittedCode": "UD38DEMO9X",
+      "mpesaVerifiedByStaff": "Demo Staff #01",
+      "status": "delivered",
+      "courierNote": "Delivered by Nairobi courier (Demo)",
+      "createdAt": "2026-11-20T10:30:00Z",
+      "updatedAt": "2026-11-22T15:00:00Z",
+      "isPlaceholder": true,
+      "timeline": [
+        {
+          "id": "tl-10479-1",
+          "timestamp": "2026-11-20T10:30:00Z",
+          "actor": "customer",
+          "label": "Order placed (Manual M-Pesa)"
+        },
+        {
+          "id": "tl-10479-2",
+          "timestamp": "2026-11-20T11:15:00Z",
+          "actor": "staff",
+          "label": "M-Pesa verified manually"
+        },
+        {
+          "id": "tl-10479-3",
+          "timestamp": "2026-11-22T15:00:00Z",
+          "actor": "staff",
+          "label": "Delivered to Westlands address"
+        }
+      ]
+    }
+  ],
+  "returns": [
+    {
+      "id": "ret-201",
+      "orderId": "ord-10479",
+      "orderNumber": "NV-10479",
+      "customerId": "cust-amina",
+      "customerEmail": "amina.demo@thechrismassfrost.example",
+      "itemSummary": "Scented Candle (Amber)",
+      "reason": "Prefer Classic Beeswax scent variant instead",
+      "conditionNote": "Unopened in original box",
+      "refundPreference": "store_credit_demo",
+      "requestedAmountKes": 1899,
+      "status": "requested",
+      "createdAt": "2026-11-28T10:00:00Z",
+      "updatedAt": "2026-11-28T10:00:00Z",
+      "isPlaceholder": true
+    }
+  ],
+  "tickets": [
+    {
+      "id": "tkt-301",
+      "ticketNumber": "TKT-301",
+      "customerId": "cust-amina",
+      "customerName": "Amina Wanjiku",
+      "customerEmail": "amina.demo@thechrismassfrost.example",
+      "orderNumber": "NV-10482",
+      "topic": "M-Pesa Verification",
+      "subject": "Checking Paybill verification timeline for NV-10482",
+      "status": "in_progress",
+      "createdAt": "2026-12-04T15:30:00Z",
+      "updatedAt": "2026-12-04T16:00:00Z",
+      "isPlaceholder": true,
+      "messages": [
+        {
+          "id": "msg-1",
+          "sender": "customer",
+          "senderName": "Amina Wanjiku",
+          "body": "Hi team, I entered simulated M-Pesa ref UD48DEMO2K. When is manual verification done?",
+          "createdAt": "2026-12-04T15:30:00Z"
+        },
+        {
+          "id": "msg-2",
+          "sender": "staff",
+          "senderName": "TheChrismassFrost Demo Support",
+          "body": "Placeholder reply: Staff manually verify M-Pesa references in the Staff Portal (/staff/orders) before packing.",
+          "createdAt": "2026-12-04T16:00:00Z"
+        }
+      ]
+    }
+  ],
+  "coupons": [
+    {
+      "id": "cpn-festive10",
+      "code": "FESTIVE10",
+      "description": "10% off orders from KES 2,000 (Demo)",
+      "discountType": "percent",
+      "discountValue": 10,
+      "minOrderKes": 2000,
+      "active": true,
+      "usageCount": 1,
+      "expiresAt": "2027-06-30"
+    },
+    {
+      "id": "cpn-novella500",
+      "code": "THECHRISMASSFROST500",
+      "description": "KES 500 off orders from KES 5,000 (Demo)",
+      "discountType": "fixed_kes",
+      "discountValue": 500,
+      "minOrderKes": 5000,
+      "active": true,
+      "usageCount": 0,
+      "expiresAt": "2027-06-30"
+    },
+    {
+      "id": "cpn-welcome15",
+      "code": "WELCOME15",
+      "description": "15% off orders from KES 3,000 (Demo)",
+      "discountType": "percent",
+      "discountValue": 15,
+      "minOrderKes": 3000,
+      "active": true,
+      "usageCount": 0,
+      "expiresAt": "2027-06-30"
+    }
+  ],
+  "campaigns": [
+    {
+      "id": "camp-christmas",
+      "title": "Christmas Edit",
+      "bannerText": "Up to 40% off selected gifts & electronics · Use FESTIVE10 for 10% extra",
+      "targetCategory": "Electronics",
+      "active": true,
+      "startsAt": "2026-11-15",
+      "endsAt": "2027-01-31"
+    },
+    {
+      "id": "camp-fresh",
+      "title": "Fresh Finds",
+      "bannerText": "New season arrivals across Fashion, Beauty, and Sports",
+      "targetCategory": "Fashion",
+      "active": true,
+      "startsAt": "2026-11-20",
+      "endsAt": "2027-02-28"
+    },
+    {
+      "id": "camp-home",
+      "title": "Home Refresh",
+      "bannerText": "Selected home essentials & ceramic lighting in Home & Living",
+      "targetCategory": "Home & Living",
+      "active": true,
+      "startsAt": "2026-11-25",
+      "endsAt": "2027-03-31"
+    }
+  ],
+  "newsletterSubscriptions": [],
+  "settings": {
+    "storeName": "TheChrismassFrost",
+    "country": "Kenya",
+    "currency": "KES",
+    "freeDeliveryThresholdKes": 5000,
+    "placeholderPaybill": "000000 (Demo Placeholder)",
+    "placeholderAccountName": "THECHRISMASSFROST DEMO",
+    "placeholderSupportEmail": "hello@thechrismassfrost-demo.example",
+    "placeholderSupportPhone": "+254 700 000 000 (Placeholder)",
+    "placeholderAddress": "14 Studio Lane, Kilimani, Nairobi (Placeholder Address)"
+  },
+  "staffUsers": [
+    {
+      "uid": "staff-demo-01",
+      "email": "staff@thechrismassfrost.example",
+      "name": "Store Operations Lead",
+      "role": "admin",
+      "passwordHash": "f13e8d9f98dfdc56cd808a6ea9dd8151:3eb2318f68703901f2b441b29588ccaedeb70eb1c420a5a3b09e1b22ed77d13064f3b782441d17bc9bdbdfb60301abe4b551046ec6befb991cf659eb0a61d21f",
+      "active": true
+    }
+  ]
+}

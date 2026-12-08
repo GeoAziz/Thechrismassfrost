@@ -106,10 +106,10 @@ export function CheckoutPage() {
     setDeliveryZone(suggested);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
-    const res = submitOrder({
+    const res = await submitOrder({
       isGuest: checkoutMode === 'guest' || !activeCustomer,
       customerName,
       customerEmail,
@@ -560,6 +560,54 @@ export function CheckoutPage() {
                   </div>
                   <p className="text-xs text-[#77736d] pl-5">
                     Pay courier on arrival (recorded as awaiting delivery).
+                  </p>
+                </label>
+
+                <label
+                  className={`p-3.5 rounded-[7px] border cursor-pointer space-y-1 ${
+                    paymentMethod === 'stripe'
+                      ? 'border-[#24221f] bg-[#f5f2eb]'
+                      : 'border-[#dedad2]'
+                  }`}
+                >
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="radio"
+                      name="paymentMethod"
+                      checked={paymentMethod === 'stripe'}
+                      onChange={() => setPaymentMethod('stripe')}
+                      className="accent-[#24221f]"
+                    />
+                    <span className="text-sm font-semibold text-[#24221f]">
+                      Card (Stripe)
+                    </span>
+                  </div>
+                  <p className="text-xs text-[#77736d] pl-5">
+                    Pay securely by debit or credit card via Stripe.
+                  </p>
+                </label>
+
+                <label
+                  className={`p-3.5 rounded-[7px] border cursor-pointer space-y-1 ${
+                    paymentMethod === 'paypal'
+                      ? 'border-[#24221f] bg-[#f5f2eb]'
+                      : 'border-[#dedad2]'
+                  }`}
+                >
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="radio"
+                      name="paymentMethod"
+                      checked={paymentMethod === 'paypal'}
+                      onChange={() => setPaymentMethod('paypal')}
+                      className="accent-[#24221f]"
+                    />
+                    <span className="text-sm font-semibold text-[#24221f]">
+                      PayPal
+                    </span>
+                  </div>
+                  <p className="text-xs text-[#77736d] pl-5">
+                    Checkout with your PayPal balance or linked card.
                   </p>
                 </label>
               </div>

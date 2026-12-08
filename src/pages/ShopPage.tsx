@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Search, SlidersHorizontal } from 'lucide-react';
+import { Search, SlidersHorizontal, X } from 'lucide-react';
 import { ProductCard } from '../components/ProductCard';
 import { useDemoStore } from '../context/DemoStoreContext';
 import { formatKes } from '../lib/demoRepository';
@@ -12,55 +12,111 @@ export function ShopPage() {
   const { state, wishlistIds, toggleSavedProduct, addItemToBag } = useDemoStore();
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const urlCat = searchParams.get('category') as ProductCategory | null;
+  const urlCats = searchParams
+    .getAll('category')
+    .filter((c): c is ProductCategory => PRODUCT_CATEGORIES.includes(c as ProductCategory));
   const urlView = (searchParams.get('view') as DiscoveryView | null) ?? 'all';
   const urlQuery = searchParams.get('q') ?? '';
+  const urlInStock = searchParams.get('inStock') === '1';
+  const urlSort = searchParams.get('sort') as 'featured' | 'newest' | 'price_asc' | 'price_desc' | null;
 
-  const [selectedCats, setSelectedCats] = useState<ProductCategory[]>(
-    urlCat && PRODUCT_CATEGORIES.includes(urlCat) ? [urlCat] : [],
-  );
+  const [selectedCats, setSelectedCats] = useState<ProductCategory[]>(urlCats);
   const [viewMode, setViewMode] = useState<DiscoveryView>(
     ['all', 'new', 'deals', 'bestsellers'].includes(urlView) ? urlView : 'all',
   );
   const [searchQuery, setSearchQuery] = useState(urlQuery);
   const [minPrice, setMinPrice] = useState(searchParams.get('min') ?? '');
   const [maxPrice, setMaxPrice] = useState(searchParams.get('max') ?? '');
-  const [inStockOnly, setInStockOnly] = useState(false);
+  const [inStockOnly, setInStockOnly] = useState(urlInStock);
   const [sortBy, setSortBy] = useState<'featured' | 'newest' | 'price_asc' | 'price_desc'>(
-    'featured',
+    urlSort && ['featured', 'newest', 'price_asc', 'price_desc'].includes(urlSort)
+      ? urlSort
+      : 'featured',
   );
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   useEffect(() => {
-    const paramCat = searchParams.get('category') as ProductCategory | null;
+    const paramCats = searchParams
+      .getAll('category')
+      .filter((c): c is ProductCategory => PRODUCT_CATEGORIES.includes(c as ProductCategory));
     const paramView = searchParams.get('view') as DiscoveryView | null;
     const paramQ = searchParams.get('q') ?? '';
     const paramMin = searchParams.get('min') ?? '';
     const paramMax = searchParams.get('max') ?? '';
-    setSelectedCats(paramCat && PRODUCT_CATEGORIES.includes(paramCat) ? [paramCat] : []);
+    const paramInStock = searchParams.get('inStock') === '1';
+    const paramSort = searchParams.get('sort') as
+      | 'featured'
+      | 'newest'
+      | 'price_asc'
+      | 'price_desc'
+      | null;
+    setSelectedCats(paramCats);
     setViewMode(
       paramView && ['all', 'new', 'deals', 'bestsellers'].includes(paramView) ? paramView : 'all',
     );
     setSearchQuery(paramQ);
     setMinPrice(paramMin);
     setMaxPrice(paramMax);
+    setInStockOnly(paramInStock);
+    setSortBy(
+      paramSort && ['featured', 'newest', 'price_asc', 'price_desc'].includes(paramSort)
+        ? paramSort
+        : 'featured',
+    );
   }, [searchParams]);
 
+  const updateUrlParams = (updates: {
+    cats?: ProductCategory[];
+    q?: string;
+    min?: string;
+    max?: string;
+    inStock?: boolean;
+    sort?: 'featured' | 'newest' | 'price_asc' | 'price_desc';
+    view?: DiscoveryView;
+  }) => {
+    const params = new URLSearchParams(searchParams);
+    if (updates.cats !== undefined) {
+      params.delete('category');
+      updates.cats.forEach((c) => params.append('category', c));
+    }
+    if (updates.q !== undefined) {
+      if (updates.q.trim()) params.set('q', updates.q.trim());
+      else params.delete('q');
+    }
+    if (updates.min !== undefined) {
+      if (updates.min) params.set('min', updates.min);
+      else params.delete('min');
+    }
+    if (updates.max !== undefined) {
+      if (updates.max) params.set('max', updates.max);
+      else params.delete('max');
+    }
+    if (updates.inStock !== undefined) {
+      if (updates.inStock) params.set('inStock', '1');
+      else params.delete('inStock');
+    }
+    if (updates.sort !== undefined) {
+      if (updates.sort !== 'featured') params.set('sort', updates.sort);
+      else params.delete('sort');
+    }
+    if (updates.view !== undefined) {
+      if (updates.view !== 'all') params.set('view', updates.view);
+      else params.delete('view');
+    }
+    setSearchParams(params, { replace: true });
+  };
+
   const toggleCategory = (cat: ProductCategory) => {
-    setSelectedCats((prev) =>
-      prev.includes(cat) ? prev.filter((c) => c !== cat) : [...prev, cat],
-    );
+    const next = selectedCats.includes(cat)
+      ? selectedCats.filter((c) => c !== cat)
+      : [...selectedCats, cat];
+    setSelectedCats(next);
+    updateUrlParams({ cats: next });
   };
 
   const setView = (nextView: DiscoveryView) => {
     setViewMode(nextView);
-    const params = new URLSearchParams(searchParams);
-    if (nextView === 'all') {
-      params.delete('view');
-    } else {
-      params.set('view', nextView);
-    }
-    setSearchParams(params, { replace: true });
+    updateUrlParams({ view: nextView });
   };
 
   const clearFilters = () => {
@@ -185,19 +241,25 @@ export function ShopPage() {
             type="number"
             min={0}
             value={minPrice}
-            onChange={(e) => setMinPrice(e.target.value)}
+            onChange={(e) => {
+              setMinPrice(e.target.value);
+              updateUrlParams({ min: e.target.value });
+            }}
             placeholder="Min"
             aria-label="Minimum KES price"
-            className="w-1/2 px-2.5 py-1.5 text-xs border border-[#e9e6df] rounded bg-white tabular-nums"
+            className="w-1/2 min-h-11 sm:min-h-0 px-2.5 py-1.5 text-base sm:text-xs border border-[#e9e6df] rounded bg-white tabular-nums"
           />
           <input
             type="number"
             min={0}
             value={maxPrice}
-            onChange={(e) => setMaxPrice(e.target.value)}
+            onChange={(e) => {
+              setMaxPrice(e.target.value);
+              updateUrlParams({ max: e.target.value });
+            }}
             placeholder="Max"
             aria-label="Maximum KES price"
-            className="w-1/2 px-2.5 py-1.5 text-xs border border-[#e9e6df] rounded bg-white tabular-nums"
+            className="w-1/2 min-h-11 sm:min-h-0 px-2.5 py-1.5 text-base sm:text-xs border border-[#e9e6df] rounded bg-white tabular-nums"
           />
         </div>
       </div>
@@ -208,7 +270,10 @@ export function ShopPage() {
           <input
             type="checkbox"
             checked={inStockOnly}
-            onChange={(e) => setInStockOnly(e.target.checked)}
+            onChange={(e) => {
+              setInStockOnly(e.target.checked);
+              updateUrlParams({ inStock: e.target.checked });
+            }}
             className="accent-[#24221f] rounded"
           />
           <span>In stock only</span>
@@ -242,29 +307,43 @@ export function ShopPage() {
             <input
               type="search"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                updateUrlParams({ q: e.target.value });
+              }}
               placeholder="Filter catalog or SKU..."
               aria-label="Filter catalog or SKU"
-              className="w-full pl-9 pr-3 py-2 text-xs bg-white border border-[#dedbd4] rounded-[5px]"
+              className="w-full min-h-11 sm:min-h-0 pl-9 pr-3 py-2 text-base sm:text-xs bg-white border border-[#dedbd4] rounded-[5px]"
             />
           </div>
 
           <button
             type="button"
             onClick={() => setMobileFiltersOpen((v) => !v)}
+            aria-expanded={mobileFiltersOpen}
+            aria-controls="mobile-filter-panel"
             className="lg:hidden inline-flex min-h-11 items-center gap-1.5 px-3 py-2 text-xs font-semibold border border-[#dedbd4] rounded-[5px] bg-white cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b673f] focus-visible:ring-offset-2"
           >
             <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Filters</span>
+            <span>
+              Filters
+              {selectedCats.length + (minPrice || maxPrice ? 1 : 0) + (inStockOnly ? 1 : 0) > 0
+                ? ` (${selectedCats.length + (minPrice || maxPrice ? 1 : 0) + (inStockOnly ? 1 : 0)})`
+                : ''}
+            </span>
           </button>
 
           <label className="text-xs text-[#77736d] flex items-center gap-2">
             <span>Sort by</span>
             <select
               value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
+              onChange={(e) => {
+                const next = e.target.value as typeof sortBy;
+                setSortBy(next);
+                updateUrlParams({ sort: next });
+              }}
               aria-label="Sort products"
-              className="px-3 py-2 text-xs bg-white border border-[#dedbd4] rounded-[5px] text-[#24221f]"
+              className="min-h-11 sm:min-h-0 px-3 py-2 text-base sm:text-xs bg-white border border-[#dedbd4] rounded-[5px] text-[#24221f]"
             >
               <option value="featured">Featured</option>
               <option value="newest">Newest</option>
@@ -275,45 +354,77 @@ export function ShopPage() {
         </div>
       </div>
 
-      {/* Discovery Mode Pills Row */}
-      <div className="flex flex-wrap items-center gap-2">
-        {(
-          [
-            ['all', 'All Products'],
-            ['new', 'New Arrivals'],
-            ['deals', 'Top Deals'],
-            ['bestsellers', 'Featured Picks'],
-          ] as const
-        ).map(([key, label]) => (
-          <button
-            key={key}
-            type="button"
-            onClick={() => setView(key)}
-            className={`px-3.5 py-1.5 text-xs font-semibold rounded-[5px] border transition-colors cursor-pointer ${
-              viewMode === key
-                ? 'bg-[#24221f] text-white border-[#24221f]'
-                : 'bg-[#f5f2eb] text-[#24221f] border-[#e9e6df] hover:border-[#b18b58]'
-            }`}
-          >
-            {label}
-          </button>
-        ))}
+      {(selectedCats.length > 0 || minPrice || maxPrice || inStockOnly || searchQuery) && (
+        <div className="flex flex-wrap items-center gap-2" aria-label="Active filters">
+          {selectedCats.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => toggleCategory(cat)}
+              aria-label={`Remove ${cat} filter`}
+              className="inline-flex min-h-9 items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#f5f2eb] border border-[#e9e6df] text-[11px] font-medium text-[#24221f] hover:bg-[#eee9df] cursor-pointer"
+            >
+              <span>{cat}</span>
+              <X className="w-3 h-3" aria-hidden="true" />
+            </button>
+          ))}
+          {(minPrice || maxPrice) && (
+            <button
+              type="button"
+              onClick={() => {
+                setMinPrice('');
+                setMaxPrice('');
+                updateUrlParams({ min: '', max: '' });
+              }}
+              aria-label="Remove price range filter"
+              className="inline-flex min-h-9 items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#f5f2eb] border border-[#e9e6df] text-[11px] font-medium text-[#24221f] hover:bg-[#eee9df] cursor-pointer tabular-nums"
+            >
+              <span>
+                {minPrice && maxPrice
+                  ? `${formatKes(Number(minPrice))}–${formatKes(Number(maxPrice))}`
+                  : minPrice
+                    ? `From ${formatKes(Number(minPrice))}`
+                    : `Up to ${formatKes(Number(maxPrice))}`}
+              </span>
+              <X className="w-3 h-3" aria-hidden="true" />
+            </button>
+          )}
+          {inStockOnly && (
+            <button
+              type="button"
+              onClick={() => {
+                setInStockOnly(false);
+                updateUrlParams({ inStock: false });
+              }}
+              aria-label="Remove in stock only filter"
+              className="inline-flex min-h-9 items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#f5f2eb] border border-[#e9e6df] text-[11px] font-medium text-[#24221f] hover:bg-[#eee9df] cursor-pointer"
+            >
+              <span>In stock only</span>
+              <X className="w-3 h-3" aria-hidden="true" />
+            </button>
+          )}
+          {searchQuery.trim() && (
+            <button
+              type="button"
+              onClick={() => {
+                setSearchQuery('');
+                updateUrlParams({ q: '' });
+              }}
+              aria-label="Remove search filter"
+              className="inline-flex min-h-9 items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#f5f2eb] border border-[#e9e6df] text-[11px] font-medium text-[#24221f] hover:bg-[#eee9df] cursor-pointer"
+            >
+              <span>Search: “{searchQuery.trim()}”</span>
+              <X className="w-3 h-3" aria-hidden="true" />
+            </button>
+          )}
+        </div>
+      )}
 
-        {(selectedCats.length > 0 || minPrice || maxPrice || inStockOnly || searchQuery) && (
-          <span className="text-[11px] text-[#77736d] ml-2 tabular-nums">
-            {selectedCats.length > 0 ? `${selectedCats.join(', ')} · ` : ''}
-            {minPrice && maxPrice
-              ? `${formatKes(Number(minPrice))}–${formatKes(Number(maxPrice))}`
-              : minPrice
-                ? `From ${formatKes(Number(minPrice))}`
-                : maxPrice
-                  ? `Up to ${formatKes(Number(maxPrice))}`
-                  : ''}
-          </span>
-        )}
-      </div>
-
-      {mobileFiltersOpen && <div className="lg:hidden">{filterPanel}</div>}
+      {mobileFiltersOpen && (
+        <div id="mobile-filter-panel" className="lg:hidden">
+          {filterPanel}
+        </div>
+      )}
 
       {/* Listing Grid with Sidebar Filters */}
       <div className="grid grid-cols-1 lg:grid-cols-[215px_1fr] gap-6 items-start">

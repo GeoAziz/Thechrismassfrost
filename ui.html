@@ -1,0 +1,3639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TheChrismassFrost Admin</title>
+<style>
+:root {
+	--bg: #f4f6f5;
+	--surface: #ffffff;
+	--surface-soft: #f8faf9;
+	--sidebar: #f8f9fa;
+	--border: #e7ece9;
+	--border-strong: #d2dbd6;
+	--ink: #111815;
+	--ink-2: #34403a;
+	--muted: #5d6b64;
+	--green-950: #062116;
+	--green-900: #0d3b26;
+	--green-800: #145338;
+	--green-700: #1a6b48;
+	--green-600: #228458;
+	--green-500: #3ba673;
+	--green-100: #e6f4ec;
+	--green-50: #f1f9f4;
+	--amber-bg: #fef4dd;
+	--amber-ink: #8a5605;
+	--red-bg: #fde8e6;
+	--red-ink: #a62b22;
+	--blue-bg: #e6f1fb;
+	--blue-ink: #1d5488;
+	--radius-xl: 20px;
+	--radius-lg: 16px;
+	--radius-md: 12px;
+	--radius-sm: 8px;
+	--radius-pill: 999px;
+	--shadow-sm: 0 1px 2px rgba(13, 32, 22, 0.04);
+	--shadow-md: 0 10px 30px rgba(13, 32, 22, 0.07);
+	--shadow-lg: 0 24px 60px rgba(10, 26, 18, 0.18);
+	--ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+	--ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+	margin: 0;
+	font: 14px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	font-variant-numeric: tabular-nums;
+	background: var(--bg);
+	color: var(--ink);
+	accent-color: var(--green-800);
+	-webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea { font: inherit; color: inherit; }
+
+a { color: var(--green-800); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+:focus-visible {
+	outline: 2px solid var(--green-700);
+	outline-offset: 2px;
+}
+
+.sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
+.skip:focus {
+	position: fixed;
+	left: 12px;
+	top: 12px;
+	z-index: 200;
+	width: auto;
+	height: auto;
+	clip: auto;
+	background: var(--surface);
+	padding: 10px 16px;
+	border-radius: var(--radius-pill);
+	box-shadow: var(--shadow-md);
+	font-weight: 600;
+}
+
+/* ---------- Keyframe Animations ---------- */
+@keyframes fadeSlideUp {
+	from { opacity: 0; transform: translateY(12px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+@keyframes cardRise {
+	from { opacity: 0; transform: translateY(16px) scale(0.985); }
+	to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes barGrow {
+	from { transform: scaleY(0); opacity: 0.4; }
+	to { transform: scaleY(1); opacity: 1; }
+}
+@keyframes tagPop {
+	from { opacity: 0; transform: translate(-50%, 6px) scale(0.9); }
+	to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+@keyframes gaugeDraw {
+	from { stroke-dashoffset: 251.33; }
+	to { stroke-dashoffset: var(--target-offset, 0); }
+}
+@keyframes meterGrow {
+	from { transform: scaleX(0); }
+	to { transform: scaleX(1); }
+}
+@keyframes waveDrift {
+	0%, 100% { transform: translateX(0) translateY(0); }
+	50% { transform: translateX(-12px) translateY(5px); }
+}
+@keyframes dotPulse {
+	0%, 100% { box-shadow: 0 0 0 0 rgba(34, 132, 88, 0.55); }
+	60% { box-shadow: 0 0 0 6px rgba(34, 132, 88, 0); }
+}
+@keyframes dropIn {
+	from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+	to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes dialogIn {
+	from { opacity: 0; transform: translateY(14px) scale(0.96); }
+	to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes backdropIn {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+@keyframes toastIn {
+	from { opacity: 0; transform: translateX(24px) scale(0.96); }
+	to { opacity: 1; transform: translateX(0) scale(1); }
+}
+@keyframes toastOut {
+	from { opacity: 1; transform: translateX(0) scale(1); }
+	to { opacity: 0; transform: translateX(18px) scale(0.96); }
+}
+@keyframes navAccentIn {
+	from { transform: scaleY(0); }
+	to { transform: scaleY(1); }
+}
+
+/* ---------- Shell Layout ---------- */
+.shell {
+	display: grid;
+	grid-template-columns: 256px minmax(0, 1fr);
+	min-height: 100vh;
+}
+
+aside {
+	background: var(--sidebar);
+	border-right: 1px solid var(--border);
+	padding: 20px 14px 16px;
+	position: sticky;
+	top: 0;
+	height: 100vh;
+	height: 100dvh;
+	overflow-y: auto;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	z-index: 40;
+}
+
+.brand {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 4px 10px 16px;
+	text-decoration: none;
+	color: var(--ink);
+}
+.brand:hover { text-decoration: none; }
+.brand-mark {
+	width: 34px;
+	height: 34px;
+	border-radius: 11px;
+	background: linear-gradient(145deg, var(--green-900), var(--green-600));
+	color: #fff;
+	display: grid;
+	place-items: center;
+	flex-shrink: 0;
+	box-shadow: 0 4px 12px rgba(20, 83, 56, 0.25);
+	transition: transform 0.35s var(--ease-spring);
+}
+.brand:hover .brand-mark {
+	transform: rotate(22deg) scale(1.05);
+}
+.brand-name {
+	font-size: 15px;
+	font-weight: 700;
+	letter-spacing: -0.025em;
+	line-height: 1.15;
+}
+.brand-sub {
+	display: block;
+	font-size: 11px;
+	color: var(--muted);
+	font-weight: 500;
+}
+
+aside nav {
+	display: grid;
+	gap: 2px;
+}
+
+.nav-group {
+	margin: 14px 12px 4px;
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--muted);
+}
+.nav-group:first-child { margin-top: 2px; }
+
+aside a.nav-item,
+aside button.nav-item {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 11px;
+	min-height: 40px;
+	padding: 8px 12px;
+	border-radius: var(--radius-md);
+	color: var(--muted);
+	font-size: 13.5px;
+	font-weight: 500;
+	text-decoration: none;
+	background: transparent;
+	border: 0;
+	width: 100%;
+	text-align: left;
+	cursor: pointer;
+	transition: background 0.18s ease, color 0.18s ease, transform 0.18s var(--ease-out);
+}
+aside a.nav-item:hover,
+aside button.nav-item:hover {
+	background: #edf2ef;
+	color: var(--ink);
+	text-decoration: none;
+	transform: translateX(2px);
+}
+aside a.nav-item[aria-current="page"] {
+	background: var(--surface);
+	color: var(--ink);
+	font-weight: 700;
+	box-shadow: var(--shadow-sm);
+	transform: none;
+}
+aside a.nav-item[aria-current="page"]::before {
+	content: "";
+	position: absolute;
+	left: -14px;
+	top: 7px;
+	bottom: 7px;
+	width: 4px;
+	border-radius: 0 4px 4px 0;
+	background: var(--green-800);
+	animation: navAccentIn 0.28s var(--ease-spring);
+}
+aside a.nav-item[aria-current="page"] .nav-ico {
+	color: var(--green-800);
+}
+.nav-ico {
+	width: 18px;
+	height: 18px;
+	flex-shrink: 0;
+	color: #6b7a73;
+	transition: color 0.18s ease;
+}
+.nav-label { flex: 1; min-width: 0; }
+.nav-badge {
+	background: var(--green-900);
+	color: #fff;
+	border-radius: var(--radius-pill);
+	padding: 1px 7px;
+	font-size: 11px;
+	font-weight: 700;
+	line-height: 1.45;
+	transition: transform 0.2s var(--ease-spring);
+}
+
+.aside-promo {
+	margin-top: auto;
+	padding: 16px;
+	border-radius: var(--radius-lg);
+	color: #fff;
+	background:
+	radial-gradient(120% 90% at 90% 10%, rgba(59, 166, 115, 0.35), transparent 60%),
+	radial-gradient(90% 90% at 10% 100%, rgba(34, 132, 88, 0.4), transparent 60%),
+	linear-gradient(155deg, var(--green-950) 0%, var(--green-900) 100%);
+	position: relative;
+	overflow: hidden;
+}
+.aside-promo-title {
+	font-size: 14px;
+	font-weight: 700;
+	line-height: 1.25;
+	margin: 0 0 4px;
+}
+.aside-promo-sub {
+	font-size: 11.5px;
+	color: rgba(255, 255, 255, 0.78);
+	margin: 0 0 12px;
+	line-height: 1.4;
+}
+.aside-promo .btn {
+	width: 100%;
+	min-height: 34px;
+	font-size: 12.5px;
+	background: var(--green-700);
+	border-color: transparent;
+	color: #fff;
+}
+.aside-promo .btn:hover { background: var(--green-600); }
+
+/* ---------- Main Workspace & Topbar ---------- */
+.workspace {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.topbar {
+	position: sticky;
+	top: 0;
+	z-index: 25;
+	background: rgba(244, 246, 245, 0.88);
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
+	border-bottom: 1px solid var(--border);
+	padding: 12px 28px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+}
+
+.topbar-left {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	flex: 1;
+	min-width: 0;
+}
+
+#mb { display: none; }
+
+.gsearch-wrap {
+	position: relative;
+	width: min(380px, 100%);
+}
+.gsearch-ico {
+	position: absolute;
+	left: 14px;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 16px;
+	height: 16px;
+	color: var(--muted);
+	pointer-events: none;
+	transition: color 0.15s ease;
+}
+.gsearch-wrap:focus-within .gsearch-ico { color: var(--green-700); }
+#gsearch {
+width: 100%;
+min-height: 40px;
+padding: 8px 54px 8px 40px;
+border-radius: var(--radius-pill);
+border: 1px solid var(--border);
+background: var(--surface);
+font-size: 13.5px;
+box-shadow: var(--shadow-sm);
+transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+#gsearch:focus {
+border-color: var(--green-700);
+outline: none;
+box-shadow: 0 0 0 3px rgba(26, 107, 72, 0.14);
+}
+.kbd {
+	position: absolute;
+	right: 10px;
+	top: 50%;
+	transform: translateY(-50%);
+	font-size: 11px;
+	font-weight: 600;
+	color: var(--muted);
+	background: var(--bg);
+	border: 1px solid var(--border);
+	border-radius: 6px;
+	padding: 2px 6px;
+	pointer-events: none;
+}
+
+.gsearch-drop {
+	position: absolute;
+	top: calc(100% + 8px);
+	left: 0;
+	right: 0;
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-lg);
+	box-shadow: var(--shadow-lg);
+	padding: 8px;
+	z-index: 60;
+	display: none;
+	max-height: 380px;
+	overflow-y: auto;
+	transform-origin: top center;
+}
+.gsearch-drop.open {
+	display: block;
+	animation: dropIn 0.2s var(--ease-out);
+}
+.gsearch-cat {
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--muted);
+	padding: 8px 10px 4px;
+}
+.gsearch-item {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 10px;
+	padding: 8px 10px;
+	border-radius: var(--radius-sm);
+	color: var(--ink);
+	text-decoration: none;
+	font-size: 13px;
+	transition: background 0.12s ease;
+}
+.gsearch-item:hover,
+.gsearch-item.active {
+	background: var(--green-50);
+	text-decoration: none;
+}
+
+.topbar-right {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-shrink: 0;
+}
+
+.icon-btn {
+	position: relative;
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	border: 1px solid var(--border);
+	background: var(--surface);
+	color: var(--ink-2);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	text-decoration: none;
+	transition: background 0.15s, border-color 0.15s, transform 0.15s var(--ease-out);
+}
+.icon-btn:hover {
+	background: var(--surface-soft);
+	border-color: var(--border-strong);
+	transform: translateY(-1px);
+	text-decoration: none;
+}
+.icon-btn:active { transform: scale(0.95); }
+.icon-dot {
+	position: absolute;
+	top: 8px;
+	right: 9px;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--green-600);
+	border: 2px solid var(--surface);
+	animation: dotPulse 2.4s ease-in-out infinite;
+}
+
+.profile-chip {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 4px 12px 4px 5px;
+	border-radius: var(--radius-pill);
+	background: var(--surface);
+	border: 1px solid var(--border);
+	color: var(--ink);
+	text-decoration: none;
+	transition: border-color 0.15s, box-shadow 0.15s;
+}
+.profile-chip:hover {
+	border-color: var(--border-strong);
+	box-shadow: var(--shadow-sm);
+	text-decoration: none;
+}
+.avatar {
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	background: linear-gradient(135deg, var(--green-800), var(--green-500));
+	color: #fff;
+	font-size: 12px;
+	font-weight: 700;
+	display: grid;
+	place-items: center;
+	flex-shrink: 0;
+}
+.profile-meta { line-height: 1.25; }
+.profile-meta strong { display: block; font-size: 13px; }
+.profile-meta span { display: block; font-size: 11px; color: var(--muted); }
+
+main {
+	width: 100%;
+	max-width: 1420px;
+	margin: 0 auto;
+	padding: 24px 28px 44px;
+	min-width: 0;
+}
+main:focus { outline: none; }
+.page-enter {
+	animation: fadeSlideUp 0.34s var(--ease-out) both;
+}
+
+/* ---------- Headings, Cards, Buttons ---------- */
+.hd {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: flex-end;
+	gap: 14px;
+	margin-bottom: 22px;
+}
+h1 {
+	margin: 0 0 4px;
+	font-size: 28px;
+	font-weight: 700;
+	letter-spacing: -0.03em;
+	line-height: 1.15;
+}
+h2 {
+	margin: 0;
+	font-size: 16px;
+	font-weight: 700;
+	letter-spacing: -0.015em;
+}
+.mu { color: var(--muted); }
+
+.card {
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-xl);
+	padding: 20px 22px;
+	margin-bottom: 18px;
+	box-shadow: var(--shadow-sm);
+	min-width: 0;
+	transition: box-shadow 0.22s var(--ease-out), border-color 0.22s ease;
+}
+.card-hd {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 16px;
+}
+
+.row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+}
+
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 7px;
+	min-height: 40px;
+	padding: 8px 18px;
+	border-radius: var(--radius-pill);
+	border: 1px solid var(--border-strong);
+	background: var(--surface);
+	color: var(--ink);
+	font-size: 13.5px;
+	font-weight: 600;
+	cursor: pointer;
+	text-decoration: none;
+	white-space: nowrap;
+	transition: background 0.16s ease, border-color 0.16s ease, transform 0.14s var(--ease-out), box-shadow 0.18s ease;
+}
+.btn:hover {
+	background: var(--surface-soft);
+	border-color: var(--green-800);
+	transform: translateY(-1px);
+	text-decoration: none;
+}
+.btn:active { transform: translateY(0) scale(0.98); }
+.btn.p {
+	background: linear-gradient(135deg, var(--green-900) 0%, var(--green-700) 100%);
+	border-color: transparent;
+	color: #fff;
+	box-shadow: 0 4px 12px rgba(20, 83, 56, 0.22);
+}
+.btn.p:hover {
+	background: linear-gradient(135deg, var(--green-800) 0%, var(--green-600) 100%);
+	box-shadow: 0 8px 18px rgba(20, 83, 56, 0.28);
+	color: #fff;
+}
+.btn.d {
+	background: var(--red-ink);
+	border-color: var(--red-ink);
+	color: #fff;
+}
+.btn.d:hover {
+	background: #8a2018;
+	border-color: #8a2018;
+	color: #fff;
+}
+.btn.s {
+	min-height: 32px;
+	padding: 4px 13px;
+	font-size: 12.5px;
+}
+.file-btn { position: relative; display: inline-flex; }
+.file-btn:focus-within .btn {
+	outline: 2px solid var(--green-700);
+	outline-offset: 2px;
+}
+
+/* ---------- KPI Cards ---------- */
+.kpi-grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 16px;
+	margin-bottom: 18px;
+}
+.kpi-card {
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-xl);
+	padding: 18px 20px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 14px;
+	box-shadow: var(--shadow-sm);
+	transition: transform 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out), border-color 0.2s ease;
+	animation: cardRise 0.44s var(--ease-out) both;
+}
+.kpi-card:nth-child(1) { animation-delay: 0.02s; }
+.kpi-card:nth-child(2) { animation-delay: 0.07s; }
+.kpi-card:nth-child(3) { animation-delay: 0.12s; }
+.kpi-card:nth-child(4) { animation-delay: 0.17s; }
+.kpi-card:hover {
+	transform: translateY(-3px);
+	box-shadow: var(--shadow-md);
+	border-color: #d5e2db;
+}
+.kpi-card.hero {
+	background:
+	radial-gradient(110% 100% at 95% 0%, rgba(79, 186, 132, 0.28), transparent 55%),
+	linear-gradient(145deg, var(--green-900) 0%, var(--green-700) 100%);
+	border-color: transparent;
+	color: #fff;
+	box-shadow: 0 12px 26px rgba(17, 72, 48, 0.2);
+}
+.kpi-card.hero:hover {
+	box-shadow: 0 16px 32px rgba(17, 72, 48, 0.28);
+	border-color: transparent;
+}
+.kpi-top {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 8px;
+}
+.kpi-label {
+	font-size: 13.5px;
+	font-weight: 600;
+	color: var(--ink-2);
+}
+.kpi-card.hero .kpi-label { color: rgba(255, 255, 255, 0.88); }
+.kpi-arrow {
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	border: 1px solid var(--border-strong);
+	background: var(--surface);
+	color: var(--ink);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	text-decoration: none;
+	flex-shrink: 0;
+	transition: background 0.15s, border-color 0.15s, transform 0.2s var(--ease-spring);
+}
+.kpi-arrow svg { transition: transform 0.2s var(--ease-spring); }
+.kpi-card:hover .kpi-arrow svg { transform: translate(1.5px, -1.5px); }
+.kpi-arrow:hover {
+	background: var(--green-50);
+	border-color: var(--green-700);
+	color: var(--green-800);
+	text-decoration: none;
+}
+.kpi-card.hero .kpi-arrow {
+	background: #fff;
+	border-color: #fff;
+	color: var(--green-900);
+}
+.kpi-val {
+	font-size: 30px;
+	font-weight: 700;
+	letter-spacing: -0.03em;
+	line-height: 1.1;
+}
+.kpi-foot {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 12px;
+	color: var(--muted);
+}
+.kpi-card.hero .kpi-foot { color: rgba(255, 255, 255, 0.84); }
+.kpi-pill {
+	display: inline-flex;
+	align-items: center;
+	padding: 2px 7px;
+	border-radius: 6px;
+	font-size: 11px;
+	font-weight: 700;
+	background: var(--green-100);
+	color: var(--green-800);
+}
+.kpi-card.hero .kpi-pill {
+	background: rgba(255, 255, 255, 0.18);
+	color: #d6f7e4;
+}
+
+/* ---------- Overview Bento Grids ---------- */
+.bento-mid {
+	display: grid;
+	grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.95fr) minmax(0, 1.05fr);
+	gap: 16px;
+	margin-bottom: 18px;
+}
+.bento-bot {
+	display: grid;
+	grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr) minmax(0, 1fr);
+	gap: 16px;
+}
+.bento-mid > .card,
+.bento-bot > .card {
+	margin-bottom: 0;
+	display: flex;
+	flex-direction: column;
+	animation: cardRise 0.48s var(--ease-out) both;
+}
+.bento-mid > .card:nth-child(1) { animation-delay: 0.16s; }
+.bento-mid > .card:nth-child(2) { animation-delay: 0.22s; }
+.bento-mid > .card:nth-child(3) { animation-delay: 0.28s; }
+.bento-bot > .card:nth-child(1) { animation-delay: 0.26s; }
+.bento-bot > .card:nth-child(2) { animation-delay: 0.32s; }
+.bento-bot > .card:nth-child(3) { animation-delay: 0.38s; }
+
+/* Pill Analytics Bars */
+.pill-chart {
+	display: grid;
+	grid-template-columns: repeat(7, minmax(0, 1fr));
+	gap: 12px;
+	align-items: end;
+	height: 186px;
+	padding-top: 28px;
+	margin-top: auto;
+}
+.pill-col {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: flex-end;
+	height: 100%;
+	gap: 8px;
+}
+.pill-bar-wrap {
+	position: relative;
+	width: 100%;
+	max-width: 44px;
+	flex: 1;
+	display: flex;
+	align-items: flex-end;
+	justify-content: center;
+}
+.pill-bar {
+	width: 100%;
+	border-radius: var(--radius-pill);
+	position: relative;
+	transform-origin: bottom center;
+	animation: barGrow 0.65s var(--ease-out) both;
+	animation-delay: calc(0.18s + var(--i, 0) * 0.055s);
+	transition: filter 0.18s ease, transform 0.2s var(--ease-spring);
+}
+.pill-col:hover .pill-bar:not(.empty) {
+	filter: brightness(1.08);
+	transform: scaleY(1.03);
+}
+.pill-bar.empty {
+	background: repeating-linear-gradient(
+		-45deg,
+		#dde4e0 0 4px,
+		#f4f7f5 4px 8px
+	);
+	border: 1px solid #e1e8e4;
+}
+.pill-bar.active { background: var(--green-600); }
+.pill-bar.mid { background: var(--green-500); }
+.pill-bar.peak { background: var(--green-900); }
+.pill-tag {
+	position: absolute;
+	bottom: calc(100% + 6px);
+	left: 50%;
+	transform: translateX(-50%);
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-pill);
+	padding: 2px 7px;
+	font-size: 10.5px;
+	font-weight: 700;
+	color: var(--green-900);
+	white-space: nowrap;
+	box-shadow: var(--shadow-sm);
+	animation: tagPop 0.35s var(--ease-spring) both;
+	animation-delay: calc(0.5s + var(--i, 0) * 0.055s);
+}
+.pill-day {
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--muted);
+}
+
+/* Fulfilment Focus Card */
+.focus-card-title {
+	font-size: 20px;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	color: var(--green-900);
+	line-height: 1.25;
+	margin: 4px 0 8px;
+}
+.focus-card-sub {
+	font-size: 13px;
+	color: var(--muted);
+	margin: 0 0 18px;
+	line-height: 1.5;
+}
+
+/* Queue & Recent Orders Lists */
+.mini-list {
+	display: grid;
+	gap: 10px;
+}
+.mini-item {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 10px 12px;
+	border-radius: var(--radius-md);
+	background: var(--surface-soft);
+	border: 1px solid transparent;
+	color: var(--ink);
+	text-decoration: none;
+	transition: background 0.16s ease, border-color 0.16s ease, transform 0.18s var(--ease-out);
+}
+.mini-item:hover {
+	background: var(--green-50);
+	border-color: #d6e9de;
+	transform: translateX(3px);
+	text-decoration: none;
+}
+.mini-left {
+	display: flex;
+	align-items: center;
+	gap: 11px;
+	min-width: 0;
+}
+.mini-ico {
+	width: 36px;
+	height: 36px;
+	border-radius: 11px;
+	display: grid;
+	place-items: center;
+	font-weight: 700;
+	font-size: 12.5px;
+	flex-shrink: 0;
+}
+.mini-ico.g { background: var(--green-100); color: var(--green-800); }
+.mini-ico.a { background: var(--amber-bg); color: var(--amber-ink); }
+.mini-ico.r { background: var(--red-bg); color: var(--red-ink); }
+.mini-ico.b { background: var(--blue-bg); color: var(--blue-ink); }
+.mini-text { min-width: 0; }
+.mini-text strong {
+	display: block;
+	font-size: 13.5px;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.mini-text span {
+	display: block;
+	font-size: 12px;
+	color: var(--muted);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/* Semi-Circle Gauge */
+.gauge-wrap {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	margin: auto 0;
+}
+.gauge-svg {
+	width: 100%;
+	max-width: 230px;
+	height: auto;
+	overflow: visible;
+}
+.gauge-arc {
+	stroke-dasharray: 251.33;
+	stroke-dashoffset: var(--target-offset, 251.33);
+	animation: gaugeDraw 0.95s var(--ease-out) 0.25s both;
+}
+.gauge-legend {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 12px;
+	margin-top: 10px;
+	font-size: 11.5px;
+	color: var(--muted);
+}
+.gauge-legend span {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+}
+.dot {
+	width: 9px;
+	height: 9px;
+	border-radius: 50%;
+	display: inline-block;
+}
+.dot.hatch {
+	background: repeating-linear-gradient(-45deg, #9aa8a0 0 2px, #e8eeea 2px 4px);
+}
+
+/* Dark Wavy Emerald Pulse Card */
+.pulse-card {
+	position: relative;
+	overflow: hidden;
+	color: #fff;
+	border-color: transparent;
+	background:
+	radial-gradient(95% 85% at 85% 15%, rgba(59, 166, 115, 0.36), transparent 60%),
+	radial-gradient(85% 85% at 15% 95%, rgba(26, 107, 72, 0.55), transparent 62%),
+	linear-gradient(150deg, var(--green-950) 0%, #0b2e1e 55%, #124830 100%);
+	justify-content: space-between;
+}
+.pulse-waves {
+	position: absolute;
+	inset: -6px -14px;
+	width: calc(100% + 28px);
+	height: calc(100% + 12px);
+	opacity: 0.24;
+	pointer-events: none;
+	animation: waveDrift 10s ease-in-out infinite;
+}
+.pulse-body {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	height: 100%;
+	gap: 14px;
+}
+.pulse-val {
+	font-size: 28px;
+	font-weight: 700;
+	letter-spacing: -0.025em;
+	line-height: 1.15;
+	margin: 6px 0 4px;
+}
+.pulse-sub {
+	font-size: 12.5px;
+	color: rgba(255, 255, 255, 0.78);
+}
+.pulse-actions {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-top: 8px;
+}
+
+/* ---------- Tables, Chips, Forms, Grids ---------- */
+.g2 {
+	display: grid;
+	grid-template-columns: minmax(0, 1.45fr) minmax(280px, 1fr);
+	gap: 18px;
+	align-items: start;
+}
+.two {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0 14px;
+}
+
+.tw { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td {
+	padding: 12px 10px;
+	border-bottom: 1px solid var(--border);
+	text-align: left;
+	vertical-align: middle;
+}
+th {
+	background: var(--surface-soft);
+	color: #425049;
+	font-size: 11.5px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+th:first-child { border-radius: 10px 0 0 10px; }
+th:last-child { border-radius: 0 10px 10px 0; }
+tbody tr td { transition: background 0.14s ease; }
+tbody tr:hover td { background: #f6faf8; }
+tbody tr:last-child td { border-bottom: 0; }
+
+.chip {
+	display: inline-flex;
+	align-items: center;
+	padding: 3px 10px;
+	border-radius: var(--radius-pill);
+	font-size: 11.5px;
+	font-weight: 600;
+	background: #edf0ee;
+	color: #3a453f;
+	white-space: nowrap;
+}
+.chip.ok { background: var(--green-100); color: var(--green-800); }
+.chip.wa { background: var(--amber-bg); color: var(--amber-ink); }
+.chip.bd { background: var(--red-bg); color: var(--red-ink); }
+.chip.in { background: var(--blue-bg); color: var(--blue-ink); }
+
+.fg { display: grid; gap: 5px; margin-bottom: 12px; }
+.fg label { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+input, select, textarea {
+	width: 100%;
+	min-height: 40px;
+	padding: 8px 12px;
+	border-radius: var(--radius-md);
+	border: 1px solid var(--border-strong);
+	background: var(--surface);
+	font-size: 13.5px;
+	transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+input:focus, select:focus, textarea:focus {
+	border-color: var(--green-700);
+	outline: none;
+	box-shadow: 0 0 0 3px rgba(26, 107, 72, 0.12);
+}
+input[type="checkbox"] {
+	width: 16px;
+	height: 16px;
+	min-height: 0;
+	vertical-align: middle;
+	margin-right: 6px;
+}
+.toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	align-items: center;
+	margin-bottom: 14px;
+}
+
+.meter {
+	height: 9px;
+	background: #e9efec;
+	border-radius: var(--radius-pill);
+	overflow: hidden;
+}
+.meter > span {
+	display: block;
+	height: 100%;
+	border-radius: var(--radius-pill);
+	background: linear-gradient(90deg, var(--green-800), var(--green-500));
+	transform-origin: left center;
+	animation: meterGrow 0.7s var(--ease-out) both;
+	animation-delay: calc(0.12s + var(--i, 0) * 0.06s);
+}
+
+.msg {
+	padding: 12px 14px;
+	border-radius: var(--radius-md);
+	margin: 8px 0;
+	background: var(--surface-soft);
+	border: 1px solid var(--border);
+}
+.msg.support {
+	background: var(--green-50);
+	border-color: #cfe7d9;
+}
+
+/* ---------- Dialog & Toast ---------- */
+dialog {
+	border: 1px solid var(--border);
+	border-radius: var(--radius-xl);
+	padding: 24px;
+	width: min(560px, 94vw);
+	max-height: 92vh;
+	overflow-y: auto;
+	background: var(--surface);
+	color: var(--ink);
+	box-shadow: var(--shadow-lg);
+}
+dialog[open] {
+	animation: dialogIn 0.26s var(--ease-out) both;
+}
+dialog::backdrop {
+	background: rgba(9, 25, 17, 0.45);
+	backdrop-filter: blur(3px);
+}
+dialog[open]::backdrop {
+	animation: backdropIn 0.22s ease both;
+}
+dialog h2 { font-size: 19px; margin-bottom: 14px; }
+
+#toast {
+position: fixed;
+bottom: 20px;
+right: 20px;
+display: grid;
+gap: 8px;
+z-index: 120;
+pointer-events: none;
+}
+#toast div {
+background: var(--green-950);
+color: #fff;
+padding: 11px 16px;
+border-radius: var(--radius-md);
+font-size: 13.5px;
+font-weight: 500;
+box-shadow: var(--shadow-md);
+animation: toastIn 0.28s var(--ease-out) both;
+}
+#toast .e { background: var(--red-ink); }
+#toast .out { animation: toastOut 0.24s ease forwards; }
+
+/* ---------- Auth / Welcome Screen ---------- */
+.auth-wrap {
+	min-height: 100vh;
+	display: grid;
+	place-items: center;
+	padding: 20px;
+	background:
+	radial-gradient(60% 50% at 85% 15%, rgba(34, 132, 88, 0.12), transparent 60%),
+	radial-gradient(50% 50% at 15% 85%, rgba(20, 83, 56, 0.08), transparent 60%),
+	var(--bg);
+}
+.auth-card {
+	width: min(430px, 100%);
+	padding: 32px;
+	margin: 0;
+	animation: cardRise 0.42s var(--ease-out) both;
+}
+.auth-card .brand { padding: 0 0 18px; }
+.auth-card h1 { font-size: 24px; margin-bottom: 6px; }
+.demo-hint {
+	background: var(--green-50);
+	border: 1px solid #cfe7d9;
+	color: var(--green-900);
+	border-radius: var(--radius-md);
+	padding: 10px 12px;
+	font-size: 12.5px;
+	margin: 0 0 16px;
+}
+
+.scrim {
+	position: fixed;
+	inset: 0;
+	background: rgba(9, 25, 17, 0.42);
+	z-index: 35;
+	border: 0;
+	padding: 0;
+	cursor: pointer;
+	animation: backdropIn 0.2s ease both;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1180px) {
+	.kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.bento-mid, .bento-bot { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.bento-mid > :last-child, .bento-bot > :last-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 920px) {
+	.shell { display: block; }
+	aside {
+		position: fixed;
+		left: -270px;
+		top: 0;
+		width: 256px;
+		transition: left 0.24s var(--ease-out);
+		box-shadow: var(--shadow-lg);
+	}
+	aside.open { left: 0; }
+	#mb { display: inline-flex; }
+	.topbar { padding: 12px 16px; }
+	main { padding: 18px 16px 36px; }
+	.g2, .two { grid-template-columns: 1fr; }
+	.profile-meta { display: none; }
+	.profile-chip { padding: 4px; }
+}
+
+@media (max-width: 640px) {
+	.kpi-grid, .bento-mid, .bento-bot { grid-template-columns: 1fr; }
+	.bento-mid > :last-child, .bento-bot > :last-child { grid-column: auto; }
+	.kbd { display: none; }
+	#gsearch { padding-right: 14px; }
+	h1 { font-size: 24px; }
+	.card { padding: 16px; border-radius: var(--radius-lg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+@media print {
+	aside, .topbar, .noprint, #toast, .scrim { display: none !important; }
+	.shell { display: block; }
+	body { background: #fff; }
+	main { padding: 0; max-width: none; }
+	.card { box-shadow: none; break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<a class="sr skip" href="#m">Skip to content</a>
+<div id="app"></div>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+
+/* ==================== Config & Storage ==================== */
+const K = 'tcf_admin_v1';
+const LEGACY_K = 'novella_v1';
+const DEFAULT_PASS = 'frost2026';
+const CATS = ['Electronics', 'Fashion', 'Home & Living', 'Beauty', 'Baby & Kids', 'Sports', 'Books', 'Groceries'];
+const FLOW = ['Confirmed', 'Processing', 'Ready for dispatch', 'Shipped', 'Delivered'];
+const SESSION_MS = 18e5; // 30 minutes
+const ARC_LEN = 251.33;
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
+	'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+})[c]);
+const money = n => 'KES ' + Math.round(n || 0).toLocaleString('en-KE');
+const compactMoney = n => {
+	if (!n) return '';
+	if (n >= 10000) return Math.round(n / 1000) + 'k';
+	if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k';
+	return String(Math.round(n));
+};
+const dt = t => t ? new Date(t).toLocaleDateString('en-KE', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
+const uid = p => p + '-' + Date.now().toString(36).toUpperCase().slice(-5) + Math.random().toString(36).slice(2, 4).toUpperCase();
+const initials = name => String(name || 'AD').trim().split(/\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase() || 'AD';
+
+const c53 = s => {
+	let a = 0xdeadbeef, b = 0x41c6ce57;
+	for (let i = 0, c; i < s.length; i++) {
+		c = s.charCodeAt(i);
+		a = Math.imul(a ^ c, 2654435761);
+		b = Math.imul(b ^ c, 1597334677);
+	}
+	a = Math.imul(a ^ a >>> 16, 2246822507) ^ Math.imul(b ^ b >>> 13, 3266489909);
+	b = Math.imul(b ^ b >>> 16, 2246822507) ^ Math.imul(a ^ a >>> 13, 3266489909);
+	return String(4294967296 * (2097151 & b) + (a >>> 0));
+};
+const sha256 = async s => {
+	if (!crypto?.subtle) return null;
+	const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+	return [...new Uint8Array(buf)].map(x => x.toString(16).padStart(2, '0')).join('');
+};
+const hashPair = async s => ({ sha: await sha256(s), c53: c53(s) });
+
+const st = n => { try { return window[n]; } catch { return null; } };
+const gs = (o, k) => { try { return o.getItem(k); } catch { return null; } };
+const ps = (o, k, v) => { try { o.setItem(k, v); } catch {} };
+const rs = (o, k) => { try { o.removeItem(k); } catch {} };
+
+const getPassCfg = () => {
+	try { return JSON.parse(gs(st('localStorage'), 'fa_hash') || 'null'); } catch { return null; }
+};
+const verifyPass = async raw => {
+	const pw = raw.trim();
+	const cfg = getPassCfg();
+	if (!cfg) return { ok: pw === DEFAULT_PASS };
+	// Support both new dual-hash format { sha, c53 } and legacy { k, h }
+	if ('sha' in cfg || 'c53' in cfg) {
+		if (crypto?.subtle && cfg.sha) return { ok: (await sha256(pw)) === cfg.sha };
+		if (cfg.c53) return { ok: c53(pw) === cfg.c53 };
+		return { ok: false, err: 'Passcode was saved over HTTPS. Open via HTTPS or localhost to sign in.' };
+	}
+	if (cfg.k === 'sha') {
+		if (!crypto?.subtle) return { ok: false, err: 'Passcode requires HTTPS or localhost to verify.' };
+		return { ok: (await sha256(pw)) === cfg.h };
+	}
+	if (cfg.k === 'c53') return { ok: c53(pw) === cfg.h };
+	return { ok: false };
+};
+
+let S = null;
+let Q = '';
+let FL = '';
+let RANGE = 30;
+let okSince = +gs(st('sessionStorage'), 'fa_ok') || 0;
+let shellMounted = false;
+let pendingQuery = '';
+let lastPageKey = '';
+let gsActiveIdx = -1;
+
+const authed = () => Boolean(okSince && (Date.now() - okSince < SESSION_MS));
+const touchSession = () => {
+	if (authed()) {
+		okSince = Date.now();
+		ps(st('sessionStorage'), 'fa_ok', okSince);
+		return true;
+	}
+	return false;
+};
+
+const load = () => {
+	try {
+		const raw = localStorage.getItem(K);
+		if (raw) return JSON.parse(raw);
+		const legacy = localStorage.getItem(LEGACY_K);
+		if (legacy) {
+			const parsed = JSON.parse(legacy);
+			localStorage.setItem(K, JSON.stringify(parsed));
+			localStorage.removeItem(LEGACY_K);
+			return parsed;
+		}
+		return null;
+	} catch { return null; }
+};
+const store = () => {
+	try {
+		localStorage.setItem(K, JSON.stringify(S));
+	} catch {
+		toast('Storage is full — export a backup', 1);
+	}
+};
+
+const ensure = () => {
+	['products', 'orders', 'customers', 'addresses', 'supportTickets', 'returnRequests', 'refunds', 'coupons', 'zones', 'campaigns', 'messages', 'newsletter', 'auditLog']
+	.forEach(k => { S[k] = Array.isArray(S[k]) ? S[k] : []; });
+	S.settings = Object.assign({
+		freeThreshold: 5000,
+		supportEmail: 'hello@thechrismassfrost.co.ke',
+		lowStock: 10,
+		returnWindowDays: 30
+	}, S.settings);
+	S.coupons.forEach((c, i) => { if (!c.id) c.id = 'CPN-' + (i + 1) + '-' + (c.code || 'X'); });
+	S.campaigns.forEach((c, i) => { if (!c.id) c.id = 'CMP-' + (i + 1); });
+	S.zones.forEach((z, i) => { if (!z.id) z.id = 'ZON-' + (i + 1); });
+};
+
+const isFiniteNum = v => typeof v === 'number' && Number.isFinite(v);
+const isNonEmptyStr = v => typeof v === 'string' && v.trim().length > 0;
+const isHttpUrl = v => {
+	if (!v) return true;
+	try {
+		const u = new URL(v);
+		return u.protocol === 'https:' || u.protocol === 'http:';
+	} catch { return false; }
+};
+
+const validBackup = d => {
+	const lists = ['products', 'orders', 'customers', 'addresses', 'supportTickets', 'returnRequests', 'refunds', 'coupons', 'zones', 'campaigns', 'messages', 'newsletter', 'auditLog'];
+	if (!d || typeof d !== 'object' || Array.isArray(d) || !Array.isArray(d.products) || !Array.isArray(d.orders)) return false;
+	if (lists.some(k => d[k] !== undefined && !Array.isArray(d[k]))) return false;
+	if (d.settings !== undefined) {
+		if (!d.settings || typeof d.settings !== 'object' || Array.isArray(d.settings)) return false;
+		for (const nk of ['freeThreshold', 'lowStock', 'returnWindowDays']) {
+			if (d.settings[nk] !== undefined && (!isFiniteNum(d.settings[nk]) || d.settings[nk] < 0)) return false;
+		}
+	}
+	const unique = xs => new Set(xs.map(x => x?.id)).size === xs.length;
+	const okProducts = unique(d.products) && d.products.every(p =>
+	p && isNonEmptyStr(p.id) && typeof p.name === 'string' &&
+	isFiniteNum(p.price) && p.price > 0 &&
+	isFiniteNum(p.stock) && Number.isInteger(p.stock) && p.stock >= 0
+	);
+	const okOrders = unique(d.orders) && d.orders.every(o =>
+	o && isNonEmptyStr(o.id) && Array.isArray(o.items) &&
+	isFiniteNum(o.total) && o.total >= 0 &&
+	o.items.every(i => i && typeof i.productId === 'string' && isFiniteNum(i.qty) && Number.isInteger(i.qty) && i.qty > 0 && isFiniteNum(i.price) && i.price >= 0)
+	);
+	const okReturns = (d.returnRequests || []).every(r =>
+	r && isNonEmptyStr(r.id) && isNonEmptyStr(r.orderId) && Array.isArray(r.items)
+	);
+	const okRefunds = (d.refunds || []).every(r =>
+	r && isNonEmptyStr(r.id) && isNonEmptyStr(r.orderId) && isFiniteNum(r.amount) && r.amount >= 0
+	);
+	const okTickets = (d.supportTickets || []).every(t =>
+	t && isNonEmptyStr(t.id) && Array.isArray(t.messages)
+	);
+	const okCustomers = (d.customers || []).every(c =>
+	c && isNonEmptyStr(c.id) && typeof c.name === 'string'
+	);
+	const okCoupons = (d.coupons || []).every(c =>
+	c && isNonEmptyStr(c.code) && isFiniteNum(c.value) && c.value > 0
+	);
+	const okZones = (d.zones || []).every(z =>
+	z && isNonEmptyStr(z.name) && isFiniteNum(z.fee) && z.fee >= 0
+	);
+	return okProducts && okOrders && okReturns && okRefunds && okTickets && okCustomers && okCoupons && okZones;
+};
+
+const toast = (m, err) => {
+	const wrap = $('#toast');
+	if (!wrap) return;
+	if (wrap.children.length >= 4) wrap.firstElementChild.remove();
+	const d = document.createElement('div');
+	d.textContent = m;
+	if (err) d.className = 'e';
+	wrap.append(d);
+	setTimeout(() => {
+		d.classList.add('out');
+		setTimeout(() => d.remove(), 250);
+	}, 3200);
+};
+const er = m => {
+	const e = $('#lerr');
+	if (e) e.textContent = m;
+	toast(m, 1);
+};
+
+const tx = (msg, fn) => {
+	S = load() || S;
+	ensure();
+	const r = fn(S);
+	if (r === false) return false;
+	if (msg) {
+		S.auditLog.unshift({ t: Date.now(), a: msg });
+		S.auditLog.length = Math.min(S.auditLog.length, 300);
+	}
+	store();
+	render();
+	return true;
+};
+
+/* ==================== Rich Mock Seed Data ==================== */
+const seed = () => {
+	const now = Date.now();
+	const D = 864e5;
+	const mid = new Date();
+	mid.setHours(0, 0, 0, 0);
+	const dayAt = (daysAgo, hour = 10) => {
+		const ts = mid.getTime() - daysAgo * D + hour * 3600e3;
+		return Math.min(ts, now - 600e3);
+	};
+	
+	const P = [
+		['Wireless Earbuds Pro', 'Electronics', 'KES Audio', 5999, 7999, 34, true, true, 'Midnight, Pearl'],
+		['Minimalist Travel Backpack', 'Fashion', 'TCF Edit', 3499, 4999, 21, true, true, 'Charcoal, Olive'],
+		['Spiced Pine Scented Candle', 'Home & Living', 'Casa Living', 1899, 2499, 42, true, true, '250g Jar, 500g Jar'],
+		['Smart Watch Series 8', 'Electronics', 'Pulse', 12999, 15999, 5, true, true, '42mm, 46mm'],
+		['Botanical Glow Skincare Set', 'Beauty', 'Glow Lab', 2799, 3599, 29, true, false, 'Standard'],
+		['Pro-Grip Cork Yoga Mat', 'Sports', 'Stride', 2499, 3299, 0, true, false, '6mm Natural'],
+		['Nordic Ceramic Pour-Over Set', 'Home & Living', 'Casa Living', 4200, 5200, 8, true, false, 'Matte White, Sage'],
+		['Organic Kenyan AA Coffee Gift Box', 'Groceries', 'Highland Roast', 1650, 2100, 54, true, true, 'Whole Bean, Ground'],
+		['Merino Knit Winter Beanie', 'Fashion', 'TCF Edit', 1450, 1950, 9, true, false, 'Forest, Cream, Navy'],
+		['Wooden Montessori Stacking Kit', 'Baby & Kids', 'Little Sprout', 3150, 3900, 14, true, false, 'Standard'],
+		['East African Culinary Almanac', 'Books', 'Savannah Press', 2250, 2800, 18, true, false, 'Hardcover'],
+		['Vintage Brass Desk Lamp', 'Home & Living', 'Atelier', 6800, 8400, 4, false, false, 'Brushed Gold']
+	].map((p, i) => ({
+		id: 'P' + String(i + 1).padStart(3, '0'),
+					 name: p[0],
+					 category: p[1],
+					 brand: p[2],
+					 price: p[3],
+					 oldPrice: p[4],
+					 stock: p[5],
+					 image: '',
+					 description: `${p[0]} by ${p[2]} — curated for the festive season edit.`,
+					 variant: p[8],
+					 sku: 'TCF-' + p[1].slice(0, 3).toUpperCase() + '-' + String(i + 1).padStart(3, '0'),
+					 active: p[6],
+					 featured: p[7],
+					 rating: +(4.3 + (i % 7) * 0.1).toFixed(1),
+					 reviews: 8 + i * 3,
+					 created: dayAt(40 + i * 3)
+	}));
+	
+	const C = [
+		['Amina Wanjiku', 'amina.wanjiku@example.com', '0712345678', 'Westlands, Nairobi'],
+		['Brian Otieno', 'brian.otieno@example.com', '0722456789', 'Kilimani, Nairobi'],
+		['Faith Njeri', 'faith.njeri@example.com', '0700567890', 'Ruaka, Kiambu'],
+		['David Kamau', 'david.kamau@example.com', '0718678901', 'Nyali, Mombasa'],
+		['Grace Achieng', 'grace.achieng@example.com', '0725789012', 'Milimani, Kisumu'],
+		['Samuel Kipchoge', 'sam.kipchoge@example.com', '0791890123', 'Lavington, Nairobi'],
+		['Mercy Muthoni', 'mercy.muthoni@example.com', '0711901234', 'Thika Town, Kiambu'],
+		['Kevin Omondi', 'kevin.omondi@example.com', '0740012345', 'Karen, Nairobi']
+	].map((c, i) => ({
+		id: 'CUST-' + String(i + 1).padStart(3, '0'),
+					 name: c[0],
+					 email: c[1],
+					 phone: c[2],
+					 defaultAddress: c[3],
+						 createdAt: dayAt(95 - i * 9)
+	}));
+	
+	const mkOrder = (id, ci, lineSpecs, opts) => {
+		const items = lineSpecs.map(([pi, qty, variant]) => {
+			const p = P[pi];
+			return {
+				productId: p.id,
+				name: p.name,
+				price: p.price,
+				qty,
+				variant: variant || p.variant.split(',')[0].trim()
+			};
+		});
+		const subtotal = items.reduce((s, x) => s + x.price * x.qty, 0);
+		const discount = opts.discount || 0;
+		const delivery = opts.delivery ?? (subtotal >= 5000 ? 0 : 200);
+		const total = Math.max(0, subtotal - discount + delivery);
+		const d = dayAt(opts.ago, opts.hour || 11);
+		const timeline = [{ t: d, a: `Order placed (${opts.pay})` }];
+		if (opts.ps === 'Paid') timeline.push({ t: d + 900e3, a: `Payment confirmed${opts.ref ? ' · Ref ' + opts.ref : ''}` });
+		if (['Processing', 'Ready for dispatch', 'Shipped', 'Delivered'].includes(opts.status)) {
+			timeline.push({ t: d + 5400e3, a: 'Status: Processing' });
+		}
+		if (['Shipped', 'Delivered'].includes(opts.status)) {
+			timeline.push({ t: d + 18000e3, a: 'Shipped' + (opts.tracking ? ' · ' + opts.tracking : '') });
+		}
+		if (opts.status === 'Delivered') {
+			timeline.push({ t: Math.min(d + D, now - 300e3), a: 'Status: Delivered' });
+		}
+		if (opts.status === 'Cancelled') {
+			timeline.push({ t: d + 7200e3, a: 'Order cancelled: Customer request' });
+		}
+		return {
+			id,
+			customerId: C[ci].id,
+			customer: C[ci].name,
+			email: C[ci].email,
+			phone: C[ci].phone,
+			items,
+			subtotal,
+			discount,
+			delivery,
+			total,
+			payment: opts.pay,
+			paymentStatus: opts.ps,
+			status: opts.status,
+			zone: opts.zone || 'Nairobi CBD',
+			address: opts.address || C[ci].defaultAddress,
+			date: d,
+			deliveredAt: opts.status === 'Delivered' ? Math.min(d + D, now - 300e3) : null,
+			reference: opts.ref || (opts.pay === 'M-Pesa' ? 'TL8' + id.slice(-4) + 'KE' : ''),
+			tracking: opts.tracking || '',
+			timeline,
+			...(opts.extra || {})
+		};
+	};
+	
+	// Orders span last 45 days; days 0,1,2,3,5,6 have paid revenue, day 4 is quiet (hatched bar)
+	const orders = [
+		mkOrder('TCF-10492', 0, [[3, 1, '46mm'], [2, 2, '250g Jar']], { ago: 0, hour: 9, pay: 'M-Pesa', ps: 'Paid', status: 'Confirmed', discount: 1000 }),
+		mkOrder('TCF-10491', 5, [[0, 1, 'Midnight'], [7, 2, 'Whole Bean']], { ago: 0, hour: 10, pay: 'M-Pesa', ps: 'Paid', status: 'Processing' }),
+		mkOrder('TCF-10490', 2, [[4, 1], [8, 2, 'Forest']], { ago: 1, hour: 14, pay: 'Cash on delivery', ps: 'Pending', status: 'Ready for dispatch', zone: 'Kiambu & Thika', delivery: 350 }),
+		mkOrder('TCF-10489', 3, [[6, 2, 'Sage'], [10, 1]], { ago: 1, hour: 11, pay: 'M-Pesa', ps: 'Paid', status: 'Shipped', zone: 'Mombasa & Coast', delivery: 650, tracking: 'G4S-MSA-8841' }),
+		mkOrder('TCF-10488', 7, [[0, 2, 'Pearl'], [1, 1, 'Olive']], { ago: 2, hour: 15, pay: 'M-Pesa', ps: 'Paid', status: 'Delivered', discount: 1500, tracking: 'SENDY-4410' }),
+		mkOrder('TCF-10487', 4, [[9, 1], [7, 3, 'Ground']], { ago: 3, hour: 12, pay: 'M-Pesa', ps: 'Paid', status: 'Delivered', zone: 'Kisumu / Upcountry', delivery: 550, tracking: 'WELLS-KSM-219' }),
+		mkOrder('TCF-10486', 6, [[2, 3, '500g Jar']], { ago: 5, hour: 13, pay: 'M-Pesa', ps: 'Paid', status: 'Delivered', zone: 'Kiambu & Thika', delivery: 350 }),
+		mkOrder('TCF-10485', 1, [[1, 2, 'Charcoal'], [8, 1, 'Cream']], { ago: 6, hour: 10, pay: 'M-Pesa', ps: 'Paid', status: 'Delivered', extra: { returnStatus: 'Requested' } }),
+		mkOrder('TCF-10484', 2, [[4, 2]], { ago: 6, hour: 16, pay: 'Cash on delivery', ps: 'Pending', status: 'Shipped', zone: 'Kiambu & Thika', delivery: 350, tracking: 'RIDER-KBU-09' }),
+		mkOrder('TCF-10483', 0, [[6, 1, 'Matte White'], [2, 2, '250g Jar']], { ago: 10, hour: 11, pay: 'M-Pesa', ps: 'Paid', status: 'Delivered', extra: { returnStatus: 'Requested' } }),
+		mkOrder('TCF-10482', 3, [[3, 1, '42mm']], { ago: 14, hour: 10, pay: 'M-Pesa', ps: 'Partially refunded', status: 'Delivered', zone: 'Mombasa & Coast', delivery: 650, extra: { returnStatus: 'Refunded' } }),
+		mkOrder('TCF-10481', 5, [[5, 2], [7, 1]], { ago: 19, hour: 14, pay: 'M-Pesa', ps: 'Paid', status: 'Delivered' }),
+		mkOrder('TCF-10480', 7, [[10, 2], [8, 2, 'Navy']], { ago: 26, hour: 9, pay: 'M-Pesa', ps: 'Refunded', status: 'Cancelled' }),
+		mkOrder('TCF-10479', 4, [[0, 1, 'Midnight'], [9, 1]], { ago: 38, hour: 15, pay: 'M-Pesa', ps: 'Paid', status: 'Delivered', zone: 'Kisumu / Upcountry', delivery: 550 })
+	];
+	
+	return {
+		version: 5,
+		products: P,
+		customers: C,
+		addresses: [],
+		orders,
+		returnRequests: [
+			{
+				id: 'RET-10003',
+				orderId: 'TCF-10485',
+				customerId: 'CUST-002',
+				items: [{ productId: 'P002', name: 'Minimalist Travel Backpack', variant: 'Charcoal', qty: 1, price: 3499 }],
+				reason: 'Item defective / damaged',
+				note: 'Side zipper snags near the laptop sleeve.',
+				status: 'Requested',
+				createdAt: dayAt(1, 13)
+			},
+			{
+				id: 'RET-10002',
+				orderId: 'TCF-10483',
+				customerId: 'CUST-001',
+				items: [{ productId: 'P003', name: 'Spiced Pine Scented Candle', variant: '250g Jar', qty: 1, price: 1899 }],
+				reason: 'Changed mind',
+				note: 'Unopened in original festive wrap.',
+				status: 'Requested',
+				createdAt: dayAt(2, 16)
+			},
+			{
+				id: 'RET-10001',
+				orderId: 'TCF-10482',
+				customerId: 'CUST-004',
+				items: [{ productId: 'P004', name: 'Smart Watch Series 8', variant: '42mm', qty: 1, price: 2500 }],
+				reason: 'Partial strap credit agreed',
+				note: 'Partial courtesy refund approved for scuffed band.',
+				status: 'Refunded',
+				restocked: false,
+				createdAt: dayAt(11, 10)
+			}
+		],
+		refunds: [
+			{
+				id: 'REF-10003',
+				orderId: 'TCF-10488',
+				customerId: 'CUST-008',
+				amount: 1500,
+				status: 'Pending',
+				reason: 'Late FESTIVE10 promo adjustment',
+				createdAt: dayAt(1, 9)
+			},
+			{
+				id: 'REF-10002',
+				orderId: 'TCF-10482',
+				customerId: 'CUST-004',
+				amount: 2500,
+				status: 'Processed',
+				reason: 'Return RET-10001',
+				returnId: 'RET-10001',
+				ref: 'MPESA-RF8219',
+				paidAt: dayAt(9, 14),
+				createdAt: dayAt(10, 11)
+			},
+			{
+				id: 'REF-10001',
+				orderId: 'TCF-10480',
+				customerId: 'CUST-008',
+				amount: 7400,
+				status: 'Processed',
+				reason: 'Order cancelled',
+				ref: 'MPESA-RF7742',
+				paidAt: dayAt(25, 12),
+				createdAt: dayAt(26, 11)
+			}
+		],
+		supportTickets: [
+			{
+				id: 'TKT-10004',
+				customerId: 'CUST-003',
+				orderId: 'TCF-10484',
+				category: 'Delivery',
+				subject: 'ETA for Ruaka COD delivery · TCF-10484',
+				status: 'Open',
+				messages: [
+					{ sender: 'customer', body: 'Hi team, will the rider arrive before 4 PM today? I have cash ready.', timestamp: dayAt(0, 8) }
+				],
+				createdAt: dayAt(0, 8),
+				updatedAt: dayAt(0, 8)
+			},
+			{
+				id: 'TKT-10003',
+				customerId: 'CUST-002',
+				orderId: 'TCF-10485',
+				category: 'Returns',
+				subject: 'Backpack zip issue · TCF-10485',
+				status: 'Open',
+				messages: [
+					{ sender: 'customer', body: 'I submitted return RET-10003 for one of the backpacks. Can I swap or get an M-Pesa refund?', timestamp: dayAt(1, 14) }
+				],
+				createdAt: dayAt(1, 14),
+				updatedAt: dayAt(1, 14)
+			},
+			{
+				id: 'TKT-10002',
+				customerId: 'CUST-004',
+				orderId: 'TCF-10489',
+				category: 'Delivery',
+				subject: 'Mombasa courier tracking · TCF-10489',
+				status: 'Answered',
+				messages: [
+					{ sender: 'customer', body: 'Could you confirm the G4S waybill number for my Nyali parcel?', timestamp: dayAt(1, 12) },
+					{ sender: 'support', body: 'Hi David! Your parcel left Nairobi today via G4S under waybill G4S-MSA-8841. Expected arrival tomorrow afternoon.', timestamp: dayAt(1, 15) }
+				],
+				createdAt: dayAt(1, 12),
+				updatedAt: dayAt(1, 15)
+			},
+			{
+				id: 'TKT-10001',
+				customerId: 'CUST-001',
+				orderId: 'TCF-10483',
+				category: 'Billing',
+				subject: 'M-Pesa receipt copy · TCF-10483',
+				status: 'Resolved',
+				messages: [
+					{ sender: 'customer', body: 'Please resend my invoice for accounting.', timestamp: dayAt(8, 10) },
+					{ sender: 'support', body: 'Sent to amina.wanjiku@example.com — let us know if you need anything else!', timestamp: dayAt(8, 11) }
+				],
+				createdAt: dayAt(8, 10),
+				updatedAt: dayAt(8, 11)
+			}
+		],
+		coupons: [
+			{ id: 'CPN-1', code: 'FESTIVE10', type: 'percent', value: 10, min: 2000, active: true, uses: 14, limit: 100, expires: '2026-12-31' },
+			{ id: 'CPN-2', code: 'NAIROBI500', type: 'fixed', value: 500, min: 4000, active: true, uses: 6, limit: 50, expires: '2026-12-26' },
+			{ id: 'CPN-3', code: 'VIP20', type: 'percent', value: 20, min: 8000, active: false, uses: 3, limit: 20, expires: '' },
+			{ id: 'CPN-4', code: 'NOVFLASH15', type: 'percent', value: 15, min: 2500, active: true, uses: 28, limit: 30, expires: '2026-11-30' }
+		],
+		zones: [
+			{ id: 'ZON-1', name: 'Nairobi CBD', fee: 200, days: 'Same / next day', active: true },
+			{ id: 'ZON-2', name: 'Kiambu & Thika', fee: 350, days: '1–2 days', active: true },
+			{ id: 'ZON-3', name: 'Mombasa & Coast', fee: 650, days: '2–3 days', active: true },
+			{ id: 'ZON-4', name: 'Kisumu / Upcountry', fee: 550, days: '2–4 days', active: true },
+			{ id: 'ZON-5', name: 'Store Pickup (Westlands)', fee: 0, days: 'Same day', active: true }
+		],
+		campaigns: [
+			{ id: 'CMP-1', name: 'Christmas Frost Gift Edit', discount: 'Up to 35% off festive bundles', link: 'deals', active: true },
+			{ id: 'CMP-2', name: 'Free Nairobi Delivery Week', discount: 'Free shipping over KES 5,000', link: 'bestsellers', active: true },
+			{ id: 'CMP-3', name: 'Early Bird Toy Preview', discount: '15% off Baby & Kids', link: 'categories', active: false }
+		],
+		messages: [
+			{
+				id: 'MSG-201',
+				name: 'Esther Wambui',
+				email: 'esther.wambui@corp.co.ke',
+				message: 'Hi! Do you offer corporate bulk pricing for 40 Organic Kenyan AA Coffee Gift Boxes before Dec 18?',
+				date: dayAt(0, 9)
+			},
+			{
+				id: 'MSG-200',
+				name: 'Peter Njoroge',
+				email: 'pnjoroge@gmail.com',
+				message: 'When will the Pro-Grip Cork Yoga Mat be restocked? Would love to order two for Christmas.',
+				date: dayAt(2, 11)
+			}
+		],
+		newsletter: [
+			'amina.wanjiku@example.com',
+			'brian.otieno@example.com',
+			'faith.njeri@example.com',
+			'david.kamau@example.com',
+			'grace.achieng@example.com',
+			'sam.kipchoge@example.com',
+			'mercy.muthoni@example.com',
+			'esther.wambui@corp.co.ke'
+		],
+		settings: {
+			freeThreshold: 5000,
+			supportEmail: 'hello@thechrismassfrost.co.ke',
+			lowStock: 10,
+			returnWindowDays: 30
+		},
+		auditLog: [
+			{ t: dayAt(0, 10), a: 'Order TCF-10491 → Processing' },
+			{ t: dayAt(0, 9), a: 'New order TCF-10492 confirmed (M-Pesa)' },
+			{ t: dayAt(1, 15), a: 'Replied to TKT-10002' },
+			{ t: dayAt(1, 13), a: 'Return request RET-10003 logged for TCF-10485' },
+			{ t: dayAt(1, 11), a: 'Order TCF-10489 → Shipped (G4S-MSA-8841)' },
+			{ t: dayAt(1, 9), a: 'Refund REF-10003 queued (KES 1,500)' },
+			{ t: dayAt(2, 16), a: 'Return request RET-10002 logged for TCF-10483' },
+			{ t: dayAt(2, 15), a: 'Order TCF-10488 → Delivered' },
+			{ t: dayAt(3, 12), a: 'Order TCF-10487 → Delivered' },
+			{ t: dayAt(5, 10), a: 'Stock for P006 (Pro-Grip Cork Yoga Mat) reached 0' },
+			{ t: dayAt(9, 14), a: 'Refund REF-10002 paid out (MPESA-RF8219)' },
+			{ t: dayAt(12, 9), a: 'Campaign Christmas Frost Gift Edit activated' }
+		]
+	};
+};
+
+/* ==================== Icons ==================== */
+const ICO = {
+	grid: '<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>',
+	bag: '<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>',
+	undo: '<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>',
+	mail: '<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>',
+	box: '<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>',
+	layers: '<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>',
+	users: '<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+	tag: '<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/><path d="M7 7h.01"/></svg>',
+	chart: '<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>',
+	gear: '<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>',
+	clock: '<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+	logout: '<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>',
+	arrowUpRight: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>',
+	search: '<svg class="gsearch-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+	bell: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>',
+	menu: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>',
+	plus: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
+	frost: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93 4.93 19.07"/></svg>'
+};
+
+/* ==================== Derived Metrics & Helpers ==================== */
+const paidish = o => o.paymentStatus === 'Paid' || o.paymentStatus === 'Partially refunded';
+const refunded = o => S.refunds.filter(r => r.orderId === o.id && r.status === 'Processed').reduce((a, r) => a + r.amount, 0);
+const committedRefunds = o => S.refunds.filter(r => r.orderId === o.id && (r.status === 'Processed' || r.status === 'Pending')).reduce((a, r) => a + r.amount, 0);
+const net = o => paidish(o) && o.status !== 'Cancelled' ? Math.max(0, o.total - refunded(o)) : 0;
+const openRet = () => S.returnRequests.filter(r => r.status === 'Requested');
+const openRef = () => S.refunds.filter(r => r.status === 'Pending');
+const openTk = () => S.supportTickets.filter(t => t.status !== 'Resolved');
+const toShip = () => S.orders.filter(o => ['Confirmed', 'Processing', 'Ready for dispatch'].includes(o.status));
+const low = () => S.products.filter(p => p.active && p.stock <= S.settings.lowStock);
+const cust = o => S.customers.find(c => c.id === o.customerId);
+const prodOf = id => S.products.find(p => p.id === id);
+const isExpired = c => {
+	if (!c.expires) return false;
+	const ts = new Date(c.expires + 'T23:59:59').getTime();
+	return Number.isFinite(ts) && ts < Date.now();
+};
+
+const chip = (t, c) => {
+	const cls = c || ({
+		Delivered: 'ok', Paid: 'ok', Active: 'ok', Processed: 'ok', Approved: 'ok', Resolved: 'ok', 'In stock': 'ok',
+		Cancelled: 'bd', Rejected: 'bd', Refunded: 'bd', Archived: 'bd', 'Out of stock': 'bd', Expired: 'bd', Inactive: 'bd',
+		Pending: 'wa', Requested: 'wa', Open: 'wa', 'Low stock': 'wa', 'Partially refunded': 'wa', Paused: 'wa',
+		Shipped: 'in', 'Ready for dispatch': 'in', Answered: 'in', Processing: 'in', Confirmed: 'in'
+	})[t] || '';
+	return `<span class="chip ${cls}">${esc(t)}</span>`;
+};
+
+const fld = (n, l, v = '', t = 'text', x = '') => `<div class="fg"><label for="f_${n}">${l}</label>${
+	t === 'select'
+	? `<select id="f_${n}" name="${n}">${x.map(o => `<option${o == v ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select>`
+	: t === 'area'
+	? `<textarea id="f_${n}" name="${n}" rows="3">${esc(v)}</textarea>`
+	: `<input id="f_${n}" name="${n}" type="${t}" value="${esc(v)}" ${x}>`
+}</div>`;
+const chk = (n, l, on) => `<div class="fg"><label><input type="checkbox" name="${n}"${on ? ' checked' : ''}>${l}</label></div>`;
+const tbl = (cap, heads, rows, empty) => `<div class="tw"><table><caption class="sr">${esc(cap)}</caption><thead><tr>${heads.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.join('') || `<tr><td colspan="${heads.length}" class="mu">${empty || 'Nothing here yet.'}</td></tr>`}</tbody></table></div>`;
+const modal = (title, body, f, id = '', btn = 'Save', cls = 'p') => {
+	$('#dlg').innerHTML = `<h2 id="dt">${title}</h2><form data-f="${f}" data-id="${esc(id)}">${body}<div class="row" style="justify-content:flex-end;margin-top:14px"><button type="button" class="btn" data-a="close">Cancel</button>${btn ? `<button class="btn ${cls}">${btn}</button>` : ''}</div></form>`;
+	$('#dlg').showModal();
+};
+const ask = (msg, f, id, btn = 'Confirm') => modal('Please confirm', `<p style="margin-top:0">${msg}</p>`, f, id, btn, 'd');
+const searchBox = ph => `<input id="q" type="search" aria-label="${esc(ph)}" placeholder="${esc(ph)}" value="${esc(Q)}" style="max-width:300px">`;
+const clearBtn = (label = 'Clear filters') => `<button type="button" id="clear-f" class="btn s" data-a="clearf"${(Q || FL) ? '' : ' hidden'}>${label}</button>`;
+const hd = (t, sub, act = '') => `<div class="hd"><div><h1>${t}</h1><div id="page-sub" class="mu">${sub}</div></div><div class="row">${act}</div></div>`;
+const kpi = (label, val, pill, foot, href, hero = false) => `
+<div class="kpi-card${hero ? ' hero' : ''}">
+<div class="kpi-top">
+<span class="kpi-label">${label}</span>
+${href ? `<a class="kpi-arrow" href="${href}" aria-label="Open ${esc(label)}">${ICO.arrowUpRight}</a>` : ''}
+</div>
+<div class="kpi-val">${val}</div>
+<div class="kpi-foot">${pill ? `<span class="kpi-pill">${pill}</span>` : ''}<span>${foot}</span></div>
+</div>`;
+
+/* ==================== Shared List Filters & Row Renderers ==================== */
+const OH = ['Order', 'Customer', 'Date', 'Total', 'Payment', 'Status'];
+const filteredOrders = () => S.orders.filter(o =>
+(!FL || o.status === FL) &&
+(!Q || (o.id + ' ' + o.customer + ' ' + o.email + ' ' + (o.phone || '') + ' ' + (o.reference || '')).toLowerCase().includes(Q.toLowerCase()))
+).sort((a, b) => b.date - a.date);
+const ordRows = l => l.map(o => `<tr>
+<td><a href="#/orders/${encodeURIComponent(o.id)}"><b>${esc(o.id)}</b></a></td>
+<td>${esc(o.customer)}</td>
+<td>${dt(o.date)}</td>
+<td><b>${money(o.total)}</b></td>
+<td>${chip(o.paymentStatus)}<div class="mu" style="font-size:11.5px;margin-top:3px">${esc(o.payment)}</div></td>
+<td><div class="row" style="gap:6px">${chip(o.status)}${o.returnStatus === 'Requested' ? chip('Return requested', 'wa') : ''}</div></td>
+</tr>`);
+
+const filteredTickets = () => S.supportTickets.filter(t =>
+(!FL || t.status === FL) &&
+(!Q || (t.id + ' ' + t.subject + ' ' + (t.orderId || '') + ' ' + (cust(t)?.name || '')).toLowerCase().includes(Q.toLowerCase()))
+).sort((a, b) => b.updatedAt - a.updatedAt);
+const ticketRows = l => l.map(t => `<tr>
+<td><a href="#/support/${encodeURIComponent(t.id)}"><b>${esc(t.id)}</b></a><br><span class="mu" style="font-size:12px">${esc(t.subject)}</span></td>
+<td>${esc(cust(t)?.name || '—')}</td>
+<td>${esc(t.category)}</td>
+<td>${t.orderId ? `<a href="#/orders/${encodeURIComponent(t.orderId)}">${esc(t.orderId)}</a>` : '—'}</td>
+<td>${chip(t.status)}</td>
+<td>${dt(t.updatedAt)}</td>
+</tr>`);
+
+const filteredProducts = () => S.products.filter(p =>
+(!FL || p.category === FL) &&
+(!Q || (p.name + ' ' + p.sku + ' ' + p.brand).toLowerCase().includes(Q.toLowerCase()))
+);
+const productRows = l => l.map(p => `<tr>
+<td><b>${esc(p.name)}</b>${p.brand ? `<br><span class="mu" style="font-size:12px">${esc(p.brand)}</span>` : ''}</td>
+<td>${esc(p.sku)}</td>
+<td>${esc(p.category)}</td>
+<td><b>${money(p.price)}</b></td>
+<td>${p.stock === 0 ? `<span class="chip bd">0 · Out</span>` : p.stock <= S.settings.lowStock ? `<span class="chip wa">${p.stock} · Low</span>` : p.stock}</td>
+<td>${chip(p.active ? 'Active' : 'Archived')}</td>
+<td><div class="row">
+<button class="btn s" data-a="pedit" data-id="${esc(p.id)}">Edit</button>
+<button class="btn s" data-a="ptog" data-id="${esc(p.id)}">${p.active ? 'Archive' : 'Activate'}</button>
+<button class="btn s" data-a="pdel" data-id="${esc(p.id)}" style="color:var(--red-ink)">Delete</button>
+</div></td>
+</tr>`);
+
+const stockLabel = p => p.stock === 0 ? 'Out of stock' : p.stock <= S.settings.lowStock ? 'Low stock' : 'In stock';
+const filteredInventory = () => S.products.filter(p => {
+	const matchQ = !Q || (p.name + ' ' + p.sku).toLowerCase().includes(Q.toLowerCase());
+	if (!matchQ) return false;
+	if (FL === 'low') return p.active && p.stock <= S.settings.lowStock;
+	if (FL === 'active') return p.active;
+	if (FL === 'archived') return !p.active;
+	return true;
+}).sort((a, b) => a.stock - b.stock);
+const inventoryRows = l => l.map(p => `<tr>
+<td><b>${esc(p.name)}</b></td>
+<td>${esc(p.sku)}</td>
+<td>${chip(p.active ? 'Active' : 'Archived')}</td>
+<td>${chip(stockLabel(p))}</td>
+<td><b>${p.stock}</b></td>
+<td>
+<form class="row" data-f="stock" data-id="${esc(p.id)}" style="flex-wrap:nowrap">
+<input name="q" type="number" min="0" value="${p.stock}" aria-label="New stock for ${esc(p.name)}" style="width:92px">
+<button class="btn s">Save</button>
+</form>
+</td>
+</tr>`);
+
+const custLtv = id => S.orders.filter(o => o.customerId === id).reduce((a, o) => a + net(o), 0);
+const filteredCustomers = () => S.customers.filter(c =>
+!Q || (c.name + ' ' + c.email + ' ' + (c.phone || '')).toLowerCase().includes(Q.toLowerCase())
+).sort((a, b) => custLtv(b.id) - custLtv(a.id));
+const customerRows = l => l.map(c => {
+	const os = S.orders.filter(o => o.customerId === c.id);
+	return `<tr>
+	<td><b>${esc(c.name)}</b></td>
+	<td>${esc(c.email)}</td>
+	<td>${esc(c.phone || '—')}</td>
+	<td>${os.length}</td>
+	<td><b>${money(os.reduce((a, o) => a + net(o), 0))}</b></td>
+	<td><button class="btn s" data-a="cview" data-id="${esc(c.id)}">View</button></td>
+	</tr>`;
+});
+
+const filteredActivity = () => [...S.auditLog]
+.filter(x => !Q || x.a.toLowerCase().includes(Q.toLowerCase()))
+.sort((a, b) => b.t - a.t);
+const activityRows = l => l.map(x => `<tr>
+<td style="white-space:nowrap">${dt(x.t)}</td>
+<td>${esc(x.a)}</td>
+</tr>`);
+
+const pageSubText = (pg, count) => {
+	const f = Boolean(Q || FL);
+	if (pg === 'orders') return f ? `Showing ${count} of ${S.orders.length} orders` : `${S.orders.length} total orders`;
+	if (pg === 'support') return `${openTk().length} open ticket${openTk().length === 1 ? '' : 's'}${f ? ` · Showing ${count} of ${S.supportTickets.length}` : ''}`;
+	if (pg === 'products') return f ? `Showing ${count} of ${S.products.length} items` : `${S.products.length} items in catalogue`;
+	if (pg === 'inventory') return `Low-stock threshold: ${S.settings.lowStock} units · ${low().length} active item${low().length === 1 ? '' : 's'} need attention${f ? ` · Showing ${count} of ${S.products.length}` : ''}`;
+	if (pg === 'customers') return Q ? `Showing ${count} of ${S.customers.length} customer accounts` : `${S.customers.length} customer accounts`;
+	if (pg === 'activity') return `Recent browser-local actions · ${Q ? `Showing ${count} of ${S.auditLog.length}` : `${S.auditLog.length} recorded`} (max 300)`;
+	return '';
+};
+
+/* ==================== Pages ==================== */
+const P = {};
+
+P.overview = () => {
+	const days = [...Array(7)].map((_, i) => {
+		const d = new Date();
+		d.setHours(0, 0, 0, 0);
+		d.setDate(d.getDate() - 6 + i);
+		return d.getTime();
+	});
+	const vals = days.map(a => S.orders.filter(o => o.date >= a && o.date < a + 864e5).reduce((s, o) => s + net(o), 0));
+	const rev7 = vals.reduce((a, x) => a + x, 0);
+	const mx = Math.max(...vals, 1);
+	const peakIdx = vals.reduce((bi, x, i) => x > vals[bi] ? i : bi, 0);
+	
+	const totalOrders = S.orders.length;
+	const delivered = S.orders.filter(o => o.status === 'Delivered').length;
+	const inProg = S.orders.filter(o => ['Confirmed', 'Processing', 'Ready for dispatch', 'Shipped'].includes(o.status)).length;
+	const pctDel = totalOrders ? delivered / totalOrders : 0;
+	const pctProg = totalOrders ? inProg / totalOrders : 0;
+	const offCombined = (ARC_LEN * (1 - Math.min(1, pctDel + pctProg))).toFixed(1);
+	const offDel = (ARC_LEN * (1 - Math.min(1, pctDel))).toFixed(1);
+	
+	const totalNet = S.orders.reduce((a, o) => a + net(o), 0);
+	const paidCount = S.orders.filter(o => paidish(o) && o.status !== 'Cancelled').length;
+	const paid7 = S.orders.filter(o => o.date >= days[0] && paidish(o) && o.status !== 'Cancelled').length;
+	const recent = [...S.orders].sort((a, b) => b.date - a.date).slice(0, 4);
+	
+	const queues = [
+		{ n: openRet().length, title: 'Return requests', sub: 'Awaiting review', href: '#/returns', cls: 'a', tag: 'RT' },
+		{ n: openRef().length, title: 'Pending refunds', sub: 'Awaiting payout', href: '#/returns', cls: 'r', tag: 'RF' },
+		{ n: openTk().length, title: 'Support tickets', sub: 'Open customer threads', href: '#/support', cls: 'b', tag: 'TK' },
+		{ n: low().length, title: 'Low-stock alerts', sub: `At or below ${S.settings.lowStock} units`, href: '#/inventory', cls: 'g', tag: 'SK' }
+	];
+	const avatarTones = ['g', 'b', 'a', 'r'];
+	
+	return hd(
+		'Dashboard',
+		'Track store orders, fulfilment queues, and daily revenue at a glance.',
+		`<button class="btn p" data-a="pedit">${ICO.plus} Add Product</button><button class="btn" data-a="export">Export Backup</button>`
+	) + `
+	<div class="kpi-grid">
+	${kpi('Net Revenue (7d)', money(rev7), `${paid7} paid (7d)`, 'Less completed refunds', '#/reports', true)}
+	${kpi('Total Orders', totalOrders, `${toShip().length} to ship`, 'Active workspace orders', '#/orders')}
+	${kpi('Returns & Refunds', openRet().length + openRef().length, `${openRet().length} open`, `${openRef().length} payout${openRef().length === 1 ? '' : 's'} pending`, '#/returns')}
+	${kpi('Low-Stock Items', low().length, `${S.products.filter(p => p.active).length} active`, `Threshold: ${S.settings.lowStock} units`, '#/inventory')}
+	</div>
+	
+	<div class="bento-mid">
+	<section class="card">
+	<div class="card-hd">
+	<div>
+	<h2>Revenue Analytics</h2>
+	<span class="mu" style="font-size:12px">Last 7 days · paid less refunds</span>
+	</div>
+	<a class="btn s" href="#/reports">Reports</a>
+	</div>
+	<div class="pill-chart" role="img" aria-label="7-day net revenue: ${days.map((d, i) => new Date(d).toLocaleDateString('en-KE', { weekday: 'short' }) + ' ' + money(vals[i])).join(', ')}">
+	${vals.map((x, i) => {
+		const isPeak = x > 0 && i === peakIdx;
+		const h = x > 0 ? Math.max(20, Math.round((x / mx) * 100)) : 8;
+		const cls = x === 0 ? 'empty' : isPeak ? 'peak' : x >= mx * 0.6 ? 'active' : 'mid';
+	const dayChar = new Date(days[i]).toLocaleDateString('en-KE', { weekday: 'short' });
+	return `<div class="pill-col">
+	<div class="pill-bar-wrap">
+	<div class="pill-bar ${cls}" style="height:${h}%;--i:${i}" title="${new Date(days[i]).toLocaleDateString('en-KE', { weekday: 'short', day: 'numeric', month: 'short' })}: ${money(x)}">
+	${x > 0 ? `<span class="pill-tag" style="--i:${i}">${esc(compactMoney(x))}</span>` : ''}
+	</div>
+	</div>
+	<span class="pill-day">${dayChar}</span>
+	</div>`;
+	}).join('')}
+	</div>
+	</section>
+	
+	<section class="card">
+	<div class="card-hd">
+	<h2>Fulfilment Focus</h2>
+	<span class="chip ${toShip().length ? 'wa' : 'ok'}">${toShip().length ? 'Action needed' : 'All clear'}</span>
+	</div>
+	<div class="focus-card-title">${toShip().length ? `${toShip().length} order${toShip().length === 1 ? '' : 's'} awaiting a fulfilment step` : 'Fulfilment is completely up to date'}</div>
+	<p class="focus-card-sub">${toShip().length
+		? 'Review confirmed, processing, and ready-to-dispatch orders to keep deliveries on schedule.'
+		: 'No unshipped orders in the queue right now. Check recent deliveries or stock levels.'}</p>
+		<div style="margin-top:auto">
+		<a class="btn p" href="#/orders" style="width:100%">Review Fulfilment</a>
+		</div>
+		</section>
+		
+		<section class="card">
+		<div class="card-hd">
+		<h2>Attention Queue</h2>
+		<a class="btn s" href="#/activity">Activity</a>
+		</div>
+		<div class="mini-list">
+		${queues.map(q => `
+			<a class="mini-item" href="${q.href}">
+			<div class="mini-left">
+			<span class="mini-ico ${q.cls}">${q.tag}</span>
+			<div class="mini-text">
+			<strong>${q.title}</strong>
+			<span>${q.sub}</span>
+			</div>
+			</div>
+			<span class="chip ${q.n ? (q.cls === 'r' ? 'bd' : 'wa') : 'ok'}">${q.n}</span>
+			</a>`).join('')}
+			</div>
+			</section>
+			</div>
+			
+			<div class="bento-bot">
+			<section class="card">
+			<div class="card-hd">
+			<h2>Recent Orders</h2>
+			<a class="btn s" href="#/orders">All Orders</a>
+			</div>
+			<div class="mini-list">
+			${recent.map((o, idx) => `
+				<a class="mini-item" href="#/orders/${encodeURIComponent(o.id)}">
+				<div class="mini-left">
+				<span class="mini-ico ${avatarTones[idx % 4]}" style="border-radius:50%">${esc(initials(o.customer))}</span>
+				<div class="mini-text">
+				<strong>${esc(o.customer)} · ${esc(o.id)}</strong>
+				<span>${dt(o.date)} · ${money(o.total)} · ${esc(o.paymentStatus)}</span>
+				</div>
+				</div>
+				${chip(o.status)}
+				</a>`).join('') || '<p class="mu">No orders recorded yet.</p>'}
+				</div>
+				</section>
+				
+				<section class="card">
+				<div class="card-hd">
+				<h2>Fulfilment Progress</h2>
+				<span class="mu" style="font-size:12px">${delivered}/${totalOrders} delivered</span>
+				</div>
+				<div class="gauge-wrap">
+				<svg class="gauge-svg" viewBox="0 0 200 124" role="img" aria-label="${Math.round(pctDel * 100)}% of orders delivered">
+				<defs>
+				<pattern id="gHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+				<line x1="0" y1="0" x2="0" y2="8" stroke="#c8d3cd" stroke-width="3.5" />
+				</pattern>
+				</defs>
+				<path d="M 20 105 A 80 80 0 0 1 180 105" fill="none" stroke="#eef2f0" stroke-width="22" stroke-linecap="round"/>
+				<path d="M 20 105 A 80 80 0 0 1 180 105" fill="none" stroke="url(#gHatch)" stroke-width="22" stroke-linecap="round"/>
+				${pctProg > 0 ? `<path class="gauge-arc" d="M 20 105 A 80 80 0 0 1 180 105" fill="none" stroke="#145338" stroke-width="22" stroke-linecap="round" style="--target-offset:${offCombined}"/>` : ''}
+				${pctDel > 0 ? `<path class="gauge-arc" d="M 20 105 A 80 80 0 0 1 180 105" fill="none" stroke="#228458" stroke-width="22" stroke-linecap="round" style="--target-offset:${offDel}"/>` : ''}
+				<text x="100" y="92" text-anchor="middle" font-size="30" font-weight="700" fill="#111815">${Math.round(pctDel * 100)}%</text>
+				<text x="100" y="112" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5d6b64">Orders Delivered</text>
+				</svg>
+				<div class="gauge-legend">
+				<span><i class="dot" style="background:#228458"></i>Delivered (${delivered})</span>
+				<span><i class="dot" style="background:#145338"></i>In Progress (${inProg})</span>
+				<span><i class="dot hatch"></i>Cancelled (${Math.max(0, totalOrders - delivered - inProg)})</span>
+				</div>
+				</div>
+				</section>
+				
+				<section class="card pulse-card">
+				<svg class="pulse-waves" viewBox="0 0 320 220" preserveAspectRatio="none" aria-hidden="true">
+				<path d="M-20 180 C60 110, 140 230, 240 130 C280 90, 310 105, 340 80" fill="none" stroke="#5ed49a" stroke-width="2"/>
+				<path d="M-20 150 C70 80, 160 200, 260 95 C295 60, 315 70, 340 50" fill="none" stroke="#5ed49a" stroke-width="1.5"/>
+				<path d="M-20 205 C80 140, 150 245, 255 160 C295 125, 315 135, 340 115" fill="none" stroke="#5ed49a" stroke-width="1.5"/>
+				</svg>
+				<div class="pulse-body">
+				<div class="card-hd" style="margin-bottom:0">
+				<h2 style="color:#fff">Store Pulse</h2>
+				<span class="kpi-pill" style="background:rgba(255,255,255,0.16);color:#d6f7e4">All-time net</span>
+				</div>
+				<div>
+				<div class="pulse-val">${money(totalNet)}</div>
+				<div class="pulse-sub">${paidCount} of ${totalOrders} orders paid · ${S.customers.length} customers</div>
+				</div>
+				<div class="pulse-actions">
+				<a class="btn s" href="#/reports" style="background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(255,255,255,0.24)">View Reports</a>
+				<a class="btn s" href="#/settings" style="background:rgba(255,255,255,0.08);color:#d6f7e4;border-color:rgba(255,255,255,0.18)">Settings</a>
+				</div>
+				</div>
+				</section>
+				</div>`;
+};
+
+P.orders = id => {
+	if (id) return orderPage(id);
+	const l = filteredOrders();
+	return hd('Orders', pageSubText('orders', l.length), `<button class="btn" data-a="csv">Export CSV</button>`) + `
+	<div class="card">
+	<div class="toolbar">
+	${searchBox('Search order, customer, email, phone or ref')}
+	<select id="fl" aria-label="Filter by status" style="max-width:220px">
+	<option value="">All statuses</option>
+	${[...FLOW, 'Cancelled'].map(s => `<option${FL === s ? ' selected' : ''}>${esc(s)}</option>`).join('')}
+	</select>
+	${clearBtn('Clear filters')}
+	</div>
+	<div id="list-wrap">${tbl('Orders', OH, ordRows(l), 'No orders match your search.')}</div>
+	</div>`;
+};
+
+const orderPage = id => {
+	const o = S.orders.find(x => x.id === id);
+	if (!o) return hd('Order not found', 'This order ID does not exist in the workspace.') + `<a class="btn" href="#/orders">← Back to orders</a>`;
+	const i = FLOW.indexOf(o.status);
+	const nx = i >= 0 ? FLOW[i + 1] : null;
+	const c = cust(o);
+	const rr = S.returnRequests.filter(r => r.orderId === o.id);
+	const rf = S.refunds.filter(r => r.orderId === o.id);
+	const canMarkPaid = o.paymentStatus === 'Pending' && o.status !== 'Cancelled';
+	
+	return `<p class="noprint" style="margin:0 0 12px"><a href="#/orders">← Back to orders</a></p>` +
+	hd(`Order ${esc(o.id)}`, `${dt(o.date)} · ${esc(o.payment)}${o.reference ? ' · Ref ' + esc(o.reference) : ''}`, `${chip(o.status)} ${chip(o.paymentStatus)}`) +
+	`<div class="row noprint" style="margin-bottom:18px">
+	${nx ? `<button class="btn p" data-a="adv" data-id="${esc(o.id)}">Mark as ${esc(nx)}</button>` : ''}
+	${canMarkPaid ? `<button class="btn p" data-a="markpaid" data-id="${esc(o.id)}">Mark as Paid</button>` : ''}
+	${i >= 0 && i < 3 ? `<button class="btn" data-a="cancel" data-id="${esc(o.id)}">Cancel order</button>` : ''}
+	<button class="btn" data-a="note" data-id="${esc(o.id)}">Add note</button>
+	<button class="btn" data-a="print">Print packing slip</button>
+	</div>
+	<div class="g2">
+	<div>
+	<div class="card">
+	<div class="card-hd"><h2>Items</h2><span class="mu">${o.items.reduce((a, x) => a + x.qty, 0)} unit(s)</span></div>
+	${tbl('Order items', ['Item', 'Qty', 'Price'], o.items.map(x => `<tr>
+		<td><b>${esc(x.name)}</b>${x.variant && x.variant !== 'Standard' ? ` <span class="mu">(${esc(x.variant)})</span>` : ''}</td>
+		<td>${x.qty}</td>
+		<td>${money(x.price * x.qty)}</td>
+		</tr>`))}
+		<p style="margin:14px 0 0;font-size:13.5px">
+		Subtotal ${money(o.subtotal)}${o.discount ? ` · Discount −${money(o.discount)}` : ''} · Delivery ${o.delivery ? money(o.delivery) : 'Free'} · <b>Total ${money(o.total)}</b>${refunded(o) ? ` · <span style="color:var(--red-ink)">Refunded ${money(refunded(o))}</span>` : ''}
+		</p>
+		</div>
+		<div class="card">
+		<div class="card-hd"><h2>History &amp; Notes</h2></div>
+		${(o.timeline || []).slice().reverse().map(t => `<p style="margin:6px 0"><span class="mu">${dt(t.t)}</span> — ${esc(t.a)}</p>`).join('') || '<p class="mu">No activity recorded yet.</p>'}
+		</div>
+		</div>
+		<div>
+		<div class="card">
+		<div class="card-hd">
+		<h2>Customer</h2>
+		${c ? `<button class="btn s noprint" data-a="cview" data-id="${esc(c.id)}">Profile</button>` : ''}
+		</div>
+		<p style="margin:0 0 10px"><b>${esc(o.customer)}</b><br>${esc(o.email)}<br>${esc(o.phone || '—')}</p>
+		<p class="mu" style="margin:0">${esc(o.address || o.zone)}${o.shippingAddressSnapshot?.instructions ? '<br>Note: ' + esc(o.shippingAddressSnapshot.instructions) : ''}</p>
+		${o.tracking ? `<p style="margin:12px 0 0"><b>Tracking:</b> ${esc(o.tracking)}</p>` : ''}
+		</div>
+		${rr.length ? `<div class="card"><div class="card-hd"><h2>Returns</h2><a class="btn s" href="#/returns">Queue</a></div>${rr.map(r => `<p style="margin:6px 0">${esc(r.id)} ${chip(r.status)} — ${esc(r.reason)}</p>`).join('')}</div>` : ''}
+		${rf.length ? `<div class="card"><div class="card-hd"><h2>Refunds</h2></div>${rf.map(r => `<p style="margin:6px 0">${esc(r.id)} · <b>${money(r.amount)}</b> ${chip(r.status)}${r.ref ? ` <span class="mu">(${esc(r.ref)})</span>` : ''}</p>`).join('')}</div>` : ''}
+		</div>
+		</div>`;
+};
+
+P.returns = () => {
+	const retSorted = [...S.returnRequests].sort((a, b) => b.createdAt - a.createdAt);
+	const refSorted = [...S.refunds].sort((a, b) => b.createdAt - a.createdAt);
+	const pendingPayout = openRef().reduce((a, r) => a + r.amount, 0);
+	const ordCust = id => S.orders.find(o => o.id === id)?.customer || '';
+	return hd('Returns & Refunds', 'Review customer return requests and record refund payouts') + `
+	<div class="card">
+	<div class="card-hd"><h2>Return Requests</h2><span class="chip ${openRet().length ? 'wa' : 'ok'}">${openRet().length} pending</span></div>
+	${tbl('Return requests', ['Request', 'Order', 'Items', 'Reason', 'Status', 'Action'], retSorted.map(r => `<tr>
+		<td><b>${esc(r.id)}</b><br><span class="mu">${dt(r.createdAt)}</span></td>
+		<td><a href="#/orders/${encodeURIComponent(r.orderId)}">${esc(r.orderId)}</a>${ordCust(r.orderId) ? `<br><span class="mu">${esc(ordCust(r.orderId))}</span>` : ''}</td>
+		<td>${(r.items || []).map(x => `${esc(x.name)} ×${x.qty}`).join('<br>')}</td>
+		<td>${esc(r.reason)}${r.note ? `<br><span class="mu">${esc(r.note)}</span>` : ''}</td>
+		<td>${chip(r.status)}</td>
+		<td>${r.status === 'Requested' ? `<button class="btn s p" data-a="review" data-id="${esc(r.id)}">Review</button>` : '<span class="mu">—</span>'}</td>
+		</tr>`), 'No return requests yet.')}
+		</div>
+		<div class="card">
+		<div class="card-hd"><h2>Refund Ledger</h2><span class="chip ${openRef().length ? 'wa' : 'ok'}">${openRef().length} awaiting payout${pendingPayout ? ` · ${money(pendingPayout)}` : ''}</span></div>
+		${tbl('Refunds', ['Refund', 'Order', 'Amount', 'Reason', 'Status', 'Action'], refSorted.map(r => `<tr>
+			<td><b>${esc(r.id)}</b><br><span class="mu">${dt(r.createdAt)}</span></td>
+			<td><a href="#/orders/${encodeURIComponent(r.orderId)}">${esc(r.orderId)}</a>${ordCust(r.orderId) ? `<br><span class="mu">${esc(ordCust(r.orderId))}</span>` : ''}</td>
+			<td><b>${money(r.amount)}</b></td>
+			<td>${esc(r.reason)}${r.ref ? `<br><span class="mu">Ref ${esc(r.ref)}</span>` : ''}</td>
+			<td>${chip(r.status)}</td>
+			<td>${r.status === 'Pending' ? `<button class="btn s p" data-a="payref" data-id="${esc(r.id)}">Mark paid out</button>` : '<span class="mu">—</span>'}</td>
+			</tr>`), 'No refunds logged yet.')}
+			</div>`;
+};
+
+P.support = id => {
+	if (id) {
+		const t = S.supportTickets.find(x => x.id === id);
+		if (!t) return hd('Ticket not found', '') + `<a class="btn" href="#/support">← Back to inbox</a>`;
+		return `<p style="margin:0 0 12px"><a href="#/support">← Back to inbox</a></p>` +
+		hd(`${esc(t.id)} · ${esc(t.subject)}`, `Opened ${dt(t.createdAt)}${t.orderId ? ` · Order ${esc(t.orderId)}` : ''}`, chip(t.status)) +
+		`<div class="card">
+		${t.orderId ? `<p style="margin:0 0 12px"><a href="#/orders/${encodeURIComponent(t.orderId)}">View linked order ${esc(t.orderId)} →</a></p>` : ''}
+		${(t.messages || []).map(m => `<div class="msg ${m.sender === 'support' ? 'support' : ''}">
+		<b>${m.sender === 'customer' ? esc(cust(t)?.name || 'Customer') : 'Support'}</b>
+		<span class="mu" style="font-size:12px;margin-left:6px">${dt(m.timestamp)}</span>
+		<div style="margin-top:4px">${esc(m.body)}</div>
+		</div>`).join('')}
+		</div>
+		<form class="card" data-f="reply" data-id="${esc(t.id)}">
+		${fld('body', 'Reply to customer', '', 'area', 'required')}
+		<div class="row">
+		<button class="btn p">Send reply</button>
+		<button type="button" class="btn" data-a="resolve" data-id="${esc(t.id)}">${t.status === 'Resolved' ? 'Reopen ticket' : 'Mark resolved'}</button>
+		</div>
+		</form>`;
+	}
+	const l = filteredTickets();
+	const ids = S.supportTickets.map(t => t.id);
+	const contactMsgs = S.messages.filter(m => !ids.includes(m.id)).sort((a, b) => b.date - a.date);
+	return hd('Support Inbox', pageSubText('support', l.length)) + `
+	<div class="card">
+	<div class="toolbar">
+	${searchBox('Search ticket, subject, customer or order')}
+	<select id="fl" aria-label="Filter tickets" style="max-width:200px">
+	<option value="">All tickets</option>
+	${['Open', 'Answered', 'Resolved'].map(s => `<option${FL === s ? ' selected' : ''}>${s}</option>`).join('')}
+	</select>
+	${clearBtn('Clear filters')}
+	</div>
+	<div id="list-wrap">${tbl('Support tickets', ['Ticket', 'Customer', 'Category', 'Order', 'Status', 'Updated'], ticketRows(l), 'No tickets match.')}</div>
+	</div>
+	<div class="card">
+	<div class="card-hd"><h2>Contact-Form Messages</h2><span class="mu">${contactMsgs.length}</span></div>
+	${contactMsgs.map(m => `<div class="msg">
+		<b>${esc(m.name)}</b> <span class="mu">${esc(m.email)} · ${dt(m.date)}</span>
+		<p style="margin:6px 0 10px">${esc(m.message)}</p>
+		<button class="btn s" data-a="delmsg" data-id="${esc(m.id)}">Dismiss</button>
+		</div>`).join('') || '<p class="mu" style="margin:0">No contact messages.</p>'}
+		</div>`;
+};
+
+P.products = () => {
+	const l = filteredProducts();
+	return hd('Products', pageSubText('products', l.length), `<button class="btn p" data-a="pedit">${ICO.plus} Add Product</button>`) + `
+	<div class="card">
+	<div class="toolbar">
+	${searchBox('Search name, SKU or brand')}
+	<select id="fl" aria-label="Filter by category" style="max-width:220px">
+	<option value="">All categories</option>
+	${CATS.map(c => `<option${FL === c ? ' selected' : ''}>${esc(c)}</option>`).join('')}
+	</select>
+	${clearBtn('Clear filters')}
+	</div>
+	<div id="list-wrap">${tbl('Products', ['Product', 'SKU', 'Category', 'Price', 'Stock', 'Status', 'Actions'], productRows(l), 'No products match.')}</div>
+	</div>`;
+};
+
+P.inventory = () => {
+	const l = filteredInventory();
+	return hd('Inventory', pageSubText('inventory', l.length), `<a class="btn" href="#/settings">Threshold Settings</a>`) + `
+	<div class="card">
+	<div class="toolbar">
+	${searchBox('Search product or SKU')}
+	<select id="fl" aria-label="Filter inventory" style="max-width:220px">
+	<option value="">All products</option>
+	<option value="low"${FL === 'low' ? ' selected' : ''}>Active low / out of stock</option>
+	<option value="active"${FL === 'active' ? ' selected' : ''}>Active only</option>
+	<option value="archived"${FL === 'archived' ? ' selected' : ''}>Archived only</option>
+	</select>
+	${clearBtn('Clear filters')}
+	</div>
+	<div id="list-wrap">${tbl('Inventory', ['Product', 'SKU', 'Catalogue', 'Stock Status', 'Available', 'Set Quantity'], inventoryRows(l), 'No matching inventory items.')}</div>
+	</div>`;
+};
+
+P.customers = () => {
+	const l = filteredCustomers();
+	return hd('Customers', pageSubText('customers', l.length), `<button class="btn" data-a="nlcsv">Export Newsletter CSV</button>`) + `
+	<div class="card">
+	<div class="toolbar">
+	${searchBox('Search name, email or phone')}
+	${clearBtn('Clear search')}
+	</div>
+	<div id="list-wrap">${tbl('Customers', ['Customer', 'Email', 'Phone', 'Orders', 'Paid Lifetime Value', 'Action'], customerRows(l), 'No customers found.')}</div>
+	</div>
+	<div class="card">
+	<div class="card-hd"><h2>Newsletter Subscribers</h2><span class="chip ok">${S.newsletter.length}</span></div>
+	<div class="row" style="gap:6px">${S.newsletter.map(e => `<span class="chip">${esc(e)}</span>`).join('') || '<p class="mu" style="margin:0">No subscribers yet.</p>'}</div>
+	</div>`;
+};
+
+P.promotions = () => hd('Promotions', 'Manage discount codes and storefront campaigns', `<button class="btn p" data-a="cpedit">${ICO.plus} Create Coupon</button>`) + `
+<div class="card">
+<div class="card-hd"><h2>Discount Codes</h2><span class="chip ok">${S.coupons.filter(c => c.active && !isExpired(c)).length} active</span></div>
+${tbl('Coupons', ['Code', 'Offer', 'Minimum', 'Used', 'Expires', 'Status', 'Actions'], S.coupons.map(c => {
+	const exp = isExpired(c);
+	const stLabel = exp ? 'Expired' : (c.active ? 'Active' : 'Paused');
+	return `<tr>
+	<td><b>${esc(c.code)}</b></td>
+	<td>${c.type === 'percent' ? c.value + '%' : money(c.value)}</td>
+	<td>${money(c.min)}</td>
+	<td>${c.uses || 0}${c.limit ? ' / ' + c.limit : ''}</td>
+	<td>${esc(c.expires || '—')}</td>
+	<td>${chip(stLabel)}</td>
+	<td><div class="row">
+	<button class="btn s" data-a="cpedit" data-id="${esc(c.id)}">Edit</button>
+	${!exp ? `<button class="btn s" data-a="cptog" data-id="${esc(c.id)}">${c.active ? 'Pause' : 'Activate'}</button>` : ''}
+	<button class="btn s" data-a="cpdel" data-id="${esc(c.id)}" style="color:var(--red-ink)">Delete</button>
+	</div></td>
+	</tr>`;
+}), 'No coupons yet.')}
+</div>
+<div class="card">
+<div class="card-hd"><h2>Campaigns</h2><div class="row"><span class="chip ok">${S.campaigns.filter(c => c.active).length} active</span><button class="btn s" data-a="cgedit">${ICO.plus} Add Campaign</button></div></div>
+${tbl('Campaigns', ['Name', 'Offer', 'Destination', 'Status', 'Actions'], S.campaigns.map(c => `<tr>
+	<td><b>${esc(c.name)}</b></td>
+	<td>${esc(c.discount)}</td>
+	<td><span class="mu">${esc(c.link || 'deals')}</span></td>
+	<td>${chip(c.active ? 'Active' : 'Paused')}</td>
+	<td><div class="row">
+	<button class="btn s" data-a="cgedit" data-id="${esc(c.id)}">Edit</button>
+	<button class="btn s" data-a="cgtog" data-id="${esc(c.id)}">${c.active ? 'Pause' : 'Activate'}</button>
+	<button class="btn s" data-a="cgdel" data-id="${esc(c.id)}" style="color:var(--red-ink)">Delete</button>
+	</div></td>
+	</tr>`), 'No campaigns yet.')}
+	</div>`;
+	
+	const reportOrders = () => {
+		const from = Date.now() - RANGE * 864e5;
+		return S.orders.filter(o => o.date >= from && o.status !== 'Cancelled');
+	};
+	
+	P.reports = () => {
+		const os = reportOrders();
+		const rev = os.reduce((a, o) => a + net(o), 0);
+		const paid = os.filter(paidish);
+		const units = os.reduce((a, o) => a + o.items.reduce((b, x) => b + x.qty, 0), 0);
+		const cat = {}, top = {};
+		os.forEach(o => o.items.forEach(x => {
+			const p = prodOf(x.productId);
+			const catKey = p ? p.category : 'Other';
+		const topKey = x.productId || x.name;
+		cat[catKey] = (cat[catKey] || 0) + x.price * x.qty;
+		if (!top[topKey]) top[topKey] = { name: p ? p.name : x.name, qty: 0, gross: 0 };
+		top[topKey].qty += x.qty;
+		top[topKey].gross += x.price * x.qty;
+		}));
+		const mx = Math.max(1, ...Object.values(cat));
+		const catTotal = Object.values(cat).reduce((a, v) => a + v, 0) || 1;
+		
+		return hd(
+			'Reports',
+			'Paid order value less completed refunds · cancelled orders excluded',
+			`<select id="rg" aria-label="Date range" style="width:auto;min-width:140px">
+			<option value="7"${RANGE == 7 ? ' selected' : ''}>Last 7 days</option>
+			<option value="30"${RANGE == 30 ? ' selected' : ''}>Last 30 days</option>
+			<option value="90"${RANGE == 90 ? ' selected' : ''}>Last 90 days</option>
+			</select>
+			<button class="btn p" data-a="rcsv">Export Period CSV</button>`
+		) + `
+		<div class="kpi-grid">
+		${kpi(`Net Revenue (${RANGE}d)`, money(rev), `${paid.length} paid`, 'Less completed refunds', '', true)}
+		${kpi('Non-Cancelled Orders', os.length, `${RANGE}d`, 'Orders in period')}
+		${kpi('Average Paid Order', money(paid.length ? rev / paid.length : 0), 'AOV', 'Across paid orders')}
+		${kpi('Units Ordered', units, 'Qty', 'Total items sold')}
+		</div>
+		<div class="g2">
+		<div class="card">
+		<div class="card-hd"><h2>Order Value by Category</h2><span class="mu" style="font-size:12px">Gross pre-discount · includes unpaid</span></div>
+		${Object.entries(cat).sort((a, b) => b[1] - a[1]).map(([k, v], idx) => `
+			<div style="margin-bottom:14px">
+			<div style="display:flex;justify-content:space-between;margin-bottom:5px;font-size:13.5px">
+			<span>${esc(k)}</span><b>${money(v)} <span class="mu" style="font-weight:400">(${Math.round(v / catTotal * 100)}%)</span></b>
+			</div>
+			<div class="meter"><span style="width:${(v / mx * 100).toFixed(1)}%;--i:${idx}"></span></div>
+			</div>`).join('') || '<p class="mu">No orders in this period.</p>'}
+			</div>
+			<div class="card">
+			<div class="card-hd"><h2>Most Ordered Products</h2><span class="mu" style="font-size:12px">Top 5 · gross pre-discount</span></div>
+			${tbl('Top products', ['Product', 'Units Ordered', 'Gross Ordered'], Object.values(top).sort((a, b) => b.qty - a.qty).slice(0, 5).map(x => `<tr><td><b>${esc(x.name)}</b></td><td>${x.qty}</td><td><b>${money(x.gross)}</b></td></tr>`), 'No products ordered in this period.')}
+			</div>
+			</div>`;
+	};
+	
+	P.settings = () => {
+		const s = S.settings;
+		const usingDefault = !getPassCfg();
+		return hd('Settings', 'Store rules, delivery zones, security and local backup controls') + `
+		<form class="card" data-f="settings">
+		<div class="card-hd"><h2>Store Rules</h2></div>
+		<div class="two">
+		${fld('freeThreshold', 'Free delivery threshold (KES)', s.freeThreshold, 'number', 'min="0"')}
+		${fld('lowStock', 'Low-stock threshold (units)', s.lowStock, 'number', 'min="0"')}
+		${fld('returnWindowDays', 'Return window (days)', s.returnWindowDays, 'number', 'min="0"')}
+		${fld('supportEmail', 'Support email (optional)', s.supportEmail, 'email')}
+		</div>
+		<button class="btn p">Save Settings</button>
+		</form>
+		
+		<div class="card">
+		<div class="card-hd"><h2>Delivery Zones</h2><div class="row"><span class="chip ok">${S.zones.filter(z => z.active).length} active</span><button class="btn s" data-a="zedit">${ICO.plus} Add Zone</button></div></div>
+		${tbl('Delivery zones', ['Zone', 'Fee', 'Estimate', 'Status', 'Actions'], S.zones.map(z => `<tr>
+			<td><b>${esc(z.name)}</b></td>
+			<td>${z.fee ? money(z.fee) : 'Free'}</td>
+			<td>${esc(z.days)}</td>
+			<td>${chip(z.active ? 'Active' : 'Inactive')}</td>
+			<td><div class="row">
+			<button class="btn s" data-a="zedit" data-id="${esc(z.id)}">Edit</button>
+			<button class="btn s" data-a="zdel" data-id="${esc(z.id)}" style="color:var(--red-ink)">Delete</button>
+			</div></td>
+			</tr>`))}
+			</div>
+			
+			<form class="card" data-f="pass">
+			<div class="card-hd"><h2>Admin Passcode</h2>${usingDefault ? '<span class="chip wa">Using default demo passcode</span>' : '<span class="chip ok">Custom passcode set</span>'}</div>
+			<p class="mu" style="margin-top:0">Browser-side demo lock only. Passcode and records stay in this browser; production deployments should use server-side authentication.${usingDefault ? ` Current default passcode: <b>${DEFAULT_PASS}</b>.` : ''}</p>
+			<div class="two">
+			${fld('cur', 'Current passcode', '', 'password', 'required autocomplete="current-password"')}
+			<div></div>
+			${fld('pw', 'New passcode (min 8 non-space characters)', '', 'password', 'minlength="8" autocomplete="new-password" required')}
+			${fld('pw2', 'Confirm new passcode', '', 'password', 'minlength="8" autocomplete="new-password" required')}
+			</div>
+			<button class="btn">Update Passcode</button>
+			</form>
+			
+			<div class="card">
+			<div class="card-hd"><h2>Workspace Data</h2></div>
+			<p class="mu" style="margin-top:0">Importing a JSON backup replaces current browser data. Resetting restores the default seeded workspace.</p>
+			<div class="row">
+			<button class="btn" data-a="export">Export Backup (JSON)</button>
+			<span class="file-btn">
+			<label class="btn" for="imp">Import Backup</label>
+			<input id="imp" type="file" accept="application/json" class="sr">
+			</span>
+			<button class="btn d" data-a="reset">Reset All Data</button>
+			</div>
+			</div>`;
+	};
+	
+	P.activity = () => {
+		const l = filteredActivity();
+		return hd('Activity Log', pageSubText('activity', l.length)) + `
+		<div class="card">
+		<div class="toolbar">
+		${searchBox('Search activity log')}
+		${clearBtn('Clear search')}
+		</div>
+		<div id="list-wrap">${tbl('Activity log', ['Timestamp', 'Action'], activityRows(l), 'No activity recorded yet.')}</div>
+		</div>`;
+	};
+	
+	/* ==================== Navigation & Persistent Shell ==================== */
+	const NAV = [
+		['overview', 'Dashboard', 'grid'],
+['orders', 'Orders', 'bag', () => toShip().length],
+['returns', 'Returns & Refunds', 'undo', () => openRet().length + openRef().length],
+['support', 'Support', 'mail', () => openTk().length],
+['products', 'Products', 'box'],
+['inventory', 'Inventory', 'layers', () => low().length],
+['customers', 'Customers', 'users'],
+['promotions', 'Promotions', 'tag'],
+['reports', 'Reports', 'chart'],
+['settings', 'Settings', 'gear'],
+['activity', 'Activity', 'clock']
+	];
+	const NAV_GROUPS = {
+		overview: 'MENU',
+		products: 'CATALOGUE',
+		customers: 'GROWTH',
+		settings: 'GENERAL'
+	};
+	
+	const route = () => {
+		const [p, ...r] = (location.hash.slice(2) || 'overview').split('/');
+		return [P[p] ? p : 'overview', decodeURIComponent(r.join('/'))];
+	};
+	
+	const buildShell = () => {
+		$('#app').innerHTML = `
+		<div class="shell">
+		<aside id="sb" aria-label="Admin navigation">
+		<a class="brand" href="#/overview">
+		<span class="brand-mark">${ICO.frost}</span>
+		<span>
+		<span class="brand-name">TheChrismassFrost</span>
+		<span class="brand-sub">Store Admin</span>
+		</span>
+		</a>
+		<nav aria-label="Sections">
+		${NAV.map(n => {
+			const g = NAV_GROUPS[n[0]];
+			return `${g ? `<span class="nav-group">${g}</span>` : ''}
+			<a class="nav-item" href="#/${n[0]}" data-nav="${n[0]}">
+			${ICO[n[2]]}
+			<span class="nav-label">${n[1]}</span>
+			<span class="nav-badge" data-badge="${n[0]}" hidden></span>
+			</a>`;
+		}).join('')}
+		<button class="nav-item" data-a="out">${ICO.logout}<span class="nav-label">Logout</span></button>
+		</nav>
+		<div class="aside-promo">
+		<p class="aside-promo-title">Local Demo Workspace</p>
+		<p class="aside-promo-sub">Data is saved only in this browser. Back up regularly.</p>
+		<button class="btn" data-a="export">Export Backup</button>
+		</div>
+		</aside>
+		
+		<div class="workspace">
+		<header class="topbar">
+		<div class="topbar-left">
+		<button class="icon-btn" id="mb" data-a="menu" aria-label="Open menu" aria-expanded="false">${ICO.menu}</button>
+		<div class="gsearch-wrap">
+		${ICO.search}
+		<input id="gsearch" type="search" autocomplete="off" placeholder="Search orders, products, customers..." aria-label="Quick search across workspace" aria-autocomplete="list" aria-controls="gsearch-drop">
+		<span class="kbd" aria-hidden="true">⌘K</span>
+		<div id="gsearch-drop" class="gsearch-drop" role="listbox" aria-label="Search results"></div>
+		</div>
+		</div>
+		<div class="topbar-right">
+		<a class="icon-btn" href="#/support" aria-label="Support inbox" title="Support inbox">
+		${ICO.mail.replace('class="nav-ico"', 'width="18" height="18"')}
+		<span class="icon-dot" id="dot-tk" hidden></span>
+		</a>
+		<a class="icon-btn" href="#/returns" aria-label="Returns and refunds" title="Returns and refunds">
+		${ICO.bell}
+		<span class="icon-dot" id="dot-rt" hidden></span>
+		</a>
+		<a class="profile-chip" href="#/settings">
+		<span class="avatar" aria-hidden="true">TF</span>
+		<span class="profile-meta">
+		<strong>Store Admin</strong>
+		<span id="profile-email"></span>
+		</span>
+		</a>
+		</div>
+		</header>
+		<main id="m" tabindex="-1"></main>
+		</div>
+		</div>`;
+		shellMounted = true;
+	};
+	
+	const syncShellChrome = pg => {
+		document.querySelectorAll('a[data-nav]').forEach(a => {
+			if (a.dataset.nav === pg) a.setAttribute('aria-current', 'page');
+			else a.removeAttribute('aria-current');
+		});
+			NAV.forEach(n => {
+				if (!n[3]) return;
+				const el = document.querySelector(`[data-badge="${n[0]}"]`);
+				if (!el) return;
+				const c = n[3]();
+				if (c > 0) {
+					el.textContent = c > 99 ? '99+' : String(c);
+					el.setAttribute('aria-label', `${c} need attention`);
+					el.hidden = false;
+				} else {
+					el.hidden = true;
+				}
+			});
+			const dtk = $('#dot-tk');
+			const drt = $('#dot-rt');
+			if (dtk) dtk.hidden = openTk().length === 0;
+			if (drt) drt.hidden = (openRet().length + openRef().length) === 0;
+			const pe = $('#profile-email');
+		if (pe) pe.textContent = S.settings.supportEmail || 'Local Workspace';
+	};
+		
+		function render() {
+			if (!S) {
+				shellMounted = false;
+				lastPageKey = '';
+				$('#app').innerHTML = `
+				<div class="auth-wrap">
+				<div class="card auth-card">
+				<div class="brand">
+				<span class="brand-mark">${ICO.frost}</span>
+				<span>
+				<span class="brand-name">TheChrismassFrost</span>
+				<span class="brand-sub">Store Operations Admin</span>
+				</span>
+				</div>
+				<h1>Welcome back</h1>
+				<p class="mu" style="margin:0 0 16px">This workspace stores sample or imported records locally in your browser without connecting to a live storefront.</p>
+				<p class="demo-hint">Default demo passcode after signing out: <b>${DEFAULT_PASS}</b> (customizable in Settings).</p>
+				<div class="row">
+				<button class="btn p" data-a="sample" style="flex:1">Load Sample Data</button>
+				<span class="file-btn">
+				<label class="btn" for="imp">Import Backup</label>
+				<input id="imp" type="file" accept="application/json" class="sr">
+				</span>
+				</div>
+				</div>
+				</div>`;
+				return;
+			}
+			
+			if (!authed()) {
+				shellMounted = false;
+				lastPageKey = '';
+				const usingDefault = !getPassCfg();
+				$('#app').innerHTML = `
+				<div class="auth-wrap">
+				<form class="card auth-card" data-f="login">
+				<div class="brand">
+				<span class="brand-mark">${ICO.frost}</span>
+				<span>
+				<span class="brand-name">TheChrismassFrost</span>
+				<span class="brand-sub">Store Operations Admin</span>
+				</span>
+				</div>
+				<h1>Admin Sign In</h1>
+				<p class="mu" style="margin:0 0 14px">Enter your workspace passcode to continue.</p>
+				${usingDefault ? `<p class="demo-hint">Default demo passcode: <b>${DEFAULT_PASS}</b></p>` : ''}
+				${fld('code', 'Passcode', '', 'password', 'required autocomplete="current-password"')}
+				<button class="btn p" style="width:100%;margin-top:4px">Sign In</button>
+				<p id="lerr" role="alert" style="color:var(--red-ink);font-weight:600;margin:10px 0 0;min-height:20px"></p>
+				<p class="mu" style="font-size:12px;margin:6px 0 0">Five incorrect attempts lock sign-in for 5 minutes.</p>
+				</form>
+				</div>`;
+				return;
+			}
+			
+			if (!shellMounted) buildShell();
+			const [pg, id] = route();
+			const pageKey = `${pg}/${id}`;
+			syncShellChrome(pg);
+			const mainEl = $('#m');
+			mainEl.innerHTML = P[pg](id);
+			if (pageKey !== lastPageKey) {
+				mainEl.classList.remove('page-enter');
+				void mainEl.offsetWidth; // trigger smooth entrance animation on route switch
+				mainEl.classList.add('page-enter');
+				lastPageKey = pageKey;
+			}
+		}
+		
+		/* Partial in-place list update when typing in page search (#q) or changing #fl — zero focus loss */
+		const renderListOnly = () => {
+			const wrap = $('#list-wrap');
+			if (!wrap) return render();
+			const [pg] = route();
+			let count = 0;
+			if (pg === 'orders') {
+				const l = filteredOrders(); count = l.length;
+				wrap.innerHTML = tbl('Orders', OH, ordRows(l), 'No orders match your search.');
+			} else if (pg === 'products') {
+				const l = filteredProducts(); count = l.length;
+				wrap.innerHTML = tbl('Products', ['Product', 'SKU', 'Category', 'Price', 'Stock', 'Status', 'Actions'], productRows(l), 'No products match.');
+			} else if (pg === 'inventory') {
+				const l = filteredInventory(); count = l.length;
+				wrap.innerHTML = tbl('Inventory', ['Product', 'SKU', 'Catalogue', 'Stock Status', 'Available', 'Set Quantity'], inventoryRows(l), 'No matching inventory items.');
+			} else if (pg === 'customers') {
+				const l = filteredCustomers(); count = l.length;
+				wrap.innerHTML = tbl('Customers', ['Customer', 'Email', 'Phone', 'Orders', 'Paid Lifetime Value', 'Action'], customerRows(l), 'No customers found.');
+			} else if (pg === 'support') {
+				const l = filteredTickets(); count = l.length;
+				wrap.innerHTML = tbl('Support tickets', ['Ticket', 'Customer', 'Category', 'Order', 'Status', 'Updated'], ticketRows(l), 'No tickets match.');
+			} else if (pg === 'activity') {
+				const l = filteredActivity(); count = l.length;
+				wrap.innerHTML = tbl('Activity log', ['Timestamp', 'Action'], activityRows(l), 'No activity matches your search.');
+			} else {
+				return render();
+			}
+			const sub = $('#page-sub');
+			if (sub) sub.textContent = pageSubText(pg, count);
+			const cf = $('#clear-f');
+			if (cf) cf.hidden = !(Q || FL);
+		};
+			
+			/* Global Quick Search Dropdown with keyboard navigation */
+			const closeGlobalSearch = () => {
+				const drop = $('#gsearch-drop');
+				if (drop) drop.classList.remove('open');
+				gsActiveIdx = -1;
+			};
+			const highlightGsItem = idx => {
+				const items = [...document.querySelectorAll('#gsearch-drop .gsearch-item')];
+				if (!items.length) { gsActiveIdx = -1; return; }
+				gsActiveIdx = ((idx % items.length) + items.length) % items.length;
+				items.forEach((el, i) => {
+					el.classList.toggle('active', i === gsActiveIdx);
+					if (i === gsActiveIdx) el.scrollIntoView({ block: 'nearest' });
+				});
+			};
+			const renderGlobalSearch = raw => {
+				const drop = $('#gsearch-drop');
+				if (!drop) return;
+				const term = raw.trim().toLowerCase();
+				gsActiveIdx = -1;
+				if (!term) {
+					drop.classList.remove('open');
+					drop.innerHTML = '';
+					return;
+				}
+				const os = S.orders.filter(o => (o.id + ' ' + o.customer + ' ' + o.email + ' ' + (o.reference || '')).toLowerCase().includes(term)).slice(0, 4);
+				const ps = S.products.filter(p => (p.name + ' ' + p.sku + ' ' + p.brand).toLowerCase().includes(term)).slice(0, 4);
+				const cs = S.customers.filter(c => (c.name + ' ' + c.email + ' ' + (c.phone || '')).toLowerCase().includes(term)).slice(0, 3);
+				let html = '';
+				if (os.length) {
+					html += `<div class="gsearch-cat">Orders</div>` + os.map(o => `<a class="gsearch-item" role="option" href="#/orders/${encodeURIComponent(o.id)}" data-gs-hit><span><b>${esc(o.id)}</b> · ${esc(o.customer)}</span>${chip(o.status)}</a>`).join('');
+				}
+				if (ps.length) {
+					html += `<div class="gsearch-cat">Products</div>` + ps.map(p => `<a class="gsearch-item" role="option" href="#/products" data-gs-hit data-gs-q="${esc(p.name)}"><span><b>${esc(p.name)}</b> · ${esc(p.sku)}</span><span class="mu">${money(p.price)}</span></a>`).join('');
+				}
+				if (cs.length) {
+					html += `<div class="gsearch-cat">Customers</div>` + cs.map(c => `<a class="gsearch-item" role="option" href="#/customers" data-gs-hit data-gs-q="${esc(c.name)}"><span><b>${esc(c.name)}</b></span><span class="mu">${esc(c.email)}</span></a>`).join('');
+				}
+				drop.innerHTML = html || `<div class="mu" style="padding:12px 10px;font-size:13px">No matching orders, products, or customers.</div>`;
+				drop.classList.add('open');
+			};
+			
+			const closeMenu = (restoreFocus = false) => {
+				const sb = $('#sb');
+				const wasOpen = sb?.classList.contains('open');
+				sb?.classList.remove('open');
+				$('#mb')?.setAttribute('aria-expanded', 'false');
+				$('.scrim')?.remove();
+				if (restoreFocus && wasOpen) $('#mb')?.focus();
+			};
+				
+				/* ==================== CSV, Downloads & Order Helpers ==================== */
+				const dl = (name, txt, type) => {
+					const url = URL.createObjectURL(new Blob([txt], { type }));
+					const a = document.createElement('a');
+					a.href = url;
+					a.download = name;
+					a.click();
+					setTimeout(() => URL.revokeObjectURL(url), 1000);
+				};
+				const csv = r => r.map(x => x.map(c => {
+					let s = String(c ?? '');
+					if (/^[\t\r\n]*[=+\-@]|^[\t\r\n]/.test(s)) s = "'" + s;
+					return '"' + s.replace(/"/g, '""') + '"';
+				}).join(',')).join('\n');
+				const exportOrdersCsv = (list, filename) => dl(
+					filename,
+					csv([['Order', 'Date', 'Customer', 'Email', 'Total', 'Payment', 'Payment status', 'Status']]
+					.concat(list.map(o => [o.id, new Date(o.date).toISOString(), o.customer, o.email, o.total, o.payment, o.paymentStatus, o.status]))),
+															   'text/csv'
+				);
+				const stamp = (o, a) => { (o.timeline = o.timeline || []).push({ t: Date.now(), a }); };
+				
+				const cancelOrd = (o, why) => {
+					// Track quantities already restocked via approved returns so we never double-restock
+					const restockedMap = {};
+					S.returnRequests
+					.filter(r => r.orderId === o.id && r.restocked && (r.status === 'Approved' || r.status === 'Refunded'))
+					.forEach(r => (r.approvedItems || r.items || []).forEach(it => {
+						restockedMap[it.productId] = (restockedMap[it.productId] || 0) + it.qty;
+					}));
+					
+					o.items.forEach(x => {
+						const p = prodOf(x.productId);
+						const already = restockedMap[x.productId] || 0;
+						const toAdd = Math.max(0, x.qty - already);
+						if (p && toAdd > 0) p.stock += toAdd;
+						restockedMap[x.productId] = Math.max(0, already - x.qty);
+					});
+					if (paidish(o)) {
+						const rem = Math.max(0, o.total - committedRefunds(o));
+						if (rem > 0) {
+							S.refunds.unshift({
+								id: uid('REF'),
+											  orderId: o.id,
+											  customerId: o.customerId,
+											  amount: rem,
+											  status: 'Pending',
+											  reason: why || 'Order cancelled',
+											  createdAt: Date.now()
+							});
+						}
+					} else if (o.paymentStatus === 'Pending') {
+						o.paymentStatus = 'Cancelled';
+					}
+					o.status = 'Cancelled';
+					stamp(o, 'Order cancelled' + (why ? ': ' + why : ''));
+				};
+				
+				/* ==================== Actions ==================== */
+				const A = {
+					close: () => $('#dlg').close(),
+					clearf: () => {
+						Q = '';
+						FL = '';
+						render();
+					},
+					menu: () => {
+						const s = $('#sb');
+						if (!s) return;
+						const open = s.classList.toggle('open');
+						$('#mb')?.setAttribute('aria-expanded', String(open));
+						if (open) {
+							const b = document.createElement('button');
+							b.className = 'scrim';
+							b.setAttribute('aria-label', 'Close menu');
+							b.dataset.a = 'scrim';
+							document.body.append(b);
+							s.querySelector('.nav-item')?.focus();
+						} else {
+							closeMenu(true);
+						}
+					},
+					scrim: () => closeMenu(true),
+					out: () => {
+						okSince = 0;
+						rs(st('sessionStorage'), 'fa_ok');
+						shellMounted = false;
+						closeMenu();
+						render();
+					},
+					print: () => window.print(),
+					sample: () => {
+						S = seed();
+						ensure();
+						store();
+						okSince = Date.now();
+						ps(st('sessionStorage'), 'fa_ok', okSince);
+						toast('Sample workspace loaded');
+						render();
+					},
+					adv: d => {
+						const o = S.orders.find(x => x.id === d.id);
+						if (!o) return toast('Order not found', 1);
+						const n = FLOW[FLOW.indexOf(o.status) + 1];
+						if (!n) return;
+						if (n === 'Shipped') {
+							return modal('Mark as Shipped', fld('track', 'Tracking number or courier note (optional)'), 'ship', d.id, 'Mark Shipped');
+						}
+						if (n === 'Delivered' && o.paymentStatus === 'Pending') {
+							return modal(
+								'Confirm Delivery & Payment',
+					`<p class="mu" style="margin-top:0">Order <b>${esc(d.id)}</b> (${esc(o.payment)}) is still marked <b>Pending</b> payment.</p>` +
+					chk('paid', `Confirm payment of ${money(o.total)} collected on delivery`, true) +
+					fld('ref', 'Receipt / M-Pesa reference (optional)'),
+										 'deliver',
+					d.id,
+					'Mark Delivered'
+							);
+						}
+						tx(`Order ${d.id} → ${n}`, s => {
+							const ord = s.orders.find(x => x.id === d.id);
+							if (!ord) { toast('Order no longer exists', 1); return false; }
+							ord.status = n;
+							if (n === 'Delivered') ord.deliveredAt = Date.now();
+							stamp(ord, 'Status: ' + n);
+						});
+					},
+					markpaid: d => modal(
+						'Mark Order as Paid',
+						`<p class="mu" style="margin-top:0">Record confirmed payment for order <b>${esc(d.id)}</b>.</p>` +
+						fld('ref', 'Payment reference (M-Pesa / cash receipt, optional)'),
+										 'markpaid',
+						  d.id,
+						  'Confirm Payment'
+					),
+					cancel: d => {
+						const o = S.orders.find(x => x.id === d.id);
+						if (!o) return toast('Order not found', 1);
+						const rem = paidish(o) ? Math.max(0, o.total - committedRefunds(o)) : 0;
+						modal(
+							'Cancel Order ' + esc(d.id),
+							  `<p style="margin-top:0">Inventory will be restored (excluding already-restocked returns). ${rem > 0 ? `A refund of <b>${money(rem)}</b> will be queued for payout.` : 'No additional refundable balance is owed.'}</p>` +
+							  fld('why', 'Reason', 'Customer request', 'select', ['Customer request', 'Out of stock', 'Payment problem', 'Other']),
+							  'cancel',
+			d.id,
+			'Cancel Order',
+			'd'
+						);
+					},
+					note: d => modal('Add Internal Note', fld('note', 'Note (staff only)', '', 'area', 'required'), 'note', d.id, 'Add Note'),
+					review: d => {
+						const r = S.returnRequests.find(x => x.id === d.id);
+						if (!r) return toast('Return request not found', 1);
+						const o = S.orders.find(x => x.id === r.orderId);
+						const isPaid = o && paidish(o);
+						const maxRem = o && isPaid ? Math.max(0, o.total - committedRefunds(o)) : 0;
+						modal(
+							'Review ' + esc(r.id),
+							  `<p class="mu" style="margin-top:0">${esc(r.reason)}${r.note ? ' — ' + esc(r.note) : ''}</p>` +
+							  (!isPaid ? `<p class="chip wa" style="margin-bottom:12px">Order unpaid — approving will restock without queuing a cash refund</p>`
+							  : maxRem === 0 ? `<p class="chip wa" style="margin-bottom:12px">Order total already committed to refunds — no additional payout will be queued</p>`
+							  : `<p class="mu" style="font-size:12.5px;margin-top:0">Remaining refundable cap on ${esc(o.id)}: <b>${money(maxRem)}</b></p>`) +
+							  r.items.map((x, i) => `<div class="fg"><label><input type="checkbox" name="i${i}" checked>Approve ${esc(x.name)} (${x.qty} × ${money(x.price)})</label></div>`).join('') +
+							  chk('restock', 'Return approved items to stock', true) +
+							  fld('why', 'Decision note (required if rejecting)', '', 'area'),
+							  'review',
+			d.id,
+			''
+						);
+						$('#dlg form > .row').insertAdjacentHTML('beforeend',
+																 `<button class="btn p" name="dec" value="Approved">${isPaid && maxRem > 0 ? 'Approve &amp; Queue Refund' : 'Approve Return'}</button>
+																 <button class="btn d" name="dec" value="Rejected">Reject</button>`
+						);
+					},
+					payref: d => modal('Mark Refund Paid Out', fld('ref', 'M-Pesa or bank reference', '', 'text', 'required'), 'payref', d.id, 'Mark Paid Out'),
+					resolve: d => tx(`Ticket ${d.id} status changed`, s => {
+						const t = s.supportTickets.find(x => x.id === d.id);
+						if (!t) { toast('Ticket not found', 1); return false; }
+						t.status = t.status === 'Resolved' ? 'Open' : 'Resolved';
+					t.updatedAt = Date.now();
+					}),
+					delmsg: d => tx('Dismissed contact message', s => { s.messages = s.messages.filter(m => m.id !== d.id); }),
+					pedit: d => {
+						const p = d.id ? prodOf(d.id) : {
+							name: '', category: CATS[0], brand: '', price: '', oldPrice: '', stock: 0,
+							variant: 'Standard', image: '', description: '', sku: 'TCF-' + Date.now().toString().slice(-5), featured: false
+						};
+						if (!p) return toast('Product not found', 1);
+						modal(
+							d.id ? 'Edit Product' : 'Add Product',
+			`<div class="two">
+			${fld('name', 'Name', p.name, 'text', 'required')}
+			${fld('category', 'Category', p.category, 'select', CATS)}
+			${fld('brand', 'Brand', p.brand)}
+			${fld('sku', 'SKU', p.sku, 'text', 'required')}
+			${fld('price', 'Price (KES)', p.price, 'number', 'min="1" required')}
+			${fld('oldPrice', 'Compare-at price', p.oldPrice || '', 'number', 'min="0"')}
+			${fld('stock', 'Stock', p.stock, 'number', 'min="0" required')}
+			${fld('variant', 'Variants (comma-separated)', p.variant)}
+			</div>
+			${fld('image', 'Image URL (http/https)', p.image, 'url')}
+			${fld('description', 'Description', p.description, 'area')}
+			${chk('featured', 'Featured product', p.featured)}`,
+							  'prod',
+			d.id || ''
+						);
+					},
+					ptog: d => tx('Toggled product ' + d.id, s => {
+						const p = s.products.find(x => x.id === d.id);
+						if (!p) return false;
+						p.active = !p.active;
+					}),
+					pdel: d => S.orders.some(o => o.items.some(x => x.productId === d.id))
+					? toast('This product has orders — archive it instead', 1)
+					: ask('Delete this product permanently?', 'pdel', d.id, 'Delete'),
+					cview: d => {
+						const c = S.customers.find(x => x.id === d.id);
+						if (!c) return toast('Customer not found', 1);
+						const os = S.orders.filter(o => o.customerId === c.id);
+						modal(
+							esc(c.name),
+							  `<p style="margin-top:0">${esc(c.email)} · ${esc(c.phone || '—')}<br><span class="mu">Customer since ${dt(c.createdAt)}</span></p>` +
+							  tbl('Orders for ' + esc(c.name), ['Order', 'Date', 'Total', 'Status'], os.map(o => `<tr>
+							  <td><a href="#/orders/${encodeURIComponent(o.id)}" data-a="close"><b>${esc(o.id)}</b></a></td>
+							  <td>${dt(o.date)}</td>
+							  <td>${money(o.total)}</td>
+							  <td>${chip(o.status)}</td>
+							  </tr>`), 'No orders yet.'),
+			'x', '', ''
+						);
+					},
+					cpedit: d => {
+						const c = d.id ? S.coupons.find(x => x.id === d.id) : { code: '', type: 'percent', value: 10, min: 0, limit: 0, expires: '' };
+						if (!c) return toast('Coupon not found', 1);
+						modal(
+							d.id ? 'Edit Coupon' : 'Create Coupon',
+			`<div class="two">
+			${fld('code', 'Code', c.code, 'text', 'required')}
+			${fld('type', 'Type', c.type, 'select', ['percent', 'fixed'])}
+			${fld('value', 'Value', c.value, 'number', 'min="1" required')}
+			${fld('min', 'Minimum order (KES)', c.min, 'number', 'min="0"')}
+			${fld('limit', 'Usage limit (0 = unlimited)', c.limit, 'number', 'min="0"')}
+			${fld('expires', 'Expires', c.expires, 'date')}
+			</div>`,
+			'coupon',
+			d.id || ''
+						);
+					},
+					cptog: d => tx('Toggled coupon', s => {
+						const c = s.coupons.find(x => x.id === d.id);
+						if (!c) return false;
+						c.active = !c.active;
+					}),
+					cpdel: d => {
+						const c = S.coupons.find(x => x.id === d.id);
+						if (c) ask(`Delete coupon <b>${esc(c.code)}</b>?`, 'cpdel', d.id, 'Delete');
+					},
+					cgedit: d => {
+						const c = d.id ? S.campaigns.find(x => x.id === d.id) : { name: '', discount: '', link: 'deals' };
+						if (!c) return toast('Campaign not found', 1);
+						modal(
+							d.id ? 'Edit Campaign' : 'Add Campaign',
+			fld('name', 'Name', c.name, 'text', 'required') +
+			fld('discount', 'Offer description', c.discount, 'text', 'required') +
+			fld('link', 'Links to', c.link, 'select', ['deals', 'new', 'bestsellers', 'categories']),
+							  'camp',
+			d.id || ''
+						);
+					},
+					cgtog: d => tx('Toggled campaign', s => {
+						const c = s.campaigns.find(x => x.id === d.id);
+						if (!c) return false;
+						c.active = !c.active;
+					}),
+					cgdel: d => ask('Delete this campaign?', 'cgdel', d.id, 'Delete'),
+					zedit: d => {
+						const z = d.id ? S.zones.find(x => x.id === d.id) : { name: '', fee: 0, days: '2–3 days', active: true };
+						if (!z) return toast('Zone not found', 1);
+						modal(
+							d.id ? 'Edit Delivery Zone' : 'Add Delivery Zone',
+			`<div class="two">
+			${fld('name', 'Zone name', z.name, 'text', 'required')}
+			${fld('fee', 'Fee (KES)', z.fee, 'number', 'min="0"')}
+			${fld('days', 'Delivery estimate', z.days)}
+			</div>${chk('active', 'Active', z.active)}`,
+							  'zone',
+			d.id || ''
+						);
+					},
+					zdel: d => {
+						if (S.zones.length < 2) return toast('Keep at least one delivery zone', 1);
+						const z = S.zones.find(x => x.id === d.id);
+						if (z) ask(`Delete zone <b>${esc(z.name)}</b>?`, 'zdel', d.id, 'Delete');
+					},
+					csv: () => exportOrdersCsv(filteredOrders(), 'thechrismassfrost-orders.csv'),
+					rcsv: () => exportOrdersCsv(reportOrders(), `thechrismassfrost-orders-${RANGE}d.csv`),
+					nlcsv: () => dl('thechrismassfrost-newsletter.csv', csv([['Email']].concat(S.newsletter.map(e => [e]))), 'text/csv'),
+					export: () => dl('thechrismassfrost-backup.json', JSON.stringify(S, null, 2), 'application/json'),
+					reset: () => modal(
+						'Reset All Data',
+						`<p style="margin-top:0">This permanently replaces all products, orders, and customers with sample data. Type <b>RESET</b> to continue.</p>` +
+						fld('t', 'Confirmation', '', 'text', 'required autocomplete="off"'),
+									   'reset', '', 'Reset Data', 'd'
+					)
+				};
+				
+				/* ==================== Form Handlers ==================== */
+				const F = {
+					login: async f => {
+						try {
+							const L = JSON.parse(gs(st('localStorage'), 'fa_lock') || '{"n":0,"u":0}');
+							if (L.u > Date.now()) return er('Too many attempts. Try again in a few minutes.');
+							const res = await verifyPass(f.get('code'));
+							if (res.err) return er(res.err);
+							if (res.ok) {
+								rs(st('localStorage'), 'fa_lock');
+								okSince = Date.now();
+								ps(st('sessionStorage'), 'fa_ok', okSince);
+								render();
+							} else {
+								L.n++;
+								if (L.n >= 5) { L.u = Date.now() + 3e5; L.n = 0; }
+								ps(st('localStorage'), 'fa_lock', JSON.stringify(L));
+								er('Incorrect passcode');
+							}
+						} catch (x) {
+							er('Sign-in error: ' + x.message);
+						}
+					},
+					pass: async f => {
+						const cur = await verifyPass(f.get('cur'));
+						if (cur.err) return toast(cur.err, 1);
+						if (!cur.ok) return toast('Current passcode is incorrect', 1);
+						const pw = f.get('pw').trim();
+						const pw2 = f.get('pw2').trim();
+						if (pw.length < 8) return toast('Passcode must be at least 8 non-space characters', 1);
+						if (pw !== pw2) return toast('New passcodes do not match', 1);
+						const pair = await hashPair(pw);
+						ps(st('localStorage'), 'fa_hash', JSON.stringify(pair));
+						tx('Admin passcode changed', () => {});
+						toast('Passcode updated');
+					},
+					ship: (f, id) => {
+						const ok = tx(`Order ${id} → Shipped`, s => {
+							const o = s.orders.find(x => x.id === id);
+							if (!o) { toast('Order no longer exists', 1); return false; }
+							o.status = 'Shipped';
+						o.tracking = f.get('track').trim();
+						stamp(o, 'Shipped' + (o.tracking ? ' · ' + o.tracking : ''));
+						});
+						if (ok) A.close();
+					},
+					deliver: (f, id) => {
+						const paid = f.has('paid');
+						const ref = f.get('ref').trim();
+						const ok = tx(`Order ${id} → Delivered${paid ? ' (paid)' : ''}`, s => {
+							const o = s.orders.find(x => x.id === id);
+							if (!o) { toast('Order no longer exists', 1); return false; }
+							o.status = 'Delivered';
+						o.deliveredAt = Date.now();
+						stamp(o, 'Status: Delivered');
+						if (paid && o.paymentStatus === 'Pending') {
+							o.paymentStatus = 'Paid';
+						if (ref) o.reference = ref;
+						stamp(o, 'Payment confirmed on delivery' + (ref ? ' · Ref ' + ref : ''));
+						}
+						});
+						if (ok) {
+							toast(paid ? 'Order delivered and marked paid' : 'Order marked delivered');
+							A.close();
+						}
+					},
+					markpaid: (f, id) => {
+						const ok = tx(`Order ${id} marked as paid`, s => {
+							const o = s.orders.find(x => x.id === id);
+							if (!o) { toast('Order no longer exists', 1); return false; }
+							const ref = f.get('ref').trim();
+							o.paymentStatus = 'Paid';
+						if (ref) o.reference = ref;
+						stamp(o, 'Payment confirmed' + (ref ? ' · Ref ' + ref : ''));
+						});
+						if (ok) { toast('Payment recorded'); A.close(); }
+					},
+					cancel: (f, id) => {
+						const ok = tx('Cancelled order ' + id, s => {
+							const o = s.orders.find(x => x.id === id);
+							if (!o) { toast('Order no longer exists', 1); return false; }
+							cancelOrd(o, f.get('why'));
+						});
+						if (ok) A.close();
+					},
+					note: (f, id) => {
+						const txt = f.get('note').trim();
+						if (!txt) return toast('Enter a note first', 1);
+						const ok = tx('Note on ' + id, s => {
+							const o = s.orders.find(x => x.id === id);
+							if (!o) { toast('Order no longer exists', 1); return false; }
+							stamp(o, 'Note: ' + txt);
+						});
+						if (ok) A.close();
+					},
+					review: (f, id, dec) => {
+						const r = S.returnRequests.find(x => x.id === id);
+						if (!r) return toast('Return request not found', 1);
+						const why = f.get('why').trim();
+						if (dec === 'Rejected' && !why) return toast('Add a reason for rejecting', 1);
+						const okItems = r.items.filter((_, i) => f.has('i' + i));
+						if (dec === 'Approved' && !okItems.length) return toast('Approve at least one item or reject', 1);
+						
+						const saved = tx(`Return ${id} ${dec.toLowerCase()}`, s => {
+							const q = s.returnRequests.find(x => x.id === id);
+							if (!q || q.status !== 'Requested') { toast('Return request was already updated', 1); return false; }
+							const o = s.orders.find(x => x.id === q.orderId);
+							q.status = dec;
+							q.decisionNote = why;
+							if (o) {
+								o.returnStatus = dec;
+								stamp(o, `Return ${dec.toLowerCase()}${why ? ': ' + why : ''}`);
+							}
+							if (dec === 'Approved') {
+								q.approvedItems = okItems;
+								q.restocked = f.has('restock');
+								if (q.restocked) {
+									okItems.forEach(x => {
+										const p = s.products.find(p => p.id === x.productId);
+										if (p) p.stock += x.qty;
+									});
+								}
+								if (o && paidish(o)) {
+									const raw = okItems.reduce((a, x) => a + x.price * x.qty, 0);
+									const ratio = o.subtotal > 0 ? Math.max(0, (o.subtotal - (o.discount || 0)) / o.subtotal) : 1;
+									const maxRem = Math.max(0, o.total - committedRefunds(o));
+									const amount = Math.min(maxRem, Math.round(raw * ratio));
+									if (amount > 0) {
+										s.refunds.unshift({
+											id: uid('REF'),
+														  orderId: q.orderId,
+														  customerId: q.customerId,
+														  amount,
+														  status: 'Pending',
+														  reason: 'Return ' + q.id,
+														  returnId: q.id,
+														  createdAt: Date.now()
+										});
+									}
+								}
+							}
+						});
+						if (saved) A.close();
+					},
+					payref: (f, id) => {
+						const ref = f.get('ref').trim();
+						if (!ref) return toast('Enter a payout reference', 1);
+						const ok = tx(`Refund ${id} paid out`, s => {
+							const r = s.refunds.find(x => x.id === id);
+							if (!r || r.status !== 'Pending') { toast('Refund is no longer pending', 1); return false; }
+							const o = s.orders.find(x => x.id === r.orderId);
+							r.status = 'Processed';
+						r.ref = ref;
+						r.paidAt = Date.now();
+						if (o) {
+							const sum = s.refunds.filter(x => x.orderId === o.id && x.status === 'Processed').reduce((a, x) => a + x.amount, 0);
+							o.paymentStatus = sum >= o.total ? 'Refunded' : 'Partially refunded';
+						stamp(o, `Refund paid ${money(r.amount)} · ${ref}`);
+						}
+						const q = s.returnRequests.find(x => x.id === r.returnId);
+						if (q) {
+							q.status = 'Refunded';
+						if (o) o.returnStatus = 'Refunded';
+						}
+						});
+						if (ok) { toast('Refund marked paid out'); A.close(); }
+					},
+					reply: (f, id) => {
+						const body = f.get('body').trim();
+						if (!body) return toast('Enter a reply message', 1);
+						const ok = tx('Replied to ' + id, s => {
+							const t = s.supportTickets.find(x => x.id === id);
+							if (!t) { toast('Ticket not found', 1); return false; }
+							t.messages.push({ sender: 'support', body, timestamp: Date.now() });
+							t.status = 'Answered';
+						t.updatedAt = Date.now();
+						});
+						if (ok) toast('Reply sent');
+					},
+					prod: (f, id) => {
+						const name = f.get('name').trim();
+						const sku = f.get('sku').trim();
+						const price = +f.get('price');
+						const stock = Math.floor(+f.get('stock'));
+						const image = f.get('image').trim();
+						if (!name || !sku) return toast('Product name and SKU are required', 1);
+						if (!Number.isFinite(price) || !(price > 0) || !Number.isFinite(stock) || !(stock >= 0)) {
+							return toast('Enter a price above 0 and stock of 0 or more', 1);
+						}
+						if (!isHttpUrl(image)) return toast('Image URL must start with http:// or https://', 1);
+							if (S.products.some(p => p.sku.toLowerCase() === sku.toLowerCase() && p.id !== id)) {
+								return toast('That SKU is already in use', 1);
+							}
+							const oldP = +f.get('oldPrice') || 0;
+						if (oldP > 0 && oldP <= price) return toast('Compare-at price must be greater than current price', 1);
+						const v = {
+							name,
+							category: f.get('category'),
+							brand: f.get('brand').trim(),
+							sku,
+							price,
+							oldPrice: oldP > price ? oldP : 0,
+							stock,
+							variant: f.get('variant').trim() || 'Standard',
+							image,
+							description: f.get('description').trim(),
+							featured: f.has('featured')
+						};
+						const ok = tx((id ? 'Edited ' : 'Added ') + 'product ' + v.name, s => {
+							if (id) {
+								const target = s.products.find(p => p.id === id);
+								if (!target) { toast('Product no longer exists', 1); return false; }
+								Object.assign(target, v);
+							} else {
+								s.products.unshift({ id: uid('P'), ...v, active: true, rating: 0, reviews: 0, created: Date.now() });
+							}
+						});
+						if (ok) {
+							toast(id ? 'Product updated' : 'Product added');
+							A.close();
+						}
+					},
+					pdel: (_, id) => {
+						tx('Deleted product ' + id, s => {
+							s.products = s.products.filter(p => p.id !== id);
+							s.wishlist = (s.wishlist || []).filter(x => x !== id);
+							s.cart = (s.cart || []).filter(x => x.productId !== id);
+						});
+						toast('Product deleted');
+						A.close();
+					},
+					stock: (f, id) => {
+						const raw = f.get('q');
+						const q = Math.floor(+raw);
+						if (raw === '' || !Number.isFinite(q) || q < 0) return toast('Stock must be 0 or more', 1);
+						const ok = tx(`Stock for ${id} set to ${q}`, s => {
+							const p = s.products.find(x => x.id === id);
+							if (!p) { toast('Product no longer exists', 1); return false; }
+							p.stock = q;
+						});
+						if (ok) toast('Stock updated');
+					},
+					coupon: (f, id) => {
+						const code = f.get('code').trim().toUpperCase().replace(/\s+/g, '');
+						const type = f.get('type');
+						const value = +f.get('value');
+						const min = +(f.get('min') || 0);
+						const limit = Math.floor(+(f.get('limit') || 0));
+						if (!code) return toast('Enter a coupon code', 1);
+						if (!Number.isFinite(value) || !(value > 0) || (type === 'percent' && value > 100)) {
+							return toast(type === 'percent' ? 'Percentage must be 1–100' : 'Enter a value above 0', 1);
+						}
+						if (!Number.isFinite(min) || min < 0 || !Number.isFinite(limit) || limit < 0) {
+							return toast('Minimum order and usage limit must be 0 or more', 1);
+						}
+						if (S.coupons.some(c => c.code === code && c.id !== id)) return toast('That coupon code already exists', 1);
+						const v = { code, type, value, min, limit, expires: f.get('expires') };
+						const ok = tx('Saved coupon ' + code, s => {
+							if (id) {
+								const existing = s.coupons.find(c => c.id === id);
+								if (!existing) { toast('Coupon no longer exists', 1); return false; }
+								Object.assign(existing, v);
+							} else {
+								s.coupons.push({ id: uid('CPN'), ...v, active: true, uses: 0 });
+							}
+						});
+						if (ok) A.close();
+					},
+					cpdel: (_, id) => {
+						tx('Deleted coupon', s => { s.coupons = s.coupons.filter(c => c.id !== id); });
+						A.close();
+					},
+					camp: (f, id) => {
+						const name = f.get('name').trim();
+						const discount = f.get('discount').trim();
+						if (!name || !discount) return toast('Campaign name and offer description are required', 1);
+						const v = { name, discount, link: f.get('link') };
+						const ok = tx('Saved campaign ' + v.name, s => {
+							if (id) {
+								const existing = s.campaigns.find(c => c.id === id);
+								if (!existing) { toast('Campaign no longer exists', 1); return false; }
+								Object.assign(existing, v);
+							} else {
+								s.campaigns.push({ id: uid('CMP'), ...v, active: true });
+							}
+						});
+						if (ok) A.close();
+					},
+					cgdel: (_, id) => {
+						tx('Deleted campaign', s => { s.campaigns = s.campaigns.filter(c => c.id !== id); });
+						A.close();
+					},
+					zone: (f, id) => {
+						const name = f.get('name').trim();
+						const fee = +(f.get('fee') || 0);
+						if (!name) return toast('Enter a zone name', 1);
+						if (!Number.isFinite(fee) || fee < 0) return toast('Fee must be 0 or more', 1);
+						if (S.zones.some(z => z.name.toLowerCase() === name.toLowerCase() && z.id !== id)) {
+							return toast('A zone with that name already exists', 1);
+						}
+						const v = { name, fee, days: f.get('days').trim() || '2–3 days', active: f.has('active') };
+						const ok = tx('Saved zone ' + name, s => {
+							if (id) {
+								const existing = s.zones.find(z => z.id === id);
+								if (!existing) { toast('Zone no longer exists', 1); return false; }
+								Object.assign(existing, v);
+							} else {
+								s.zones.push({ id: uid('ZON'), ...v });
+							}
+						});
+						if (ok) A.close();
+					},
+					zdel: (_, id) => {
+						tx('Deleted zone', s => { s.zones = s.zones.filter(z => z.id !== id); });
+						A.close();
+					},
+					settings: f => {
+						const n = k => Math.floor(+f.get(k));
+						if (![n('freeThreshold'), n('lowStock'), n('returnWindowDays')].every(x => Number.isFinite(x) && x >= 0)) {
+							return toast('Enter numbers of 0 or more', 1);
+						}
+						const email = f.get('supportEmail').trim();
+						if (email && !/^\S+@\S+\.\S+$/.test(email)) return toast('Enter a valid support email or leave blank', 1);
+						tx('Settings saved', s => {
+							Object.assign(s.settings, {
+								freeThreshold: n('freeThreshold'),
+										  lowStock: n('lowStock'),
+										  returnWindowDays: n('returnWindowDays'),
+										  supportEmail: email
+							});
+						});
+						toast('Settings saved');
+					},
+					reset: f => {
+						if (f.get('t').trim() !== 'RESET') return toast('Type RESET to confirm', 1);
+						S = seed();
+						ensure();
+						store();
+						A.close();
+						toast('Workspace reset to sample data');
+						render();
+					}
+				};
+				
+				/* ==================== Global Event Listeners ==================== */
+				document.addEventListener('click', e => {
+					// Close mobile drawer when tapping any nav link (even the currently active one)
+					if (e.target.closest('aside a.nav-item')) {
+						closeMenu(false);
+					}
+					
+					const gsHit = e.target.closest('[data-gs-hit]');
+					if (gsHit) {
+						if (!authed()) { e.preventDefault(); closeGlobalSearch(); return render(); }
+						touchSession();
+						const q = gsHit.dataset.gsQ || '';
+				const targetHash = gsHit.getAttribute('href') || '';
+				const gsInput = $('#gsearch');
+				if (gsInput) gsInput.value = '';
+				closeGlobalSearch();
+						if (location.hash === targetHash || (!location.hash && targetHash === '#/overview')) {
+							// Same route: hashchange won't fire, apply filter directly and clear FL
+							e.preventDefault();
+							Q = q;
+							FL = '';
+				render();
+						} else {
+							// Different route: hand off cleanly to hashchange handler
+							pendingQuery = q;
+						}
+						return;
+					}
+					
+					if (!e.target.closest('.gsearch-wrap')) {
+						closeGlobalSearch();
+					}
+					
+					const b = e.target.closest('[data-a]');
+					if (!b) return;
+					if (!authed() && b.dataset.a !== 'sample') {
+						render();
+						return;
+					}
+					touchSession();
+					const fn = A[b.dataset.a];
+					if (fn) {
+						if (b.tagName === 'A' && b.dataset.a !== 'close') e.preventDefault();
+						fn(b.dataset);
+					}
+				});
+				
+				document.addEventListener('submit', e => {
+					const f = e.target.closest('[data-f]');
+					if (!f) return;
+					e.preventDefault();
+					if (f.dataset.f !== 'login' && !authed()) return render();
+					touchSession();
+					const fn = F[f.dataset.f];
+					if (fn) fn(new FormData(f), f.dataset.id, e.submitter && e.submitter.value);
+				});
+					
+					document.addEventListener('input', e => {
+						if (e.target.id === 'q' || e.target.id === 'gsearch') {
+							if (!authed()) { closeGlobalSearch(); return render(); }
+							touchSession();
+							if (e.target.id === 'q') {
+								Q = e.target.value;
+								renderListOnly();
+							} else {
+								renderGlobalSearch(e.target.value);
+							}
+						}
+					});
+					
+					document.addEventListener('focusout', e => {
+						if (e.target.closest('.gsearch-wrap')) {
+							setTimeout(() => {
+								if (!document.activeElement?.closest('.gsearch-wrap')) closeGlobalSearch();
+							}, 120);
+						}
+					});
+					
+					document.addEventListener('change', e => {
+						const t = e.target;
+						if (t.id === 'imp' && t.files[0]) {
+							// Allowed on Welcome screen (!S) or when authenticated in Settings
+							if (S && !authed()) { t.value = ''; return render(); }
+							const r = new FileReader();
+							r.onload = () => {
+								try {
+									const d = JSON.parse(r.result);
+									if (!validBackup(d)) throw new Error('Invalid schema');
+									S = d;
+									ensure();
+									store();
+									if (!authed()) {
+										okSince = Date.now();
+										ps(st('sessionStorage'), 'fa_ok', okSince);
+									}
+									toast('Backup imported');
+									render();
+								} catch {
+									toast('That file is not a valid backup', 1);
+								} finally {
+									t.value = '';
+								}
+							};
+							r.readAsText(t.files[0]);
+							return;
+						}
+						if (t.id === 'fl' || t.id === 'rg') {
+							if (!authed()) return render();
+							touchSession();
+							if (t.id === 'fl') {
+								FL = t.value;
+								renderListOnly();
+							} else {
+								RANGE = +t.value;
+								render();
+							}
+						}
+					});
+					
+					document.addEventListener('keydown', e => {
+						if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+							if (!authed()) return;
+							const gs = $('#gsearch');
+							if (gs) {
+								e.preventDefault();
+								gs.focus();
+								gs.select();
+							}
+							return;
+						}
+						if (e.key === 'Escape') {
+							closeGlobalSearch();
+							closeMenu(true);
+							return;
+						}
+						// Keyboard navigation inside quick search results
+						const drop = $('#gsearch-drop');
+						if (drop?.classList.contains('open') && document.activeElement?.closest('.gsearch-wrap')) {
+							if (e.key === 'ArrowDown') {
+								e.preventDefault();
+								highlightGsItem(gsActiveIdx + 1);
+							} else if (e.key === 'ArrowUp') {
+								e.preventDefault();
+								highlightGsItem(gsActiveIdx - 1);
+							} else if (e.key === 'Enter' && gsActiveIdx >= 0) {
+								const items = document.querySelectorAll('#gsearch-drop .gsearch-item');
+								if (items[gsActiveIdx]) {
+									e.preventDefault();
+									items[gsActiveIdx].click();
+								}
+							}
+						}
+					});
+					
+					addEventListener('hashchange', () => {
+						touchSession();
+						Q = pendingQuery;
+						pendingQuery = '';
+					FL = '';
+					closeMenu(false);
+					render();
+					$('#m')?.focus();
+					});
+					
+					addEventListener('storage', e => {
+						if (e.key === K && !$('#dlg').open) {
+							S = load() || S;
+							if (S) ensure();
+							render();
+						}
+					});
+					
+					document.addEventListener('visibilitychange', () => {
+						if (!document.hidden && S && shellMounted && !authed()) {
+							render();
+						}
+					});
+					
+					/* ==================== Init ==================== */
+					S = load();
+					if (S) ensure();
+					render();
+					</script>
+					</body>
+					</html>
