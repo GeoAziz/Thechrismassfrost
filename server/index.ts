@@ -21,7 +21,7 @@ import {
   upsertProductByStaff,
   validateCouponCode,
   verifyOrderPaymentByStaff,
-} from '../src/lib/demoRepository';
+} from '../src/lib/demoRepository.js';
 import {
   hashPassword,
   optionalAuth,
@@ -30,17 +30,17 @@ import {
   signAuthToken,
   verifyPassword,
   type AuthenticatedRequest,
-} from './auth';
-import { loadServerState, resetServerState, saveServerState } from './persistence';
-import { fetchFirestoreProducts, upsertFirestoreProduct } from './firebaseAdmin';
-import type { Product } from '../src/types/store';
+} from './auth.js';
+import { loadServerState, resetServerState, saveServerState } from './persistence.js';
+import { fetchFirestoreProducts, upsertFirestoreProduct } from './firebaseAdmin.js';
+import type { Product } from '../src/types/store.js';
 import {
   capturePayPalOrder,
   createPayPalOrder,
   createStripePaymentIntent,
   getPaymentPublicConfig,
   retrieveStripePaymentIntent,
-} from './payments';
+} from './payments.js';
 
 export function createApp(dataPath?: string) {
   const app = express();

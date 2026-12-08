@@ -1,8 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { INITIAL_DEMO_STATE } from '../src/data/seedData';
-import type { DemoStoreState } from '../src/types/store';
-import { hashPassword } from './auth';
+import { INITIAL_DEMO_STATE } from '../src/data/seedData.js';
+import type { DemoStoreState } from '../src/types/store.js';
+import { hashPassword } from './auth.js';
 
 export interface StaffAccount {
   uid: string;

@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import 'dotenv/config';
-import { getFirestoreAccessToken, loadServiceAccountKey } from './firebaseAdmin';
-import type { Product, ProductCategory, ProductReview } from '../src/types/store';
+import { getFirestoreAccessToken, loadServiceAccountKey } from './firebaseAdmin.js';
+import type { Product, ProductCategory, ProductReview } from '../src/types/store.js';
 
 const ZIP_PATH = '/home/kernelghost/Documents/mudi/firestore-export-2026-12-08.zip';
 

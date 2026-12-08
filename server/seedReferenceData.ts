@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import 'dotenv/config';
-import { INITIAL_DEMO_STATE } from '../src/data/seedData';
-import { getFirestoreAccessToken, loadServiceAccountKey } from './firebaseAdmin';
+import { INITIAL_DEMO_STATE } from '../src/data/seedData.js';
+import { getFirestoreAccessToken, loadServiceAccountKey } from './firebaseAdmin.js';
 
 function toFirestoreValue(val: unknown): Record<string, unknown> {
   if (val === null || val === undefined) return { nullValue: null };

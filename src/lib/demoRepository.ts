@@ -1,4 +1,4 @@
-import { INITIAL_DEMO_STATE } from '../data/seedData';
+import { INITIAL_DEMO_STATE } from '../data/seedData.js';
 import {
   PRODUCT_CATEGORIES,
   type Campaign,
@@ -17,7 +17,7 @@ import {
   type StoreSettings,
   type SupportTicket,
   type TicketStatus,
-} from '../types/store';
+} from '../types/store.js';
 
 export const DEMO_STORAGE_KEY = 'novella_kenya_demo_v2';
 
