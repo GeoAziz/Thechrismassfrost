@@ -290,17 +290,17 @@ export function CheckoutPage() {
                       value={loginPassword}
                       onChange={(e) => setLoginPassword(e.target.value)}
                       placeholder="Password"
-                      aria-label="Demo sign-in password"
+                      aria-label="Sign-in password"
                       className="px-3 py-2 text-xs bg-white border border-[#dedad2] rounded-[6px]"
                     />
                   </div>
                   {loginError && <p className="text-xs text-[#b94b42]">{loginError}</p>}
                   <button
                     type="button"
-                    onClick={() => setLoginError(signIn(loginEmail, loginPassword))}
+                    onClick={async () => setLoginError(await signIn(loginEmail, loginPassword))}
                     className="px-3.5 py-1.5 text-xs font-semibold bg-[#24221f] text-white rounded-[6px] cursor-pointer"
                   >
-                    Sign In to Demo Account
+                    Sign In
                   </button>
                 </div>
               )}

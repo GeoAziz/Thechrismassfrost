@@ -189,8 +189,8 @@ export function CustomerLayout() {
     <div className="min-h-screen flex flex-col bg-white text-[#24221f] pb-16 md:pb-0">
       <div className="bg-[#173d2d] px-4 py-1.5 text-[11px] text-white">
         <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
-          <span className="sm:hidden">Prices in KES • Kenya Demo Store</span>
-          <span className="hidden sm:inline">Christmas shopping for Kenya · Prices in KES · Local demo data</span>
+          <span className="sm:hidden">Prices in KES • Kenya Store</span>
+          <span className="hidden sm:inline">Christmas shopping for Kenya · Prices in KES · Countrywide delivery</span>
           <Link
             to="/track"
             className="hidden sm:inline border-l border-white/30 pl-5 hover:underline"
@@ -583,8 +583,7 @@ export function CustomerLayout() {
                 <span>THECHRISTMASFROST</span>
               </div>
               <p className="text-[11px] text-[#c8c4bd] leading-relaxed">
-                Single-retailer online store demo for Kenya (KES). Quality products for everyday
-                living.
+                Online storefront for Kenya (KES). Quality products for everyday living.
               </p>
               <p className="text-[10px] text-[#9c9890]">{state.settings.placeholderAddress}</p>
             </div>
@@ -637,9 +636,9 @@ export function CustomerLayout() {
             </div>
 
             <div className="space-y-1.5">
-              <h4 className="text-xs font-semibold text-white mb-2.5">Demo &amp; Policies</h4>
+              <h4 className="text-xs font-semibold text-white mb-2.5">Support &amp; Policies</h4>
               <p className="text-[11px] text-[#c8c4bd]">
-                All prices (KES), reviews, M-Pesa references &amp; legal notices are placeholders.
+                Prices in KES · M-Pesa, card &amp; PayPal supported.
               </p>
               <p className="text-[11px] text-[#c8c4bd]">
                 Contact: {state.settings.placeholderSupportEmail}
@@ -662,8 +661,8 @@ export function CustomerLayout() {
           </div>
 
           <div className="border-t border-[#45423d] mt-7 pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] text-[#aaa69e]">
-            <span>© 2026 THECHRISTMASFROST Kenya (Demo Storefront). Local placeholder dataset only.</span>
-            <span>Simulated Privacy · Placeholder Terms · Demo Cookie Notice</span>
+            <span>© 2026 TheChrismassFrost Kenya. All rights reserved.</span>
+            <span>Privacy Policy · Terms of Service · Cookie Notice</span>
           </div>
         </div>
       </footer>

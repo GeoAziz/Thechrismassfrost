@@ -9,7 +9,7 @@ import { PRODUCT_CATEGORIES, type ProductCategory } from '../types/store';
 type DiscoveryView = 'all' | 'new' | 'deals' | 'bestsellers';
 
 export function ShopPage() {
-  const { state, wishlistIds, toggleSavedProduct, addItemToBag } = useDemoStore();
+  const { state, isBootstrapping, wishlistIds, toggleSavedProduct, addItemToBag } = useDemoStore();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const urlCats = searchParams
@@ -294,7 +294,9 @@ export function ShopPage() {
             {pageHeading}
           </h1>
           <p className="text-xs text-[#77736d] tabular-nums">
-            {filteredProducts.length} products available (demo placeholder catalog)
+            {isBootstrapping && filteredProducts.length === 0
+              ? 'Loading catalog…'
+              : `${filteredProducts.length} products available`}
           </p>
         </div>
 

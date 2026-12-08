@@ -12,13 +12,8 @@ import {
   deleteCustomerAddress,
   getActiveCustomer,
   getActiveWishlistIds,
-  loadDemoState,
   placeDemoOrder,
-  registerDemoCustomer,
   replyToTicketByStaff,
-  resetDemoState,
-  saveDemoState,
-  signInDemoCustomer,
   subscribeNewsletterEmail,
   toggleWishlist,
   updateCartQuantity,
@@ -54,6 +49,7 @@ interface ToastState {
 
 interface DemoStoreContextValue {
   state: DemoStoreState;
+  isBootstrapping: boolean;
   activeCustomer: DemoCustomerAccount | null;
   wishlistIds: string[];
   bagCount: number;
@@ -78,13 +74,13 @@ interface DemoStoreContextValue {
     productId: string,
     review: { authorName: string; rating: number; title: string; comment: string },
   ) => void;
-  signIn: (email: string, password: string) => string | null;
+  signIn: (email: string, password: string) => Promise<string | null>;
   registerAccount: (input: {
     name: string;
     email: string;
     phone: string;
     password: string;
-  }) => string | null;
+  }) => Promise<string | null>;
   signOut: () => void;
   saveAddress: (customerId: string, addr: Omit<DeliveryAddress, 'id'> & { id?: string }) => void;
   removeAddress: (customerId: string, addressId: string) => void;
@@ -117,36 +113,106 @@ interface DemoStoreContextValue {
 
 const DemoStoreContext = createContext<DemoStoreContextValue | null>(null);
 
+const CART_STORAGE_KEY = 'cf_store_cart_v1';
+
+const DEFAULT_LIVE_SETTINGS: StoreSettings = {
+  storeName: 'TheChrismassFrost',
+  country: 'Kenya',
+  currency: 'KES',
+  freeDeliveryThresholdKes: 5000,
+  placeholderPaybill: '522533',
+  placeholderAccountName: 'THECHRISMASSFROST',
+  placeholderSupportEmail: 'support@thechrismassfrost.co.ke',
+  placeholderSupportPhone: '+254 700 000 000',
+  placeholderAddress: '14 Studio Lane, Kilimani, Nairobi',
+};
+
+function createEmptyLiveState(): DemoStoreState {
+  let persisted: Partial<Pick<DemoStoreState, 'cart' | 'appliedCouponCode' | 'selectedDeliveryZoneId' | 'guestWishlistIds'>> = {};
+  if (typeof window !== 'undefined') {
+    try {
+      const raw = window.localStorage.getItem(CART_STORAGE_KEY);
+      if (raw) {
+        persisted = JSON.parse(raw);
+      }
+    } catch {
+      persisted = {};
+    }
+  }
+  return {
+    products: [],
+    campaigns: [],
+    coupons: [],
+    deliveryZones: [],
+    accounts: [],
+    activeCustomerId: null,
+    guestWishlistIds: Array.isArray(persisted.guestWishlistIds) ? persisted.guestWishlistIds : [],
+    cart: Array.isArray(persisted.cart) ? persisted.cart : [],
+    appliedCouponCode: typeof persisted.appliedCouponCode === 'string' ? persisted.appliedCouponCode : null,
+    selectedDeliveryZoneId:
+      typeof persisted.selectedDeliveryZoneId === 'string' ? persisted.selectedDeliveryZoneId : 'zone-nairobi-cbd',
+    orders: [],
+    returns: [],
+    tickets: [],
+    newsletterSubscriptions: [],
+    settings: DEFAULT_LIVE_SETTINGS,
+  };
+}
+
+function saveLiveCartState(state: DemoStoreState): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(
+      CART_STORAGE_KEY,
+      JSON.stringify({
+        cart: state.cart,
+        appliedCouponCode: state.appliedCouponCode,
+        selectedDeliveryZoneId: state.selectedDeliveryZoneId,
+        guestWishlistIds: state.guestWishlistIds,
+      }),
+    );
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
 export function DemoStoreProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState<DemoStoreState>(() => loadDemoState());
+  const [state, setState] = useState<DemoStoreState>(() => createEmptyLiveState());
+  const [isBootstrapping, setIsBootstrapping] = useState(true);
   const [toast, setToast] = useState<ToastState | null>(null);
 
   useEffect(() => {
-    saveDemoState(state);
+    saveLiveCartState(state);
   }, [state]);
+
+  const hydrateBootstrap = async () => {
+    const boot = await apiRequest<{
+      products: Product[];
+      campaigns: Campaign[];
+      deliveryZones: DeliveryZone[];
+      settings: StoreSettings;
+      customer: DemoCustomerAccount | null;
+      orders: Order[];
+    }>('/api/bootstrap');
+    if (boot.ok) {
+      setState((prev) => ({
+        ...prev,
+        products: boot.data.products,
+        campaigns: boot.data.campaigns,
+        deliveryZones: boot.data.deliveryZones,
+        settings: boot.data.settings ?? prev.settings,
+        activeCustomerId: boot.data.customer ? boot.data.customer.id : null,
+        accounts: boot.data.customer ? [boot.data.customer] : [],
+        orders: boot.data.orders,
+      }));
+    }
+    return boot;
+  };
 
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      const boot = await apiRequest<{
-        products: Product[];
-        campaigns: Campaign[];
-        deliveryZones: DeliveryZone[];
-        settings: StoreSettings;
-        customer: DemoCustomerAccount | null;
-        orders: Order[];
-      }>('/api/bootstrap');
-      if (!cancelled && boot.ok) {
-        setState((prev) => ({
-          ...prev,
-          products: boot.data.products.length > 0 ? boot.data.products : prev.products,
-          campaigns: boot.data.campaigns.length > 0 ? boot.data.campaigns : prev.campaigns,
-          deliveryZones: boot.data.deliveryZones.length > 0 ? boot.data.deliveryZones : prev.deliveryZones,
-          settings: boot.data.settings ?? prev.settings,
-          activeCustomerId: boot.data.customer ? boot.data.customer.id : prev.activeCustomerId,
-          orders: boot.data.orders.length > 0 ? boot.data.orders : prev.orders,
-        }));
-      }
+      await hydrateBootstrap();
       if (getStaffToken()) {
         const staffRes = await apiRequest<Partial<DemoStoreState>>('/api/staff/state', {
           tokenType: 'staff',
@@ -157,6 +223,9 @@ export function DemoStoreProvider({ children }: { children: ReactNode }) {
             ...staffRes.data,
           }));
         }
+      }
+      if (!cancelled) {
+        setIsBootstrapping(false);
       }
     })();
     return () => {
@@ -174,6 +243,7 @@ export function DemoStoreProvider({ children }: { children: ReactNode }) {
 
   const value: DemoStoreContextValue = {
     state,
+    isBootstrapping,
     activeCustomer: getActiveCustomer(state),
     wishlistIds: getActiveWishlistIds(state),
     bagCount: state.cart.reduce((sum, item) => sum + item.quantity, 0),
@@ -278,37 +348,33 @@ export function DemoStoreProvider({ children }: { children: ReactNode }) {
       });
       showToast('Review saved');
     },
-    signIn: (email, pass) => {
-      const res = signInDemoCustomer(state, email, pass);
-      if (res.error) return res.error;
-      setState(res.state);
-      void apiRequest<{ token: string }>('/api/auth/login', {
+    signIn: async (email, pass) => {
+      const res = await apiRequest<{ token: string; customer: DemoCustomerAccount }>('/api/auth/login', {
         method: 'POST',
         tokenType: 'none',
         body: JSON.stringify({ email, password: pass }),
-      }).then((r) => {
-        if (r.ok) setCustomerToken(r.data.token);
       });
+      if (!res.ok) return res.error;
+      setCustomerToken(res.data.token);
+      await hydrateBootstrap();
       showToast('Welcome back to TheChrismassFrost');
       return null;
     },
-    registerAccount: (input) => {
-      const res = registerDemoCustomer(state, input);
-      if (res.error) return res.error;
-      setState(res.state);
-      void apiRequest<{ token: string }>('/api/auth/register', {
+    registerAccount: async (input) => {
+      const res = await apiRequest<{ token: string; customer: DemoCustomerAccount }>('/api/auth/register', {
         method: 'POST',
         tokenType: 'none',
         body: JSON.stringify(input),
-      }).then((r) => {
-        if (r.ok) setCustomerToken(r.data.token);
       });
+      if (!res.ok) return res.error;
+      setCustomerToken(res.data.token);
+      await hydrateBootstrap();
       showToast('Account created');
       return null;
     },
     signOut: () => {
       setCustomerToken(null);
-      setState((prev) => ({ ...prev, activeCustomerId: null }));
+      setState((prev) => ({ ...prev, activeCustomerId: null, accounts: [], orders: [] }));
       showToast('Signed out');
     },
     saveAddress: (customerId, addr) => {
@@ -424,15 +490,14 @@ export function DemoStoreProvider({ children }: { children: ReactNode }) {
         tokenType: 'staff',
         body: JSON.stringify(settings),
       });
-      showToast('Demo settings saved');
+      showToast('Settings saved');
     },
     resetAllDemoData: () => {
-      setState(resetDemoState());
       void apiRequest('/api/staff/reset', {
         method: 'POST',
         tokenType: 'staff',
-      });
-      showToast('Demo data reset to seeded sample values');
+      }).then(() => hydrateBootstrap());
+      showToast('Store data refreshed');
     },
     refreshStaffState: async () => {
       if (!getStaffToken()) return;

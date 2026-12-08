@@ -71,7 +71,7 @@ export function ProductCard({
           </h3>
           <p className="text-[11px] text-[#77736d] mt-0.5 truncate">
             {product.category}
-            {totalStock === 0 ? ' · Demo stock unavailable' : ''}
+            {totalStock === 0 ? ' · Out of stock' : ''}
           </p>
           {verifiedRating !== null && (
             <div className="text-[11px] text-[#b28b45] mt-1 flex items-center gap-1 tabular-nums">

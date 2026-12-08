@@ -34,11 +34,13 @@ import {
 import { loadServerState, resetServerState, saveServerState } from './persistence.js';
 import {
   fetchFirestoreCollection,
+  fetchFirestoreDoc,
   fetchFirestoreProducts,
+  loadServiceAccountKey,
   upsertFirestoreDoc,
   upsertFirestoreProduct,
 } from './firebaseAdmin.js';
-import type { Product } from '../src/types/store.js';
+import type { Product, StoreSettings } from '../src/types/store.js';
 import {
   capturePayPalOrder,
   createPayPalOrder,
@@ -47,12 +49,45 @@ import {
   retrieveStripePaymentIntent,
 } from './payments.js';
 
+const DEFAULT_LIVE_SETTINGS: StoreSettings = {
+  storeName: 'TheChrismassFrost',
+  country: 'Kenya',
+  currency: 'KES',
+  freeDeliveryThresholdKes: 5000,
+  placeholderPaybill: '522533',
+  placeholderAccountName: 'THECHRISMASSFROST',
+  placeholderSupportEmail: 'support@thechrismassfrost.co.ke',
+  placeholderSupportPhone: '+254 700 000 000',
+  placeholderAddress: '14 Studio Lane, Kilimani, Nairobi',
+};
+
 export function createApp(dataPath?: string) {
   const app = express();
   app.use(express.json({ limit: '1mb' }));
 
+  const useFirestore = !dataPath && loadServiceAccountKey() !== null;
   const getState = () => loadServerState(dataPath);
   const commitState = (next: ReturnType<typeof loadServerState>) => saveServerState(next, dataPath);
+
+  async function loadSettings(fallback: StoreSettings): Promise<StoreSettings> {
+    if (!useFirestore) return fallback;
+    const doc = await fetchFirestoreDoc<StoreSettings & { id?: string }>('settings', 'store');
+    if (!doc) return DEFAULT_LIVE_SETTINGS;
+    const { id: _id, ...rest } = doc;
+    return { ...DEFAULT_LIVE_SETTINGS, ...rest };
+  }
+
+  async function loadCollection<T>(name: string, fallback: T[]): Promise<T[]> {
+    if (!useFirestore) return fallback;
+    const items = await fetchFirestoreCollection<T>(name);
+    return items ?? fallback;
+  }
+
+  async function loadProducts(fallback: Product[]): Promise<Product[]> {
+    if (!useFirestore) return fallback;
+    const items = await fetchFirestoreProducts<Product>();
+    return items ?? fallback;
+  }
 
   app.get('/api/health', (_req, res) => {
     res.json({ ok: true, service: 'christnmassfrost-api', timestamp: new Date().toISOString() });
@@ -142,19 +177,21 @@ export function createApp(dataPath?: string) {
   // Public + optional authenticated bootstrap
   app.get('/api/bootstrap', optionalAuth, async (req: AuthenticatedRequest, res) => {
     const state = getState();
-    const [fsProducts, fsCampaigns, fsZones, fsOrders] = await Promise.all([
-      fetchFirestoreProducts<Product>(),
-      fetchFirestoreCollection<typeof state.campaigns[number]>('campaigns'),
-      fetchFirestoreCollection<typeof state.deliveryZones[number]>('deliveryZones'),
-      fetchFirestoreCollection<typeof state.orders[number]>('orders'),
-    ]);
-    const products = fsProducts ?? state.products;
-    const campaigns = fsCampaigns && fsCampaigns.length > 0 ? fsCampaigns : state.campaigns;
-    const deliveryZones = fsZones && fsZones.length > 0 ? fsZones : state.deliveryZones;
-    const orders = fsOrders && fsOrders.length > 0 ? fsOrders : state.orders;
     const isCustomer = req.auth?.role === 'customer';
+    const [products, campaigns, deliveryZones, orders, settings, accounts] = await Promise.all([
+      loadProducts(state.products),
+      loadCollection<typeof state.campaigns[number]>('campaigns', state.campaigns),
+      loadCollection<typeof state.deliveryZones[number]>('deliveryZones', state.deliveryZones),
+      isCustomer
+        ? loadCollection<typeof state.orders[number]>('orders', state.orders)
+        : Promise.resolve([] as typeof state.orders),
+      loadSettings(state.settings),
+      isCustomer
+        ? loadCollection<typeof state.accounts[number]>('accounts', state.accounts)
+        : Promise.resolve([] as typeof state.accounts),
+    ]);
     const customer = isCustomer
-      ? state.accounts.find((a) => a.id === req.auth?.uid) ?? null
+      ? accounts.find((a) => a.id === req.auth?.uid) ?? null
       : null;
 
     const sanitizedCustomer = customer
@@ -178,22 +215,23 @@ export function createApp(dataPath?: string) {
       products: products.filter((p) => p.active),
       campaigns: campaigns.filter((c) => c.active),
       deliveryZones: deliveryZones.filter((z) => z.active),
-      settings: state.settings,
+      settings,
       customer: sanitizedCustomer,
       orders: customerOrders,
     });
   });
 
   // Customer Auth
-  app.post('/api/auth/register', (req, res) => {
+  app.post('/api/auth/register', async (req, res) => {
     const { name, email, phone, password } = req.body ?? {};
     if (!name?.trim() || !email?.trim() || !phone?.trim() || !password || String(password).length < 6) {
       res.status(400).json({ error: 'Name, email, phone, and password (min 6 chars) are required.' });
       return;
     }
     const state = getState();
+    const accounts = await loadCollection<typeof state.accounts[number]>('accounts', state.accounts);
     const normalizedEmail = String(email).trim().toLowerCase();
-    if (state.accounts.some((a) => a.email.toLowerCase() === normalizedEmail)) {
+    if (accounts.some((a) => a.email.toLowerCase() === normalizedEmail)) {
       res.status(409).json({ error: 'An account with this email already exists.' });
       return;
     }
@@ -211,9 +249,12 @@ export function createApp(dataPath?: string) {
     };
     const next = {
       ...state,
-      accounts: [newAccount, ...state.accounts],
+      accounts: [newAccount, ...accounts],
     };
     commitState(next);
+    if (useFirestore) {
+      await upsertFirestoreDoc('accounts', newAccount as unknown as { id: string } & Record<string, unknown>);
+    }
     const token = signAuthToken({ uid: newId, email: normalizedEmail, role: 'customer' });
     res.status(201).json({
       token,
@@ -230,11 +271,12 @@ export function createApp(dataPath?: string) {
     });
   });
 
-  app.post('/api/auth/login', (req, res) => {
+  app.post('/api/auth/login', async (req, res) => {
     const { email, password } = req.body ?? {};
     const state = getState();
+    const accounts = await loadCollection<typeof state.accounts[number]>('accounts', state.accounts);
     const normalizedEmail = String(email ?? '').trim().toLowerCase();
-    const account = state.accounts.find((a) => a.email.toLowerCase() === normalizedEmail);
+    const account = accounts.find((a) => a.email.toLowerCase() === normalizedEmail);
     if (!account || !verifyPassword(String(password ?? ''), account.demoPassword)) {
       res.status(401).json({ error: 'Invalid email or password.' });
       return;
@@ -277,8 +319,7 @@ export function createApp(dataPath?: string) {
   app.post('/api/coupons/validate', async (req, res) => {
     const { code, subtotalKes } = req.body ?? {};
     const state = getState();
-    const fsCoupons = await fetchFirestoreCollection<typeof state.coupons[number]>('coupons');
-    const coupons = fsCoupons && fsCoupons.length > 0 ? fsCoupons : state.coupons;
+    const coupons = await loadCollection<typeof state.coupons[number]>('coupons', state.coupons);
     const result = validateCouponCode({ ...state, coupons }, String(code ?? ''), Number(subtotalKes ?? 0));
     if (!result.ok) {
       res.status(400).json(result);
@@ -295,16 +336,20 @@ export function createApp(dataPath?: string) {
       res.status(400).json({ error: 'Cart items are required.' });
       return;
     }
-    const [fsProducts, fsCoupons, fsZones] = await Promise.all([
-      fetchFirestoreProducts<Product>(),
-      fetchFirestoreCollection<typeof state.coupons[number]>('coupons'),
-      fetchFirestoreCollection<typeof state.deliveryZones[number]>('deliveryZones'),
+    const [products, coupons, deliveryZones, orders, settings] = await Promise.all([
+      loadProducts(state.products),
+      loadCollection<typeof state.coupons[number]>('coupons', state.coupons),
+      loadCollection<typeof state.deliveryZones[number]>('deliveryZones', state.deliveryZones),
+      loadCollection<typeof state.orders[number]>('orders', state.orders),
+      loadSettings(state.settings),
     ]);
     const hydratedState = {
       ...state,
-      products: fsProducts ?? state.products,
-      coupons: fsCoupons && fsCoupons.length > 0 ? fsCoupons : state.coupons,
-      deliveryZones: fsZones && fsZones.length > 0 ? fsZones : state.deliveryZones,
+      products,
+      coupons,
+      deliveryZones,
+      orders,
+      settings,
       cart: items,
       appliedCouponCode: couponCode ? String(couponCode) : null,
       activeCustomerId: req.auth?.role === 'customer' ? req.auth.uid : null,
@@ -322,13 +367,15 @@ export function createApp(dataPath?: string) {
       products: result.state.products,
       orders: result.state.orders,
     });
-    await upsertFirestoreDoc('orders', result.order as unknown as { id: string } & Record<string, unknown>);
-    const orderedProductIds = new Set(result.order.items.map((i) => i.productId));
-    await Promise.all(
-      result.state.products
-        .filter((p) => orderedProductIds.has(p.id))
-        .map((p) => upsertFirestoreProduct(p as unknown as { id: string } & Record<string, unknown>)),
-    );
+    if (useFirestore) {
+      await upsertFirestoreDoc('orders', result.order as unknown as { id: string } & Record<string, unknown>);
+      const orderedProductIds = new Set(result.order.items.map((i) => i.productId));
+      await Promise.all(
+        result.state.products
+          .filter((p) => orderedProductIds.has(p.id))
+          .map((p) => upsertFirestoreProduct(p as unknown as { id: string } & Record<string, unknown>)),
+      );
+    }
     res.status(201).json({ order: result.order });
   });
 
@@ -341,8 +388,7 @@ export function createApp(dataPath?: string) {
       return;
     }
     const state = getState();
-    const fsOrders = await fetchFirestoreCollection<typeof state.orders[number]>('orders');
-    const orders = fsOrders && fsOrders.length > 0 ? fsOrders : state.orders;
+    const orders = await loadCollection<typeof state.orders[number]>('orders', state.orders);
     const order = orders.find((o) => o.orderNumber.toUpperCase() === orderNumber);
     if (!order) {
       res.status(404).json({ error: 'Order not found.' });
@@ -373,12 +419,10 @@ export function createApp(dataPath?: string) {
   // Order cancellation
   app.post('/api/orders/:id/cancel', optionalAuth, async (req: AuthenticatedRequest, res) => {
     const state = getState();
-    const [fsOrders, fsProducts] = await Promise.all([
-      fetchFirestoreCollection<typeof state.orders[number]>('orders'),
-      fetchFirestoreProducts<Product>(),
+    const [orders, products] = await Promise.all([
+      loadCollection<typeof state.orders[number]>('orders', state.orders),
+      loadProducts(state.products),
     ]);
-    const orders = fsOrders && fsOrders.length > 0 ? fsOrders : state.orders;
-    const products = fsProducts ?? state.products;
     const order = orders.find((o) => o.id === req.params.id);
     if (!order) {
       res.status(404).json({ error: 'Order not found.' });
@@ -393,7 +437,7 @@ export function createApp(dataPath?: string) {
     }
     commitState({ ...state, products: result.state.products, orders: result.state.orders });
     const cancelledOrder = result.state.orders.find((o) => o.id === order.id);
-    if (cancelledOrder) {
+    if (cancelledOrder && useFirestore) {
       await upsertFirestoreDoc('orders', cancelledOrder as unknown as { id: string } & Record<string, unknown>);
       const restoredIds = new Set(cancelledOrder.items.map((i) => i.productId));
       await Promise.all(
@@ -408,16 +452,18 @@ export function createApp(dataPath?: string) {
   // Returns
   app.post('/api/returns', optionalAuth, async (req, res) => {
     const state = getState();
-    const fsOrders = await fetchFirestoreCollection<typeof state.orders[number]>('orders');
-    const orders = fsOrders && fsOrders.length > 0 ? fsOrders : state.orders;
-    const result = createReturnRequest({ ...state, orders }, req.body);
+    const [orders, returns] = await Promise.all([
+      loadCollection<typeof state.orders[number]>('orders', state.orders),
+      loadCollection<typeof state.returns[number]>('returns', state.returns),
+    ]);
+    const result = createReturnRequest({ ...state, orders, returns }, req.body);
     if (result.error) {
       res.status(400).json({ error: result.error });
       return;
     }
     commitState({ ...state, returns: result.state.returns });
     const createdReturn = result.state.returns[0];
-    if (createdReturn) {
+    if (createdReturn && useFirestore) {
       await upsertFirestoreDoc('returns', createdReturn as unknown as { id: string } & Record<string, unknown>);
     }
     res.status(201).json({ ok: true, returns: result.state.returns });
@@ -426,10 +472,14 @@ export function createApp(dataPath?: string) {
   // Support tickets
   app.post('/api/support/tickets', async (req, res) => {
     const state = getState();
-    const next = createSupportTicket(state, req.body);
-    commitState({ ...state, supportTickets: next.supportTickets });
-    const createdTicket = next.supportTickets[0];
-    if (createdTicket) {
+    const tickets = await loadCollection<typeof state.tickets[number]>(
+      'supportTickets',
+      state.tickets,
+    );
+    const next = createSupportTicket({ ...state, tickets }, req.body);
+    commitState({ ...state, tickets: next.tickets });
+    const createdTicket = next.tickets[0];
+    if (createdTicket && useFirestore) {
       await upsertFirestoreDoc('supportTickets', createdTicket as unknown as { id: string } & Record<string, unknown>);
     }
     res.status(201).json({ ok: true, ticket: createdTicket });
@@ -438,12 +488,11 @@ export function createApp(dataPath?: string) {
   // Product reviews
   app.post('/api/products/:id/reviews', async (req, res) => {
     const state = getState();
-    const fsProducts = await fetchFirestoreProducts<Product>();
-    const products = fsProducts ?? state.products;
+    const products = await loadProducts(state.products);
     const next = addDemoReview({ ...state, products }, req.params.id, req.body);
     commitState({ ...state, products: next.products });
     const updatedProduct = next.products.find((p) => p.id === req.params.id);
-    if (updatedProduct) {
+    if (updatedProduct && useFirestore) {
       await upsertFirestoreProduct(updatedProduct as unknown as { id: string } & Record<string, unknown>);
     }
     res.status(201).json({ ok: true });
@@ -452,13 +501,14 @@ export function createApp(dataPath?: string) {
   // Customer Account mutations
   app.post('/api/account/wishlist', requireAuth, async (req: AuthenticatedRequest, res) => {
     const state = getState();
+    const accounts = await loadCollection<typeof state.accounts[number]>('accounts', state.accounts);
     const next = toggleWishlist(
-      { ...state, activeCustomerId: req.auth!.uid },
+      { ...state, accounts, activeCustomerId: req.auth!.uid },
       String(req.body?.productId ?? ''),
     );
     commitState({ ...state, accounts: next.accounts });
     const acc = next.accounts.find((a) => a.id === req.auth!.uid);
-    if (acc) {
+    if (acc && useFirestore) {
       await upsertFirestoreDoc('accounts', acc as unknown as { id: string } & Record<string, unknown>);
     }
     res.json({ ok: true });
@@ -466,10 +516,11 @@ export function createApp(dataPath?: string) {
 
   app.post('/api/account/addresses', requireAuth, async (req: AuthenticatedRequest, res) => {
     const state = getState();
-    const next = addOrUpdateCustomerAddress(state, req.auth!.uid, req.body);
+    const accounts = await loadCollection<typeof state.accounts[number]>('accounts', state.accounts);
+    const next = addOrUpdateCustomerAddress({ ...state, accounts }, req.auth!.uid, req.body);
     commitState({ ...state, accounts: next.accounts });
     const acc = next.accounts.find((a) => a.id === req.auth!.uid);
-    if (acc) {
+    if (acc && useFirestore) {
       await upsertFirestoreDoc('accounts', acc as unknown as { id: string } & Record<string, unknown>);
     }
     res.json({ ok: true });
@@ -477,25 +528,38 @@ export function createApp(dataPath?: string) {
 
   app.delete('/api/account/addresses/:addressId', requireAuth, async (req: AuthenticatedRequest, res) => {
     const state = getState();
-    const next = deleteCustomerAddress(state, req.auth!.uid, req.params.addressId);
+    const accounts = await loadCollection<typeof state.accounts[number]>('accounts', state.accounts);
+    const next = deleteCustomerAddress({ ...state, accounts }, req.auth!.uid, req.params.addressId);
     commitState({ ...state, accounts: next.accounts });
     const acc = next.accounts.find((a) => a.id === req.auth!.uid);
-    if (acc) {
+    if (acc && useFirestore) {
       await upsertFirestoreDoc('accounts', acc as unknown as { id: string } & Record<string, unknown>);
     }
     res.json({ ok: true });
   });
 
   // Newsletter
-  app.post('/api/newsletter', (req, res) => {
+  app.post('/api/newsletter', async (req, res) => {
     const email = String(req.body?.email ?? '').trim();
     if (!email || !email.includes('@')) {
       res.status(400).json({ error: 'Please enter a valid email address.' });
       return;
     }
     const state = getState();
-    const next = subscribeNewsletterEmail(state, email);
-    commitState({ ...state, newsletterSubscriptions: next.newsletterSubscriptions });
+    const newsletterSubscriptions = await loadCollection<typeof state.newsletterSubscriptions[number]>(
+      'newsletterSubscriptions',
+      state.newsletterSubscriptions,
+    );
+    const next = subscribeNewsletterEmail({ ...state, newsletterSubscriptions }, email);
+    commitState({ ...state, newsletterSubscriptions: next.state.newsletterSubscriptions });
+    const normalizedEmail = email.toLowerCase();
+    if (!next.alreadySubscribed && useFirestore) {
+      await upsertFirestoreDoc('newsletterSubscriptions', {
+        id: normalizedEmail.replace(/[^a-z0-9]+/g, '_'),
+        email: normalizedEmail,
+        subscribedAt: new Date().toISOString(),
+      });
+    }
     res.status(201).json({ ok: true });
   });
 
@@ -503,54 +567,55 @@ export function createApp(dataPath?: string) {
   app.get('/api/staff/state', requireStaff, async (_req, res) => {
     const state = getState();
     const [
-      fsProducts,
-      fsOrders,
-      fsReturns,
-      fsTickets,
-      fsCoupons,
-      fsCampaigns,
-      fsZones,
-      fsAccounts,
+      products,
+      orders,
+      returns,
+      tickets,
+      coupons,
+      campaigns,
+      deliveryZones,
+      accounts,
+      settings,
+      newsletterSubscriptions,
     ] = await Promise.all([
-      fetchFirestoreProducts<Product>(),
-      fetchFirestoreCollection<typeof state.orders[number]>('orders'),
-      fetchFirestoreCollection<typeof state.returns[number]>('returns'),
-      fetchFirestoreCollection<typeof state.supportTickets[number]>('supportTickets'),
-      fetchFirestoreCollection<typeof state.coupons[number]>('coupons'),
-      fetchFirestoreCollection<typeof state.campaigns[number]>('campaigns'),
-      fetchFirestoreCollection<typeof state.deliveryZones[number]>('deliveryZones'),
-      fetchFirestoreCollection<typeof state.accounts[number]>('accounts'),
+      loadProducts(state.products),
+      loadCollection<typeof state.orders[number]>('orders', state.orders),
+      loadCollection<typeof state.returns[number]>('returns', state.returns),
+      loadCollection<typeof state.tickets[number]>('supportTickets', state.tickets),
+      loadCollection<typeof state.coupons[number]>('coupons', state.coupons),
+      loadCollection<typeof state.campaigns[number]>('campaigns', state.campaigns),
+      loadCollection<typeof state.deliveryZones[number]>('deliveryZones', state.deliveryZones),
+      loadCollection<typeof state.accounts[number]>('accounts', state.accounts),
+      loadSettings(state.settings),
+      loadCollection<typeof state.newsletterSubscriptions[number]>(
+        'newsletterSubscriptions',
+        state.newsletterSubscriptions,
+      ),
     ]);
-    const products = fsProducts ?? state.products;
-    const orders = fsOrders && fsOrders.length > 0 ? fsOrders : state.orders;
-    const returns = fsReturns && fsReturns.length > 0 ? fsReturns : state.returns;
-    const supportTickets = fsTickets && fsTickets.length > 0 ? fsTickets : state.supportTickets;
-    const coupons = fsCoupons && fsCoupons.length > 0 ? fsCoupons : state.coupons;
-    const campaigns = fsCampaigns && fsCampaigns.length > 0 ? fsCampaigns : state.campaigns;
-    const deliveryZones = fsZones && fsZones.length > 0 ? fsZones : state.deliveryZones;
-    const accounts = fsAccounts && fsAccounts.length > 0 ? fsAccounts : state.accounts;
 
     const analytics = computeDemoAnalytics({
       ...state,
       products,
       orders,
       returns,
-      supportTickets,
+      tickets,
       coupons,
       campaigns,
       deliveryZones,
       accounts,
+      settings,
+      newsletterSubscriptions,
     });
     res.json({
       products,
       orders,
       returns,
-      supportTickets,
+      tickets,
       coupons,
       campaigns,
       deliveryZones,
-      settings: state.settings,
-      newsletterSubscriptions: state.newsletterSubscriptions,
+      settings,
+      newsletterSubscriptions,
       accounts: accounts.map(({ demoPassword: _pw, ...rest }) => rest),
       analytics,
     });
@@ -558,7 +623,8 @@ export function createApp(dataPath?: string) {
 
   app.post('/api/staff/orders/:id/verify-payment', requireStaff, async (req, res) => {
     const state = getState();
-    const order = state.orders.find((o) => o.id === req.params.id);
+    const orders = await loadCollection<typeof state.orders[number]>('orders', state.orders);
+    const order = orders.find((o) => o.id === req.params.id);
     if (!order) {
       res.status(404).json({ error: 'Order not found' });
       return;
@@ -569,14 +635,14 @@ export function createApp(dataPath?: string) {
       return;
     }
     const next = verifyOrderPaymentByStaff(
-      state,
+      { ...state, orders },
       req.params.id,
       outcome,
       String(req.body.staffNote ?? ''),
     );
     commitState({ ...state, orders: next.orders });
     const updatedOrder = next.orders.find((o) => o.id === req.params.id);
-    if (updatedOrder) {
+    if (updatedOrder && useFirestore) {
       await upsertFirestoreDoc('orders', updatedOrder as unknown as { id: string } & Record<string, unknown>);
     }
     res.json({ ok: true });
@@ -584,7 +650,8 @@ export function createApp(dataPath?: string) {
 
   app.post('/api/staff/orders/:id/advance', requireStaff, async (req, res) => {
     const state = getState();
-    const order = state.orders.find((o) => o.id === req.params.id);
+    const orders = await loadCollection<typeof state.orders[number]>('orders', state.orders);
+    const order = orders.find((o) => o.id === req.params.id);
     if (!order) {
       res.status(404).json({ error: 'Order not found' });
       return;
@@ -593,10 +660,10 @@ export function createApp(dataPath?: string) {
       res.status(400).json({ error: 'nextStatus is required' });
       return;
     }
-    const next = advanceOrderStatusByStaff(state, req.params.id, req.body.nextStatus, req.body.courierNote);
+    const next = advanceOrderStatusByStaff({ ...state, orders }, req.params.id, req.body.nextStatus, req.body.courierNote);
     commitState({ ...state, orders: next.orders });
     const updatedOrder = next.orders.find((o) => o.id === req.params.id);
-    if (updatedOrder) {
+    if (updatedOrder && useFirestore) {
       await upsertFirestoreDoc('orders', updatedOrder as unknown as { id: string } & Record<string, unknown>);
     }
     res.json({ ok: true });
@@ -609,15 +676,16 @@ export function createApp(dataPath?: string) {
       res.status(400).json({ error: 'productId, variantId, and non-negative nextStock are required' });
       return;
     }
+    const products = await loadProducts(state.products);
     const next = adjustVariantStockByStaff(
-      state,
+      { ...state, products },
       req.body.productId,
       req.body.variantId,
       Math.floor(nextStock),
     );
     commitState({ ...state, products: next.products });
     const updatedProduct = next.products.find((p) => p.id === req.body.productId);
-    if (updatedProduct) {
+    if (updatedProduct && useFirestore) {
       await upsertFirestoreProduct(updatedProduct as unknown as { id: string } & Record<string, unknown>);
     }
     res.json({ ok: true });
@@ -629,12 +697,13 @@ export function createApp(dataPath?: string) {
       res.status(400).json({ error: 'Product name is required' });
       return;
     }
-    const next = upsertProductByStaff(state, req.body);
+    const products = await loadProducts(state.products);
+    const next = upsertProductByStaff({ ...state, products }, req.body);
     commitState({ ...state, products: next.products });
     const saved = req.body.id
       ? next.products.find((p) => p.id === req.body.id)
       : next.products[0];
-    if (saved) {
+    if (saved && useFirestore) {
       await upsertFirestoreProduct(saved as unknown as { id: string } & Record<string, unknown>);
     }
     res.json({ ok: true });
@@ -642,7 +711,11 @@ export function createApp(dataPath?: string) {
 
   app.post('/api/staff/returns/:id/status', requireStaff, async (req, res) => {
     const state = getState();
-    const ret = state.returns.find((r) => r.id === req.params.id);
+    const [returns, orders] = await Promise.all([
+      loadCollection<typeof state.returns[number]>('returns', state.returns),
+      loadCollection<typeof state.orders[number]>('orders', state.orders),
+    ]);
+    const ret = returns.find((r) => r.id === req.params.id);
     if (!ret) {
       res.status(404).json({ error: 'Return request not found' });
       return;
@@ -651,10 +724,10 @@ export function createApp(dataPath?: string) {
       res.status(400).json({ error: 'Return status is required' });
       return;
     }
-    const next = updateReturnStatusByStaff(state, req.params.id, req.body.status, req.body.staffNote);
+    const next = updateReturnStatusByStaff({ ...state, returns, orders }, req.params.id, req.body.status, req.body.staffNote);
     commitState({ ...state, returns: next.returns, orders: next.orders });
     const updatedReturn = next.returns.find((r) => r.id === req.params.id);
-    if (updatedReturn) {
+    if (updatedReturn && useFirestore) {
       await upsertFirestoreDoc('returns', updatedReturn as unknown as { id: string } & Record<string, unknown>);
     }
     res.json({ ok: true });
@@ -662,7 +735,11 @@ export function createApp(dataPath?: string) {
 
   app.post('/api/staff/tickets/:id/reply', requireStaff, async (req, res) => {
     const state = getState();
-    const ticket = state.supportTickets.find((t) => t.id === req.params.id);
+    const tickets = await loadCollection<typeof state.tickets[number]>(
+      'supportTickets',
+      state.tickets,
+    );
+    const ticket = tickets.find((t) => t.id === req.params.id);
     if (!ticket) {
       res.status(404).json({ error: 'Support ticket not found' });
       return;
@@ -671,10 +748,10 @@ export function createApp(dataPath?: string) {
       res.status(400).json({ error: 'replyBody is required' });
       return;
     }
-    const next = replyToTicketByStaff(state, req.params.id, req.body.replyBody, req.body.nextStatus);
-    commitState({ ...state, supportTickets: next.supportTickets });
-    const updatedTicket = next.supportTickets.find((t) => t.id === req.params.id);
-    if (updatedTicket) {
+    const next = replyToTicketByStaff({ ...state, tickets }, req.params.id, req.body.replyBody, req.body.nextStatus);
+    commitState({ ...state, tickets: next.tickets });
+    const updatedTicket = next.tickets.find((t) => t.id === req.params.id);
+    if (updatedTicket && useFirestore) {
       await upsertFirestoreDoc('supportTickets', updatedTicket as unknown as { id: string } & Record<string, unknown>);
     }
     res.json({ ok: true });
@@ -682,10 +759,11 @@ export function createApp(dataPath?: string) {
 
   app.post('/api/staff/coupons', requireStaff, async (req, res) => {
     const state = getState();
-    const next = upsertCouponByStaff(state, req.body);
+    const coupons = await loadCollection<typeof state.coupons[number]>('coupons', state.coupons);
+    const next = upsertCouponByStaff({ ...state, coupons }, req.body);
     commitState({ ...state, coupons: next.coupons });
     const saved = req.body.id ? next.coupons.find((c) => c.id === req.body.id) : next.coupons[0];
-    if (saved) {
+    if (saved && useFirestore) {
       await upsertFirestoreDoc('coupons', saved as unknown as { id: string } & Record<string, unknown>);
     }
     res.json({ ok: true });
@@ -693,10 +771,11 @@ export function createApp(dataPath?: string) {
 
   app.post('/api/staff/campaigns', requireStaff, async (req, res) => {
     const state = getState();
-    const next = upsertCampaignByStaff(state, req.body);
+    const campaigns = await loadCollection<typeof state.campaigns[number]>('campaigns', state.campaigns);
+    const next = upsertCampaignByStaff({ ...state, campaigns }, req.body);
     commitState({ ...state, campaigns: next.campaigns });
     const saved = req.body.id ? next.campaigns.find((c) => c.id === req.body.id) : next.campaigns[0];
-    if (saved) {
+    if (saved && useFirestore) {
       await upsertFirestoreDoc('campaigns', saved as unknown as { id: string } & Record<string, unknown>);
     }
     res.json({ ok: true });
@@ -704,10 +783,11 @@ export function createApp(dataPath?: string) {
 
   app.post('/api/staff/delivery-zones', requireStaff, async (req, res) => {
     const state = getState();
-    const next = upsertDeliveryZoneByStaff(state, req.body);
+    const deliveryZones = await loadCollection<typeof state.deliveryZones[number]>('deliveryZones', state.deliveryZones);
+    const next = upsertDeliveryZoneByStaff({ ...state, deliveryZones }, req.body);
     commitState({ ...state, deliveryZones: next.deliveryZones });
     const saved = req.body.id ? next.deliveryZones.find((z) => z.id === req.body.id) : next.deliveryZones[0];
-    if (saved) {
+    if (saved && useFirestore) {
       await upsertFirestoreDoc('deliveryZones', saved as unknown as { id: string } & Record<string, unknown>);
     }
     res.json({ ok: true });
@@ -715,9 +795,12 @@ export function createApp(dataPath?: string) {
 
   app.post('/api/staff/settings', requireStaff, async (req, res) => {
     const state = getState();
-    const next = updateStoreSettingsByStaff(state, req.body);
+    const settings = await loadSettings(state.settings);
+    const next = updateStoreSettingsByStaff({ ...state, settings }, req.body);
     commitState({ ...state, settings: next.settings });
-    await upsertFirestoreDoc('settings', { id: 'store', ...(next.settings as unknown as Record<string, unknown>) });
+    if (useFirestore) {
+      await upsertFirestoreDoc('settings', { id: 'store', ...(next.settings as unknown as Record<string, unknown>) });
+    }
     res.json({ ok: true });
   });
 

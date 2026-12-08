@@ -44,6 +44,7 @@ const giftGuideGroups = [
 export function HomePage() {
   const {
     state,
+    isBootstrapping,
     wishlistIds,
     toggleSavedProduct,
     addItemToBag,
@@ -68,8 +69,11 @@ export function HomePage() {
       coupon.active &&
       coupon.expiresAt >= today,
   );
-  const giftBox = activeProducts.find((product) => product.slug === 'gourmet-gift-box');
-  const seasonalDeals = activeProducts
+  const giftBox =
+    activeProducts.find((product) => product.slug === 'gourmet-gift-box') ??
+    featuredProducts[0] ??
+    activeProducts[0];
+  const discountedDeals = activeProducts
     .filter((product) =>
       product.variants.some(
         (variant) =>
@@ -78,6 +82,10 @@ export function HomePage() {
       ),
     )
     .slice(0, 4);
+  const seasonalDeals =
+    discountedDeals.length > 0
+      ? discountedDeals
+      : activeProducts.filter((product) => product.featured).slice(0, 4);
 
   const handleNewsletterSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -155,7 +163,7 @@ export function HomePage() {
               {christmasCampaign?.title ?? 'Christmas Edit'}
             </h2>
             <p className="mt-2 max-w-md text-sm leading-relaxed text-[#5e5a54]">
-              Browse seasonal picks from the demo collection, including festive gifts and
+              Browse seasonal picks from our curated collection, including festive gifts and
               electronics.
             </p>
             {festiveCoupon && (
@@ -174,8 +182,7 @@ export function HomePage() {
               </div>
             )}
             <p className="mt-2 text-xs text-[#77736d]">
-              Demo offer and sample catalog pricing. Enter the code in your cart; expiry and
-              eligibility are checked there.
+              Enter promo codes in your cart; expiry and eligibility are checked at checkout.
             </p>
             <Link
               to="/shop?category=Electronics&view=deals"
@@ -192,9 +199,9 @@ export function HomePage() {
                   <Gift className="h-3.5 w-3.5" aria-hidden="true" />
                   Gift pick
                 </span>
-                <h3 className="text-xl font-bold text-[#24221f]">Gourmet gift boxes</h3>
+                <h3 className="text-xl font-bold text-[#24221f]">{giftBox.name}</h3>
                 <p className="text-xs leading-relaxed text-[#77736d]">
-                  A Kenyan pantry-inspired gift idea, available in the sample catalog.
+                  {giftBox.shortDescription || 'Curated gift selection ready for Kenya-wide delivery.'}
                 </p>
               </div>
               <ProductCard
@@ -284,7 +291,7 @@ export function HomePage() {
             <h2 className="text-lg font-bold tracking-[-0.02em] text-[#24221f]">
               Shop by Category
             </h2>
-            <p className="mt-1 text-xs text-[#77736d]">Explore the full sample catalog.</p>
+            <p className="mt-1 text-xs text-[#77736d]">Explore our full product catalog.</p>
           </div>
           <Link
             to="/shop"
@@ -333,30 +340,36 @@ export function HomePage() {
           </Link>
         </div>
         <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-5">
-          {featuredProducts.map((product) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              isWishlisted={wishlistIds.includes(product.id)}
-              onToggleWishlist={toggleSavedProduct}
-              onQuickAdd={(productId, variantId) => addItemToBag(productId, variantId, 1)}
-            />
-          ))}
+          {isBootstrapping && featuredProducts.length === 0
+            ? Array.from({ length: 5 }, (_, idx) => (
+                <div
+                  key={idx}
+                  className="h-[290px] rounded-lg border border-[#efede8] bg-[#f5f4f1] animate-pulse"
+                />
+              ))
+            : featuredProducts.map((product) => (
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  isWishlisted={wishlistIds.includes(product.id)}
+                  onToggleWishlist={toggleSavedProduct}
+                  onQuickAdd={(productId, variantId) => addItemToBag(productId, variantId, 1)}
+                />
+              ))}
         </div>
       </section>
 
       <section
-        aria-label="Storefront demo information"
+        aria-label="Storefront guarantee"
         className="rounded-xl border border-[#e9e6df] bg-[#faf9f6] p-5 sm:p-6"
       >
         <div className="flex items-start gap-3">
           <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#526b55]" aria-hidden="true" />
           <div>
-            <h2 className="text-sm font-bold text-[#24221f]">Storefront preview</h2>
+            <h2 className="text-sm font-bold text-[#24221f]">Kenya-wide delivery &amp; secure checkout</h2>
             <p className="mt-1 text-xs leading-relaxed text-[#5e5a54]">
-              This is a local demo. Catalog details, ratings, prices, discounts, stock and delivery
-              information are sample data; checkout and M-Pesa/COD flows are simulated. No live
-              purchase or delivery is placed.
+              All prices are listed in KES with transparent delivery fees across Nairobi, Kiambu,
+              Mombasa, Kisumu, and Nakuru.
             </p>
           </div>
         </div>
@@ -374,7 +387,7 @@ export function HomePage() {
           <div className="flex-1 space-y-0.5">
             <h2 className="text-base font-bold text-[#24221f] sm:text-lg">Seasonal updates</h2>
             <p className="text-xs text-[#4f4b45]">
-              Newsletter signups are saved locally in this demo only.
+              Subscribe for new arrivals, festive offers, and restock alerts.
             </p>
           </div>
           <div className="w-full md:w-[390px] space-y-1.5">

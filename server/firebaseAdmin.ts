@@ -122,6 +122,37 @@ function toFirestoreValue(val: unknown): Record<string, unknown> {
   return { stringValue: String(val) };
 }
 
+export async function fetchFirestoreDoc<T = unknown>(
+  collectionName: string,
+  docId: string,
+): Promise<T | null> {
+  const sa = loadServiceAccountKey();
+  if (!sa) return null;
+  try {
+    const token = await getFirestoreAccessToken(sa);
+    const url = `https://firestore.googleapis.com/v1/projects/${sa.project_id}/databases/(default)/documents/${encodeURIComponent(collectionName)}/${encodeURIComponent(docId)}`;
+    const res = await fetch(url, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    if (!res.ok) return null;
+    const doc = (await res.json()) as {
+      name?: string;
+      fields?: Record<string, Record<string, unknown>>;
+    };
+    if (!doc.fields) return null;
+    const obj: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(doc.fields)) {
+      obj[k] = fromFirestoreValue(v);
+    }
+    if (!obj.id) {
+      obj.id = docId;
+    }
+    return obj as T;
+  } catch {
+    return null;
+  }
+}
+
 export async function fetchFirestoreCollection<T = unknown>(collectionName: string): Promise<T[] | null> {
   const sa = loadServiceAccountKey();
   if (!sa) return null;
@@ -229,11 +260,8 @@ export async function fetchFirestoreProducts<T = unknown>(): Promise<T[] | null>
     const items = (body.documents ?? []).map((doc) =>
       fromFirestoreValue({ mapValue: { fields: doc.fields ?? {} } }),
     );
-    if (items.length > 0) {
-      cachedProducts = { data: items, expiresAt: Date.now() + 60_000 };
-      return items as T[];
-    }
-    return null;
+    cachedProducts = { data: items, expiresAt: Date.now() + 60_000 };
+    return items as T[];
   } catch {
     return null;
   }

@@ -107,39 +107,22 @@ export function AccountPage() {
 
             {authTab === 'signin' ? (
               <form
-                onSubmit={(e) => {
+                onSubmit={async (e) => {
                   e.preventDefault();
-                  setAuthError(signIn(loginEmail, loginPass));
+                  setAuthError(await signIn(loginEmail, loginPass));
                 }}
                 className="space-y-3"
               >
                 <p className="text-xs text-[#77736d]">
-                  Simulated sign-in using localStorage only. Seeded demo accounts (password{' '}
-                  <span className="font-mono text-[#24221f]">demo-password</span>):
+                  Sign in with your email and password to view orders and saved addresses.
                 </p>
-                <div className="flex flex-wrap gap-1.5">
-                  {state.accounts.slice(0, 3).map((acc) => (
-                    <button
-                      key={acc.id}
-                      type="button"
-                      onClick={() => {
-                        setLoginEmail(acc.email);
-                        setLoginPass(acc.demoPassword);
-                        setAuthError(null);
-                      }}
-                      className="px-2.5 py-1 text-[11px] font-medium border border-[#dedad2] bg-[#f5f2eb] rounded hover:bg-[#eee9df] cursor-pointer"
-                    >
-                      {acc.name}
-                    </button>
-                  ))}
-                </div>
                 <input
                   type="email"
                   required
                   value={loginEmail}
                   onChange={(e) => setLoginEmail(e.target.value)}
-                  placeholder="Demo email"
-                  aria-label="Demo email"
+                  placeholder="Email address"
+                  aria-label="Email address"
                   className="w-full px-3 py-2 text-sm bg-white border border-[#dedad2] rounded-[6px]"
                 />
                 <input
@@ -147,8 +130,8 @@ export function AccountPage() {
                   required
                   value={loginPass}
                   onChange={(e) => setLoginPass(e.target.value)}
-                  placeholder="Demo password"
-                  aria-label="Demo password"
+                  placeholder="Password"
+                  aria-label="Password"
                   className="w-full px-3 py-2 text-sm bg-white border border-[#dedad2] rounded-[6px]"
                 />
                 {authError && <p className="text-xs text-[#b94b42]">{authError}</p>}
@@ -161,10 +144,10 @@ export function AccountPage() {
               </form>
             ) : (
               <form
-                onSubmit={(e) => {
+                onSubmit={async (e) => {
                   e.preventDefault();
                   setAuthError(
-                    registerAccount({
+                    await registerAccount({
                       name: regName,
                       email: regEmail,
                       phone: regPhone,
