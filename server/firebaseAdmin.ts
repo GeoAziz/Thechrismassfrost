@@ -10,6 +10,22 @@ export interface ServiceAccountKey {
 }
 
 export function loadServiceAccountKey(): ServiceAccountKey | null {
+  const inlineJson = process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
+  if (inlineJson) {
+    try {
+      const parsed = JSON.parse(inlineJson) as Partial<ServiceAccountKey>;
+      if (parsed.project_id && parsed.private_key && parsed.client_email) {
+        return {
+          project_id: parsed.project_id,
+          private_key: parsed.private_key,
+          client_email: parsed.client_email,
+          token_uri: parsed.token_uri || 'https://oauth2.googleapis.com/token',
+        };
+      }
+    } catch {
+      // Fall through to file-based lookup
+    }
+  }
   const credPath =
     process.env.GOOGLE_APPLICATION_CREDENTIALS ||
     path.resolve(process.cwd(), 'serviceAccountkey.json.json');
