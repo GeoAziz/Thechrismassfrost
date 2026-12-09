@@ -1,19 +1,22 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowRight, Gift, Sparkles, Tag } from 'lucide-react';
 import { ProductCard } from '../components/ProductCard';
 import { QuickViewModal } from '../components/QuickViewModal';
 import { useDemoStore } from '../context/DemoStoreContext';
 import { formatKes } from '../lib/demoRepository';
+import { apiRequest } from '../services/apiClient';
 import type { Product } from '../types/store';
 
 interface CollectionMeta {
+  id?: string;
   slug: string;
   eyebrow: string;
   title: string;
   description: string;
   image: string;
-  categories: string[];
+  productIds?: string[];
+  categories?: string[];
 }
 
 const CURATED_COLLECTIONS: CollectionMeta[] = [
@@ -254,16 +257,38 @@ export function CollectionsPage() {
   const { slug } = useParams();
   const { state, wishlistIds, toggleSavedProduct, addItemToBag } = useDemoStore();
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
+  const [collections, setCollections] = useState<CollectionMeta[]>(CURATED_COLLECTIONS);
+
+  useEffect(() => {
+    let active = true;
+    apiRequest<{ collections: CollectionMeta[] }>('/api/collections')
+      .then((res) => {
+        if (active && res.ok && Array.isArray(res.data.collections) && res.data.collections.length > 0) {
+          setCollections(res.data.collections);
+        }
+      })
+      .catch(() => {
+        // Fallback to CURATED_COLLECTIONS when running without live API
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const activeProducts = state.products.filter((p) => p.active);
   const activeCollection = slug
-    ? CURATED_COLLECTIONS.find((c) => c.slug === slug) ?? CURATED_COLLECTIONS[0]
+    ? collections.find((c) => c.slug === slug) ?? collections[0]
     : null;
 
   if (activeCollection) {
-    const items = activeProducts.filter((p) =>
-      activeCollection.categories.includes(p.category),
-    );
+    const items =
+      Array.isArray(activeCollection.productIds) && activeCollection.productIds.length > 0
+        ? activeCollection.productIds
+            .map((id) => activeProducts.find((p) => p.id === id))
+            .filter((p): p is Product => Boolean(p))
+        : activeProducts.filter((p) =>
+            (activeCollection.categories ?? []).includes(p.category),
+          );
     const displayItems = items.length > 0 ? items : activeProducts.slice(0, 8);
 
     return (
@@ -312,7 +337,7 @@ export function CollectionsPage() {
         description="Explore considered edits designed around how we gather, host, and give this December."
       />
       <div className="max-w-[1280px] mx-auto px-5 sm:px-7 py-12 grid grid-cols-1 md:grid-cols-3 gap-6">
-        {CURATED_COLLECTIONS.map((col) => (
+        {collections.map((col) => (
           <Link
             key={col.slug}
             to={`/collections/${col.slug}`}

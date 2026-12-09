@@ -93,6 +93,11 @@ export function createApp(dataPath?: string) {
     res.json({ ok: true, service: 'christnmassfrost-api', timestamp: new Date().toISOString() });
   });
 
+  app.get('/api/collections', async (_req, res) => {
+    const items = await loadCollection<Record<string, unknown>>('collections', []);
+    res.json({ collections: items.filter((c) => c.active !== false) });
+  });
+
   // ==================== PAYMENT ROUTES (STRIPE & PAYPAL) ====================
   app.get('/api/payments/config', (_req, res) => {
     res.json(getPaymentPublicConfig());
