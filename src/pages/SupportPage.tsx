@@ -41,11 +41,11 @@ export function SupportPage() {
 
   return (
     <div className="max-w-[1200px] mx-auto px-4 sm:px-8 py-8 space-y-10">
-      <div className="space-y-2 border-b border-[#e9e6df] pb-5">
+      <div className="space-y-2 border-b border-[#e5dfd2] pb-5">
         <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#9b7752]">
           Placeholder Contact Details &amp; Demo Support Queue
         </p>
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#24221f]">
+        <h1 className="font-serif text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#173f35]">
           Help Center &amp; Store Policies
         </h1>
       </div>
@@ -54,16 +54,16 @@ export function SupportPage() {
         <div className="lg:col-span-6 space-y-6">
           <form
             onSubmit={handleSubmit}
-            className="p-6 bg-white border border-[#e9e6df] rounded-[9px] space-y-4"
+            className="p-6 bg-white border border-[#e5dfd2] rounded-[9px] space-y-4"
           >
             <div className="flex items-center gap-2">
-              <MessageSquare className="w-4 h-4 text-[#b18b58]" aria-hidden="true" />
-              <h2 className="text-lg font-bold text-[#24221f]">Submit Support Inquiry</h2>
+              <MessageSquare className="w-4 h-4 text-[#b89555]" aria-hidden="true" />
+              <h2 className="text-lg font-bold text-[#173f35]">Submit Support Inquiry</h2>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label htmlFor="sup-name" className="block text-xs text-[#4f4b45] mb-1">
+                <label htmlFor="sup-name" className="block text-xs text-[#4a554e] mb-1">
                   Your Name
                 </label>
                 <input
@@ -76,7 +76,7 @@ export function SupportPage() {
                 />
               </div>
               <div>
-                <label htmlFor="sup-email" className="block text-xs text-[#4f4b45] mb-1">
+                <label htmlFor="sup-email" className="block text-xs text-[#4a554e] mb-1">
                   Email
                 </label>
                 <input
@@ -92,7 +92,7 @@ export function SupportPage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label htmlFor="sup-topic" className="block text-xs text-[#4f4b45] mb-1">
+                <label htmlFor="sup-topic" className="block text-xs text-[#4a554e] mb-1">
                   Topic
                 </label>
                 <select
@@ -108,7 +108,7 @@ export function SupportPage() {
                 </select>
               </div>
               <div>
-                <label htmlFor="sup-order" className="block text-xs text-[#4f4b45] mb-1">
+                <label htmlFor="sup-order" className="block text-xs text-[#4a554e] mb-1">
                   Order Number (Optional)
                 </label>
                 <input
@@ -123,7 +123,7 @@ export function SupportPage() {
             </div>
 
             <div>
-              <label htmlFor="sup-subject" className="block text-xs text-[#4f4b45] mb-1">
+              <label htmlFor="sup-subject" className="block text-xs text-[#4a554e] mb-1">
                 Subject
               </label>
               <input
@@ -138,7 +138,7 @@ export function SupportPage() {
             </div>
 
             <div>
-              <label htmlFor="sup-msg" className="block text-xs text-[#4f4b45] mb-1">
+              <label htmlFor="sup-msg" className="block text-xs text-[#4a554e] mb-1">
                 Message
               </label>
               <textarea
@@ -160,14 +160,14 @@ export function SupportPage() {
 
             <button
               type="submit"
-              className="px-5 py-2.5 bg-[#24221f] text-white text-sm font-semibold rounded-[6px] hover:bg-[#3a3631] cursor-pointer"
+              className="px-5 py-2.5 bg-[#173f35] text-white text-sm font-semibold rounded-[6px] hover:bg-[#3a3631] cursor-pointer"
             >
               Submit Support Ticket
             </button>
           </form>
 
-          <div className="p-5 bg-[#f5f2eb] border border-[#e9e6df] rounded-[9px] space-y-3 text-xs text-[#4f4b45]">
-            <h3 className="text-sm font-bold text-[#24221f]">
+          <div className="p-5 bg-[#f5f1e8] border border-[#e5dfd2] rounded-[9px] space-y-3 text-xs text-[#4a554e]">
+            <h3 className="text-sm font-bold text-[#173f35]">
               Placeholder Contact &amp; Legal Notice
             </h3>
             <p>
@@ -186,12 +186,12 @@ export function SupportPage() {
         </div>
 
         <div className="lg:col-span-6 space-y-4">
-          <h2 className="text-lg font-bold text-[#24221f]">
+          <h2 className="text-lg font-bold text-[#173f35]">
             Demo Ticket Threads ({visibleTickets.length})
           </h2>
 
           {visibleTickets.length === 0 ? (
-            <p className="p-6 bg-white border border-[#e9e6df] rounded-[9px] text-sm text-[#77736d]">
+            <p className="p-6 bg-white border border-[#e5dfd2] rounded-[9px] text-sm text-[#677068]">
               No support tickets recorded yet.
             </p>
           ) : (
@@ -199,15 +199,15 @@ export function SupportPage() {
               {visibleTickets.map((ticket) => (
                 <div
                   key={ticket.id}
-                  className="p-5 bg-white border border-[#e9e6df] rounded-[9px] space-y-3"
+                  className="p-5 bg-white border border-[#e5dfd2] rounded-[9px] space-y-3"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <p className="text-xs font-mono text-[#77736d]">
+                      <p className="text-xs font-mono text-[#677068]">
                         {ticket.ticketNumber} · {ticket.topic}
                         {ticket.orderNumber ? ` · ${ticket.orderNumber}` : ''}
                       </p>
-                      <h3 className="text-base font-bold text-[#24221f] mt-0.5">
+                      <h3 className="text-base font-bold text-[#173f35] mt-0.5">
                         {ticket.subject}
                       </h3>
                     </div>
@@ -221,14 +221,14 @@ export function SupportPage() {
                         className={`p-3 rounded-[7px] text-xs space-y-1 ${
                           msg.sender === 'staff'
                             ? 'bg-[#e9f2e8]/60 border border-[#526b55]/20'
-                            : 'bg-[#f5f2eb] border border-[#e9e6df]'
+                            : 'bg-[#f5f1e8] border border-[#e5dfd2]'
                         }`}
                       >
-                        <div className="flex justify-between text-[#77736d]">
-                          <span className="font-semibold text-[#24221f]">{msg.senderName}</span>
+                        <div className="flex justify-between text-[#677068]">
+                          <span className="font-semibold text-[#173f35]">{msg.senderName}</span>
                           <span>{formatShortDate(msg.createdAt)}</span>
                         </div>
-                        <p className="text-[#4f4b45]">{msg.body}</p>
+                        <p className="text-[#4a554e]">{msg.body}</p>
                       </div>
                     ))}
                   </div>

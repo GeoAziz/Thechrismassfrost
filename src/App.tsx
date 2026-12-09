@@ -6,6 +6,7 @@ import { AccountPage } from './pages/AccountPage';
 import { CartPage } from './pages/CartPage';
 import { CheckoutPage } from './pages/CheckoutPage';
 import { HomePage } from './pages/HomePage';
+import { ChristmasPage, CollectionsPage, GiftsPage, OffersPage } from './pages/EditorialPages';
 import { ProductPage } from './pages/ProductPage';
 import { ShopPage } from './pages/ShopPage';
 import { SupportPage } from './pages/SupportPage';
@@ -97,6 +98,11 @@ export default function App() {
           <Route element={<CustomerLayout />}>
             <Route path="/" element={<HomePage />} />
             <Route path="/shop" element={<ShopPage />} />
+            <Route path="/gifts" element={<GiftsPage />} />
+            <Route path="/collections" element={<CollectionsPage />} />
+            <Route path="/collections/:slug" element={<CollectionsPage />} />
+            <Route path="/christmas" element={<ChristmasPage />} />
+            <Route path="/offers" element={<OffersPage />} />
             <Route path="/product/:slug" element={<ProductPage />} />
             <Route path="/wishlist" element={<WishlistPage />} />
             <Route path="/cart" element={<CartPage />} />

@@ -1,21 +1,33 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 :root {
-  --ink: #24221f;
-  --muted: #77736d;
-  --line: #e9e6df;
-  --paper: #ffffff;
-  --cream: #f5f2eb;
-  --cream2: #eee9df;
-  --gold: #b18b58;
-  --green: #526b55;
-  --red: #b94b42;
+  --forest: #173f35;
+  --forest2: #244e42;
+  --forest-dark: #102b24;
+  --ivory: #f5f1e8;
+  --ivory2: #ede6d8;
+  --paper: #fffdf8;
+  --gold: #b89555;
+  --gold-text: #83642b;
+  --gold-soft: #d9bc82;
+  --burgundy: #762d3d;
+  --burgundy-soft: #913a4d;
+  --ink: #1e2722;
+  --ink-soft: #4a554e;
+  --muted: #677068;
+  --line: #e5dfd2;
+  --cream: #f5f1e8;
+  --cream2: #ede6d8;
+  --green: #173f35;
+  --red: #762d3d;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
@@ -25,17 +37,57 @@
 
   body {
     font-family: var(--font-sans);
-    background-color: #ffffff;
+    background-color: var(--paper);
     color: var(--ink);
   }
 
-  h1, h2, h3, .font-editorial {
-    font-family: var(--font-display);
+  .font-editorial {
+    font-family: var(--font-serif);
   }
 
   .tabular-nums {
     font-variant-numeric: tabular-nums;
   }
+}
+
+/* ---------- Festive Editorial Animations ---------- */
+@keyframes cfHeroUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes cfHeroZoom {
+  from { transform: scale(1.07); }
+  to { transform: scale(1); }
+}
+@keyframes cfSnowDrift {
+  0% { transform: translate3d(0, -10px, 0); opacity: 0; }
+  12% { opacity: 0.55; }
+  88% { opacity: 0.45; }
+  100% { transform: translate3d(28px, 110%, 0); opacity: 0; }
+}
+@keyframes cfFadeDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.cf-hero-stagger > * {
+  opacity: 0;
+  transform: translateY(16px);
+  animation: cfHeroUp 0.7s var(--ease-editorial) forwards;
+}
+.cf-hero-stagger > *:nth-child(1) { animation-delay: 0.06s; }
+.cf-hero-stagger > *:nth-child(2) { animation-delay: 0.16s; }
+.cf-hero-stagger > *:nth-child(3) { animation-delay: 0.26s; }
+.cf-hero-stagger > *:nth-child(4) { animation-delay: 0.36s; }
+
+.cf-hero-zoom {
+  animation: cfHeroZoom 1.6s var(--ease-editorial) forwards;
+}
+.cf-snow-mote {
+  animation: cfSnowDrift linear infinite;
+}
+.cf-fade-down {
+  animation: cfFadeDown 0.2s var(--ease-editorial) forwards;
 }
 
 /* ---------- Admin Theme Tokens & Animations (inspired by ui.html) ---------- */

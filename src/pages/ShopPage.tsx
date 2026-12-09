@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Search, SlidersHorizontal, X } from 'lucide-react';
 import { ProductCard } from '../components/ProductCard';
+import { QuickViewModal } from '../components/QuickViewModal';
 import { useDemoStore } from '../context/DemoStoreContext';
 import { formatKes } from '../lib/demoRepository';
-import { PRODUCT_CATEGORIES, type ProductCategory } from '../types/store';
+import { PRODUCT_CATEGORIES, type Product, type ProductCategory } from '../types/store';
 
 type DiscoveryView = 'all' | 'new' | 'deals' | 'bestsellers';
 
@@ -18,7 +19,12 @@ export function ShopPage() {
   const urlView = (searchParams.get('view') as DiscoveryView | null) ?? 'all';
   const urlQuery = searchParams.get('q') ?? '';
   const urlInStock = searchParams.get('inStock') === '1';
-  const urlSort = searchParams.get('sort') as 'featured' | 'newest' | 'price_asc' | 'price_desc' | null;
+  const urlSort = searchParams.get('sort') as
+    | 'featured'
+    | 'newest'
+    | 'price_asc'
+    | 'price_desc'
+    | null;
 
   const [selectedCats, setSelectedCats] = useState<ProductCategory[]>(urlCats);
   const [viewMode, setViewMode] = useState<DiscoveryView>(
@@ -34,6 +40,7 @@ export function ShopPage() {
       : 'featured',
   );
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
 
   useEffect(() => {
     const paramCats = searchParams
@@ -130,12 +137,25 @@ export function ShopPage() {
     setSearchParams({}, { replace: true });
   };
 
+  const activeProducts = useMemo(
+    () => state.products.filter((p) => p.active),
+    [state.products],
+  );
+
+  const categoryCounts = useMemo(() => {
+    const map: Record<string, number> = {};
+    for (const cat of PRODUCT_CATEGORIES) {
+      map[cat] = activeProducts.filter((p) => p.category === cat).length;
+    }
+    return map;
+  }, [activeProducts]);
+
   const filteredProducts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     const minVal = minPrice ? Math.max(0, Number(minPrice)) : 0;
     const maxVal = maxPrice ? Math.max(minVal, Number(maxPrice)) : Number.POSITIVE_INFINITY;
 
-    let list = state.products.filter((p) => p.active);
+    let list = activeProducts;
 
     if (selectedCats.length > 0) {
       list = list.filter((p) => selectedCats.includes(p.category));
@@ -167,7 +187,7 @@ export function ShopPage() {
       list = list.filter((p) => p.variants.some((v) => v.stock > 0));
     }
 
-    const sorted = [...list].sort((a, b) => {
+    return [...list].sort((a, b) => {
       const aMin = Math.min(...a.variants.map((v) => v.priceKes));
       const bMin = Math.min(...b.variants.map((v) => v.priceKes));
       if (sortBy === 'price_asc') return aMin - bMin;
@@ -175,68 +195,115 @@ export function ShopPage() {
       if (sortBy === 'newest' || (sortBy === 'featured' && viewMode === 'new')) {
         return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
       }
-      if (sortBy === 'featured' && viewMode === 'bestsellers') {
-        return Number(b.featured) - Number(a.featured);
-      }
       return Number(b.featured) - Number(a.featured);
     });
+  }, [activeProducts, selectedCats, viewMode, searchQuery, minPrice, maxPrice, inStockOnly, sortBy]);
 
-    return sorted;
-  }, [state.products, selectedCats, viewMode, searchQuery, minPrice, maxPrice, inStockOnly, sortBy]);
+  const activeFilterCount =
+    selectedCats.length +
+    (viewMode !== 'all' ? 1 : 0) +
+    (searchQuery.trim() ? 1 : 0) +
+    (minPrice ? 1 : 0) +
+    (maxPrice ? 1 : 0) +
+    (inStockOnly ? 1 : 0);
 
   const pageHeading = searchQuery.trim()
     ? `Search results for “${searchQuery.trim()}”`
     : minPrice || maxPrice
       ? minPrice && maxPrice
-        ? `Gift ideas from ${formatKes(Number(minPrice))} to ${formatKes(Number(maxPrice))}`
+        ? `Gifts from ${formatKes(Number(minPrice))} to ${formatKes(Number(maxPrice))}`
         : maxPrice
-          ? `Gift ideas under ${formatKes(Number(maxPrice))}`
-          : `Gift ideas from ${formatKes(Number(minPrice))}`
+          ? `Gifts under ${formatKes(Number(maxPrice))}`
+          : `Gifts from ${formatKes(Number(minPrice))}`
       : selectedCats.length === 1
-      ? selectedCats[0]
-      : {
-          all: 'Shop All Categories',
-          new: 'New Arrivals',
-          deals: 'Top Deals',
-          bestsellers: 'Featured Picks',
-        }[viewMode];
+        ? selectedCats[0]
+        : {
+            all: 'Shop the Collection',
+            new: 'New Arrivals',
+            deals: 'Seasonal Deals',
+            bestsellers: 'Featured Picks',
+          }[viewMode];
 
   const filterPanel = (
-    <div className="border border-[#e9e6df] rounded-[9px] p-4 bg-white space-y-4">
-      <div className="flex items-center justify-between">
-        <h3 className="text-[13px] font-bold text-[#24221f]">Filters</h3>
-        <button
-          type="button"
-          onClick={clearFilters}
-          className="text-[11px] font-semibold text-[#b18b58] hover:underline cursor-pointer"
-        >
-          Clear all
-        </button>
+    <div className="border border-[#e5dfd2] rounded bg-white p-5 space-y-5">
+      <div className="flex items-baseline justify-between gap-2">
+        <h3 className="font-serif text-2xl font-medium text-[#173f35]">Refine</h3>
+        {activeFilterCount > 0 && (
+          <button
+            type="button"
+            onClick={clearFilters}
+            className="text-xs font-semibold text-[#762d3d] underline hover:text-[#173f35] min-h-9 inline-flex items-center cursor-pointer"
+          >
+            Clear all
+          </button>
+        )}
       </div>
 
-      <div className="border-t border-[#e9e6df] pt-3 space-y-2">
-        <h4 className="text-[11px] font-bold text-[#24221f]">Categories</h4>
-        <div className="space-y-1.5">
-          {PRODUCT_CATEGORIES.map((category) => (
-            <label
-              key={category}
-              className="flex items-center gap-2 text-xs text-[#24221f] cursor-pointer"
+      {/* Discovery Views */}
+      <div className="border-t border-[#e5dfd2] pt-4 space-y-2">
+        <strong className="block text-[11px] font-bold uppercase tracking-[0.12em] text-[#173f35]">
+          Edit
+        </strong>
+        <div className="flex flex-wrap gap-1.5">
+          {(
+            [
+              { id: 'all', label: 'All' },
+              { id: 'new', label: 'New' },
+              { id: 'deals', label: 'On Offer' },
+              { id: 'bestsellers', label: 'Featured' },
+            ] as const
+          ).map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setView(item.id)}
+              className={`min-h-9 px-3 rounded text-xs font-semibold transition-colors cursor-pointer ${
+                viewMode === item.id
+                  ? 'bg-[#173f35] text-white'
+                  : 'bg-[#f5f1e8] text-[#173f35] hover:bg-[#ede6d8]'
+              }`}
             >
-              <input
-                type="checkbox"
-                checked={selectedCats.includes(category)}
-                onChange={() => toggleCategory(category)}
-                className="accent-[#24221f] rounded"
-              />
-              <span>{category}</span>
-            </label>
+              {item.label}
+            </button>
           ))}
         </div>
       </div>
 
-      <div className="border-t border-[#e9e6df] pt-3 space-y-2">
-        <h4 className="text-[11px] font-bold text-[#24221f]">Price range (KES)</h4>
-        <div className="flex gap-2">
+      {/* Categories */}
+      <div className="border-t border-[#e5dfd2] pt-4">
+        <strong className="block text-[11px] font-bold uppercase tracking-[0.12em] text-[#173f35] mb-2">
+          Categories
+        </strong>
+        <div className="space-y-0.5">
+          {PRODUCT_CATEGORIES.map((category) => {
+            const count = categoryCounts[category] ?? 0;
+            return (
+              <label
+                key={category}
+                className={`flex items-center gap-2.5 min-h-11 text-[13px] text-[#4a554e] cursor-pointer ${
+                  count === 0 ? 'opacity-50' : ''
+                }`}
+              >
+                <input
+                  type="checkbox"
+                  checked={selectedCats.includes(category)}
+                  onChange={() => toggleCategory(category)}
+                  className="w-4 h-4 accent-[#173f35] rounded shrink-0"
+                />
+                <span className="flex-1">{category}</span>
+                <span className="text-xs text-[#677068] tabular-nums">{count}</span>
+              </label>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Price Range */}
+      <div className="border-t border-[#e5dfd2] pt-4 space-y-2">
+        <strong className="block text-[11px] font-bold uppercase tracking-[0.12em] text-[#173f35]">
+          Price range (KES)
+        </strong>
+        <div className="grid grid-cols-2 gap-2">
           <input
             type="number"
             min={0}
@@ -247,7 +314,7 @@ export function ShopPage() {
             }}
             placeholder="Min"
             aria-label="Minimum KES price"
-            className="w-1/2 min-h-11 sm:min-h-0 px-2.5 py-1.5 text-base sm:text-xs border border-[#e9e6df] rounded bg-white tabular-nums"
+            className="w-full min-h-11 px-3 text-base sm:text-xs border border-[#e5dfd2] rounded bg-white tabular-nums focus:border-[#b89555] outline-none"
           />
           <input
             type="number"
@@ -259,14 +326,14 @@ export function ShopPage() {
             }}
             placeholder="Max"
             aria-label="Maximum KES price"
-            className="w-1/2 min-h-11 sm:min-h-0 px-2.5 py-1.5 text-base sm:text-xs border border-[#e9e6df] rounded bg-white tabular-nums"
+            className="w-full min-h-11 px-3 text-base sm:text-xs border border-[#e5dfd2] rounded bg-white tabular-nums focus:border-[#b89555] outline-none"
           />
         </div>
       </div>
 
-      <div className="border-t border-[#e9e6df] pt-3 space-y-2">
-        <h4 className="text-[11px] font-bold text-[#24221f]">Availability</h4>
-        <label className="flex items-center gap-2 text-xs text-[#24221f] cursor-pointer">
+      {/* Availability */}
+      <div className="border-t border-[#e5dfd2] pt-4">
+        <label className="flex items-center gap-2.5 min-h-11 text-[13px] text-[#4a554e] cursor-pointer">
           <input
             type="checkbox"
             checked={inStockOnly}
@@ -274,7 +341,7 @@ export function ShopPage() {
               setInStockOnly(e.target.checked);
               updateUrlParams({ inStock: e.target.checked });
             }}
-            className="accent-[#24221f] rounded"
+            className="w-4 h-4 accent-[#173f35] rounded shrink-0"
           />
           <span>In stock only</span>
         </label>
@@ -283,183 +350,246 @@ export function ShopPage() {
   );
 
   return (
-    <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-6 pb-12 space-y-5">
-      {/* Page Title & Toolbar */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <p className="text-[10px] font-bold tracking-[0.13em] uppercase text-[#9b7752]">
-            Discover TheChrismassFrost · Prices in KES
-          </p>
-          <h1 className="text-2xl sm:text-[28px] font-bold tracking-[-0.03em] text-[#24221f] mt-0.5">
-            {pageHeading}
-          </h1>
-          <p className="text-xs text-[#77736d] tabular-nums">
-            {isBootstrapping && filteredProducts.length === 0
-              ? 'Loading catalog…'
-              : `${filteredProducts.length} products available`}
-          </p>
-        </div>
+    <div>
+      {/* Editorial Shop Hero */}
+      <section className="bg-[#f5f1e8] px-6 py-10 text-center border-b border-[#e5dfd2]">
+        <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#b89555]">
+          TheChrismassFrost Catalog
+        </span>
+        <h1 className="font-serif font-normal text-[clamp(34px,4.5vw,52px)] leading-[1.06] text-[#173f35] mt-2 mb-2">
+          {pageHeading}
+        </h1>
+        <p className="max-w-[560px] mx-auto text-sm text-[#4a554e]">
+          Thoughtful gifts, home pieces, and festive essentials in KES with delivery across Kenya.
+        </p>
+      </section>
 
-        <div className="flex flex-wrap items-center gap-2.5">
-          <div className="relative flex-1 sm:w-60 min-w-[180px]">
-            <Search
-              className="w-4 h-4 text-[#77736d] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
-              aria-hidden="true"
-            />
-            <input
-              type="search"
-              value={searchQuery}
-              onChange={(e) => {
-                setSearchQuery(e.target.value);
-                updateUrlParams({ q: e.target.value });
-              }}
-              placeholder="Filter catalog or SKU..."
-              aria-label="Filter catalog or SKU"
-              className="w-full min-h-11 sm:min-h-0 pl-9 pr-3 py-2 text-base sm:text-xs bg-white border border-[#dedbd4] rounded-[5px]"
-            />
+      {/* Breadcrumbs */}
+      <nav
+        aria-label="Breadcrumb"
+        className="max-w-[1280px] mx-auto px-5 sm:px-7 pt-5 text-xs text-[#677068] flex items-center gap-1.5"
+      >
+        <Link to="/" className="text-[#173f35] font-medium hover:text-[#762d3d]">
+          Home
+        </Link>
+        <span aria-hidden="true">/</span>
+        <span>Shop</span>
+      </nav>
+
+      {/* Main Shop Layout */}
+      <div className="max-w-[1280px] mx-auto px-5 sm:px-7 pt-6 pb-16 grid grid-cols-1 lg:grid-cols-[255px_1fr] gap-8 items-start">
+        {/* Desktop Filters */}
+        <aside className="hidden lg:block sticky top-28">{filterPanel}</aside>
+
+        {/* Results Column */}
+        <div className="min-w-0">
+          {/* Toolbar */}
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-4 text-xs text-[#677068]">
+            <div className="flex items-center gap-2.5 flex-wrap">
+              <button
+                type="button"
+                onClick={() => setMobileFiltersOpen(true)}
+                aria-expanded={mobileFiltersOpen}
+                className="lg:hidden inline-flex items-center gap-2 min-h-11 px-4 rounded border border-[#173f35] bg-white text-[#173f35] text-xs font-semibold uppercase tracking-[0.08em]"
+              >
+                <SlidersHorizontal className="w-4 h-4" aria-hidden="true" />
+                Filters
+                {activeFilterCount > 0 && (
+                  <span className="bg-[#762d3d] text-white rounded-full text-[11px] font-bold min-w-5 h-5 px-1.5 inline-flex items-center justify-center tabular-nums">
+                    {activeFilterCount}
+                  </span>
+                )}
+              </button>
+              <span className="tabular-nums font-medium">
+                Showing <strong className="text-[#173f35]">{filteredProducts.length}</strong>{' '}
+                {filteredProducts.length === 1 ? 'item' : 'items'}
+              </span>
+            </div>
+
+            <div className="flex items-center gap-2.5 flex-wrap">
+              <div className="relative">
+                <Search className="w-3.5 h-3.5 text-[#677068] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => {
+                    setSearchQuery(e.target.value);
+                    updateUrlParams({ q: e.target.value });
+                  }}
+                  placeholder="Filter results…"
+                  aria-label="Filter catalog results"
+                  className="min-h-11 pl-8 pr-3 border border-[#e5dfd2] rounded bg-white text-base sm:text-xs text-[#1e2722] outline-none focus:border-[#b89555] w-44 sm:w-52"
+                />
+              </div>
+              <select
+                value={sortBy}
+                onChange={(e) => {
+                  const val = e.target.value as typeof sortBy;
+                  setSortBy(val);
+                  updateUrlParams({ sort: val });
+                }}
+                aria-label="Sort products"
+                className="min-h-11 px-3 border border-[#e5dfd2] rounded bg-white text-base sm:text-xs text-[#1e2722] outline-none focus:border-[#b89555]"
+              >
+                <option value="featured">Sort: Featured</option>
+                <option value="newest">Sort: Newest</option>
+                <option value="price_asc">Price: Low to High</option>
+                <option value="price_desc">Price: High to Low</option>
+              </select>
+            </div>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setMobileFiltersOpen((v) => !v)}
-            aria-expanded={mobileFiltersOpen}
-            aria-controls="mobile-filter-panel"
-            className="lg:hidden inline-flex min-h-11 items-center gap-1.5 px-3 py-2 text-xs font-semibold border border-[#dedbd4] rounded-[5px] bg-white cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b673f] focus-visible:ring-offset-2"
-          >
-            <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>
-              Filters
-              {selectedCats.length + (minPrice || maxPrice ? 1 : 0) + (inStockOnly ? 1 : 0) > 0
-                ? ` (${selectedCats.length + (minPrice || maxPrice ? 1 : 0) + (inStockOnly ? 1 : 0)})`
-                : ''}
-            </span>
-          </button>
-
-          <label className="text-xs text-[#77736d] flex items-center gap-2">
-            <span>Sort by</span>
-            <select
-              value={sortBy}
-              onChange={(e) => {
-                const next = e.target.value as typeof sortBy;
-                setSortBy(next);
-                updateUrlParams({ sort: next });
-              }}
-              aria-label="Sort products"
-              className="min-h-11 sm:min-h-0 px-3 py-2 text-base sm:text-xs bg-white border border-[#dedbd4] rounded-[5px] text-[#24221f]"
-            >
-              <option value="featured">Featured</option>
-              <option value="newest">Newest</option>
-              <option value="price_asc">Price: low to high</option>
-              <option value="price_desc">Price: high to low</option>
-            </select>
-          </label>
-        </div>
-      </div>
-
-      {(selectedCats.length > 0 || minPrice || maxPrice || inStockOnly || searchQuery) && (
-        <div className="flex flex-wrap items-center gap-2" aria-label="Active filters">
-          {selectedCats.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => toggleCategory(cat)}
-              aria-label={`Remove ${cat} filter`}
-              className="inline-flex min-h-9 items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#f5f2eb] border border-[#e9e6df] text-[11px] font-medium text-[#24221f] hover:bg-[#eee9df] cursor-pointer"
-            >
-              <span>{cat}</span>
-              <X className="w-3 h-3" aria-hidden="true" />
-            </button>
-          ))}
-          {(minPrice || maxPrice) && (
-            <button
-              type="button"
-              onClick={() => {
-                setMinPrice('');
-                setMaxPrice('');
-                updateUrlParams({ min: '', max: '' });
-              }}
-              aria-label="Remove price range filter"
-              className="inline-flex min-h-9 items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#f5f2eb] border border-[#e9e6df] text-[11px] font-medium text-[#24221f] hover:bg-[#eee9df] cursor-pointer tabular-nums"
-            >
-              <span>
-                {minPrice && maxPrice
-                  ? `${formatKes(Number(minPrice))}–${formatKes(Number(maxPrice))}`
-                  : minPrice
-                    ? `From ${formatKes(Number(minPrice))}`
-                    : `Up to ${formatKes(Number(maxPrice))}`}
-              </span>
-              <X className="w-3 h-3" aria-hidden="true" />
-            </button>
+          {/* Dismissible Active Filter Chips */}
+          {activeFilterCount > 0 && (
+            <div className="flex flex-wrap items-center gap-2 mb-5">
+              {selectedCats.map((cat) => (
+                <span
+                  key={cat}
+                  className="inline-flex items-center gap-1 min-h-10 bg-[#f5f1e8] border border-[#e5dfd2] rounded-full pl-3.5 pr-1 text-xs font-medium text-[#173f35]"
+                >
+                  {cat}
+                  <button
+                    type="button"
+                    aria-label={`Remove ${cat} filter`}
+                    onClick={() => toggleCategory(cat)}
+                    className="w-8 h-8 rounded-full inline-flex items-center justify-center text-[#762d3d] hover:bg-[#762d3d]/10 cursor-pointer"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                </span>
+              ))}
+              {viewMode !== 'all' && (
+                <span className="inline-flex items-center gap-1 min-h-10 bg-[#f5f1e8] border border-[#e5dfd2] rounded-full pl-3.5 pr-1 text-xs font-medium text-[#173f35]">
+                  Edit: {viewMode}
+                  <button
+                    type="button"
+                    aria-label="Clear edit filter"
+                    onClick={() => setView('all')}
+                    className="w-8 h-8 rounded-full inline-flex items-center justify-center text-[#762d3d] hover:bg-[#762d3d]/10 cursor-pointer"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                </span>
+              )}
+              {(minPrice || maxPrice) && (
+                <span className="inline-flex items-center gap-1 min-h-10 bg-[#f5f1e8] border border-[#e5dfd2] rounded-full pl-3.5 pr-1 text-xs font-medium text-[#173f35]">
+                  Price: {minPrice ? formatKes(Number(minPrice)) : '0'} –{' '}
+                  {maxPrice ? formatKes(Number(maxPrice)) : 'Any'}
+                  <button
+                    type="button"
+                    aria-label="Clear price filter"
+                    onClick={() => {
+                      setMinPrice('');
+                      setMaxPrice('');
+                      updateUrlParams({ min: '', max: '' });
+                    }}
+                    className="w-8 h-8 rounded-full inline-flex items-center justify-center text-[#762d3d] hover:bg-[#762d3d]/10 cursor-pointer"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                </span>
+              )}
+              {inStockOnly && (
+                <span className="inline-flex items-center gap-1 min-h-10 bg-[#f5f1e8] border border-[#e5dfd2] rounded-full pl-3.5 pr-1 text-xs font-medium text-[#173f35]">
+                  In stock only
+                  <button
+                    type="button"
+                    aria-label="Clear in stock filter"
+                    onClick={() => {
+                      setInStockOnly(false);
+                      updateUrlParams({ inStock: false });
+                    }}
+                    className="w-8 h-8 rounded-full inline-flex items-center justify-center text-[#762d3d] hover:bg-[#762d3d]/10 cursor-pointer"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                </span>
+              )}
+            </div>
           )}
-          {inStockOnly && (
-            <button
-              type="button"
-              onClick={() => {
-                setInStockOnly(false);
-                updateUrlParams({ inStock: false });
-              }}
-              aria-label="Remove in stock only filter"
-              className="inline-flex min-h-9 items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#f5f2eb] border border-[#e9e6df] text-[11px] font-medium text-[#24221f] hover:bg-[#eee9df] cursor-pointer"
-            >
-              <span>In stock only</span>
-              <X className="w-3 h-3" aria-hidden="true" />
-            </button>
-          )}
-          {searchQuery.trim() && (
-            <button
-              type="button"
-              onClick={() => {
-                setSearchQuery('');
-                updateUrlParams({ q: '' });
-              }}
-              aria-label="Remove search filter"
-              className="inline-flex min-h-9 items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#f5f2eb] border border-[#e9e6df] text-[11px] font-medium text-[#24221f] hover:bg-[#eee9df] cursor-pointer"
-            >
-              <span>Search: “{searchQuery.trim()}”</span>
-              <X className="w-3 h-3" aria-hidden="true" />
-            </button>
-          )}
-        </div>
-      )}
 
-      {mobileFiltersOpen && (
-        <div id="mobile-filter-panel" className="lg:hidden">
-          {filterPanel}
-        </div>
-      )}
-
-      {/* Listing Grid with Sidebar Filters */}
-      <div className="grid grid-cols-1 lg:grid-cols-[215px_1fr] gap-6 items-start">
-        <aside className="hidden lg:block sticky top-32">{filterPanel}</aside>
-
-        <div>
-          {filteredProducts.length === 0 ? (
-            <div className="border border-[#e9e6df] rounded-[9px] bg-white p-14 text-center space-y-3">
-              <h2 className="text-lg font-bold text-[#24221f]">No products found</h2>
-              <p className="text-xs text-[#77736d]">Try changing your search or filters.</p>
+          {/* Product Grid */}
+          {isBootstrapping && filteredProducts.length === 0 ? (
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5">
+              {Array.from({ length: 6 }).map((_, i) => (
+                <div key={i} className="aspect-[4/5] rounded bg-[#efeae0] animate-pulse" />
+              ))}
+            </div>
+          ) : filteredProducts.length === 0 ? (
+            <div className="text-center py-14 px-6 bg-[#f5f1e8] rounded border border-[#e5dfd2]">
+              <h2 className="font-serif text-3xl text-[#173f35] mb-2">No products found</h2>
+              <p className="text-sm text-[#677068] max-w-md mx-auto mb-5">
+                Try adjusting your search or clearing active filters to explore the full festive
+                collection.
+              </p>
               <button
                 type="button"
                 onClick={clearFilters}
-                className="px-4 py-2 bg-[#24221f] text-white text-xs font-semibold rounded-[5px] cursor-pointer"
+                className="min-h-11 px-6 rounded bg-[#173f35] text-white text-xs font-semibold uppercase tracking-[0.1em] hover:bg-[#244e42] cursor-pointer"
               >
-                Clear filters
+                Reset all filters
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3.5">
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5">
               {filteredProducts.map((product) => (
                 <ProductCard
                   key={product.id}
                   product={product}
                   isWishlisted={wishlistIds.includes(product.id)}
                   onToggleWishlist={toggleSavedProduct}
-                  onQuickAdd={(pid, vid) => addItemToBag(pid, vid, 1)}
+                  onQuickAdd={(productId, variantId) => addItemToBag(productId, variantId, 1)}
+                  onQuickView={setQuickViewProduct}
                 />
               ))}
             </div>
           )}
         </div>
       </div>
+
+      {/* Mobile Filter Drawer */}
+      {mobileFiltersOpen && (
+        <div
+          className="fixed inset-0 z-50 flex bg-[#102b24]/45 backdrop-blur-[2px] lg:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Filter products"
+          onClick={() => setMobileFiltersOpen(false)}
+        >
+          <div
+            className="w-[min(88vw,360px)] h-full bg-[#fffdf8] border-r border-[#e5dfd2] flex flex-col shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between px-5 py-4 border-b border-[#e5dfd2]">
+              <h3 className="font-serif text-2xl font-medium text-[#173f35]">Refine your edit</h3>
+              <button
+                type="button"
+                onClick={() => setMobileFiltersOpen(false)}
+                aria-label="Close filters"
+                className="w-11 h-11 rounded-full inline-flex items-center justify-center text-[#173f35] hover:bg-[#f5f1e8]"
+              >
+                <X className="w-5 h-5" aria-hidden="true" />
+              </button>
+            </div>
+            <div className="flex-1 overflow-y-auto p-4">{filterPanel}</div>
+            <div className="border-t border-[#e5dfd2] bg-[#f5f1e8] p-4">
+              <button
+                type="button"
+                onClick={() => setMobileFiltersOpen(false)}
+                className="w-full min-h-11 rounded bg-[#173f35] text-white text-xs font-semibold uppercase tracking-[0.1em]"
+              >
+                Show {filteredProducts.length} results
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <QuickViewModal
+        product={quickViewProduct}
+        onClose={() => setQuickViewProduct(null)}
+        onAddToBag={(productId, variantId) => addItemToBag(productId, variantId, 1)}
+      />
     </div>
   );
 }

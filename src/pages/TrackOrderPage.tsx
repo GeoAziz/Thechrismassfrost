@@ -102,19 +102,19 @@ export function TrackOrderPage() {
         <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#9b7752]">
           Guest &amp; Account Order Lookup · Local Demo State
         </p>
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#24221f]">
+        <h1 className="font-serif text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#173f35]">
           Track, Cancel &amp; Return Orders
         </h1>
-        <p className="text-sm text-[#77736d] max-w-2xl">
+        <p className="text-sm text-[#677068] max-w-2xl">
           Look up any guest or signed-in demo order by shareable reference URL or search below.
         </p>
       </div>
 
       {/* Lookup Form */}
-      <div className="p-5 bg-white border border-[#e9e6df] rounded-[9px] space-y-4">
+      <div className="p-5 bg-white border border-[#e5dfd2] rounded-[9px] space-y-4">
         <form onSubmit={handleLookup} className="grid grid-cols-1 sm:grid-cols-12 gap-3">
           <div className="sm:col-span-5">
-            <label htmlFor="track-order-num" className="block text-xs text-[#4f4b45] mb-1">
+            <label htmlFor="track-order-num" className="block text-xs text-[#4a554e] mb-1">
               Order Number
             </label>
             <input
@@ -128,7 +128,7 @@ export function TrackOrderPage() {
             />
           </div>
           <div className="sm:col-span-5">
-            <label htmlFor="track-contact" className="block text-xs text-[#4f4b45] mb-1">
+            <label htmlFor="track-contact" className="block text-xs text-[#4a554e] mb-1">
               Email or Phone (Optional in Demo)
             </label>
             <input
@@ -143,7 +143,7 @@ export function TrackOrderPage() {
           <div className="sm:col-span-2 flex items-end">
             <button
               type="submit"
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 bg-[#24221f] text-white text-sm font-semibold rounded-[6px] hover:bg-[#3a3631] cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 bg-[#173f35] text-white text-sm font-semibold rounded-[6px] hover:bg-[#3a3631] cursor-pointer"
             >
               <Search className="w-4 h-4" aria-hidden="true" />
               <span>Find</span>
@@ -152,7 +152,7 @@ export function TrackOrderPage() {
         </form>
 
         <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
-          <span className="text-[#77736d]">Quick sample orders:</span>
+          <span className="text-[#677068]">Quick sample orders:</span>
           {state.orders.slice(0, 6).map((o) => (
             <button
               key={o.id}
@@ -167,8 +167,8 @@ export function TrackOrderPage() {
               }}
               className={`px-2.5 py-1 font-mono rounded-[5px] border cursor-pointer ${
                 liveOrder?.id === o.id
-                  ? 'border-[#24221f] bg-[#24221f] text-white'
-                  : 'border-[#dedad2] bg-[#f5f2eb] text-[#4f4b45] hover:bg-[#eee9df]'
+                  ? 'border-[#173f35] bg-[#173f35] text-white'
+                  : 'border-[#dedad2] bg-[#f5f1e8] text-[#4a554e] hover:bg-[#eee9df]'
               }`}
             >
               {o.orderNumber}
@@ -176,21 +176,21 @@ export function TrackOrderPage() {
           ))}
         </div>
 
-        {lookupError && <p className="text-xs text-[#b94b42]">{lookupError}</p>}
+        {lookupError && <p className="text-xs text-[#762d3d]">{lookupError}</p>}
       </div>
 
       {liveOrder && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-7 space-y-6">
-            <div className="p-6 bg-white border border-[#e9e6df] rounded-[9px] space-y-5">
+            <div className="p-6 bg-white border border-[#e5dfd2] rounded-[9px] space-y-5">
               <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#f0ede6] pb-4">
                 <div>
-                  <div className="flex items-center gap-2 text-xs text-[#77736d]">
+                  <div className="flex items-center gap-2 text-xs text-[#677068]">
                     <span>{liveOrder.isGuest ? 'Guest Checkout' : 'Account Order'}</span>
                     <span aria-hidden="true">·</span>
                     <span>Placed {formatShortDate(liveOrder.createdAt)}</span>
                   </div>
-                  <h2 className="text-2xl font-bold font-mono text-[#24221f] mt-1">
+                  <h2 className="text-2xl font-bold font-mono text-[#173f35] mt-1">
                     {liveOrder.orderNumber}
                   </h2>
                 </div>
@@ -212,14 +212,14 @@ export function TrackOrderPage() {
                           className={`mx-auto w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-bold ${
                             completed
                               ? 'bg-[#526b55] text-white'
-                              : 'bg-[#f5f2eb] text-[#9a948c] border border-[#e9e6df]'
+                              : 'bg-[#f5f1e8] text-[#9a948c] border border-[#e5dfd2]'
                           }`}
                         >
                           {completed ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : idx + 1}
                         </div>
                         <p
                           className={`text-[11px] font-medium ${
-                            completed ? 'text-[#24221f]' : 'text-[#9a948c]'
+                            completed ? 'text-[#173f35]' : 'text-[#9a948c]'
                           }`}
                         >
                           {stage.label}
@@ -231,9 +231,9 @@ export function TrackOrderPage() {
               )}
 
               {liveOrder.mpesaSubmittedCode && (
-                <div className="p-3 bg-[#f5f2eb] border border-[#e9e6df] rounded-[6px] text-xs text-[#4f4b45]">
+                <div className="p-3 bg-[#f5f1e8] border border-[#e5dfd2] rounded-[6px] text-xs text-[#4a554e]">
                   Submitted M-Pesa Code:{' '}
-                  <strong className="font-mono text-[#24221f]">
+                  <strong className="font-mono text-[#173f35]">
                     {liveOrder.mpesaSubmittedCode}
                   </strong>
                   {liveOrder.mpesaVerifiedByStaff && (
@@ -243,18 +243,18 @@ export function TrackOrderPage() {
               )}
 
               {liveOrder.courierNote && (
-                <p className="text-xs text-[#4f4b45]">
+                <p className="text-xs text-[#4a554e]">
                   Courier Note: <span className="font-semibold">{liveOrder.courierNote}</span>
                 </p>
               )}
 
               <div className="space-y-3">
-                <h3 className="text-sm font-bold text-[#24221f]">Order Timeline</h3>
+                <h3 className="text-sm font-bold text-[#173f35]">Order Timeline</h3>
                 <ol className="space-y-3 border-l border-[#dedad2] ml-2 pl-4">
                   {liveOrder.timeline.map((event) => (
                     <li key={event.id} className="space-y-0.5">
-                      <p className="text-sm font-semibold text-[#24221f]">{event.label}</p>
-                      {event.note && <p className="text-xs text-[#77736d]">{event.note}</p>}
+                      <p className="text-sm font-semibold text-[#173f35]">{event.label}</p>
+                      {event.note && <p className="text-xs text-[#677068]">{event.note}</p>}
                       <p className="text-[11px] text-[#9a948c]">
                         {formatShortDate(event.timestamp)} · {event.actor}
                       </p>
@@ -276,7 +276,7 @@ export function TrackOrderPage() {
                     <button
                       type="button"
                       onClick={() => setShowCancelForm((v) => !v)}
-                      className="px-4 py-2 text-xs font-semibold text-[#b94b42] border border-[#b94b42]/35 rounded-[6px] hover:bg-[#f9e9e7] cursor-pointer"
+                      className="px-4 py-2 text-xs font-semibold text-[#762d3d] border border-[#762d3d]/35 rounded-[6px] hover:bg-[#f9e9e7] cursor-pointer"
                     >
                       Cancel Order
                     </button>
@@ -291,7 +291,7 @@ export function TrackOrderPage() {
                       );
                       setShowReturnForm((v) => !v);
                     }}
-                    className="px-4 py-2 text-xs font-semibold text-[#24221f] border border-[#24221f] rounded-[6px] hover:bg-[#f5f2eb] cursor-pointer"
+                    className="px-4 py-2 text-xs font-semibold text-[#173f35] border border-[#173f35] rounded-[6px] hover:bg-[#f5f1e8] cursor-pointer"
                   >
                     Request Return
                   </button>
@@ -311,9 +311,9 @@ export function TrackOrderPage() {
                       setActionMessage('Order cancelled and demo stock restored.');
                     }
                   }}
-                  className="p-4 bg-[#f5f2eb] border border-[#e9e6df] rounded-[7px] space-y-3"
+                  className="p-4 bg-[#f5f1e8] border border-[#e5dfd2] rounded-[7px] space-y-3"
                 >
-                  <label htmlFor="cancel-reason" className="block text-xs font-semibold text-[#24221f]">
+                  <label htmlFor="cancel-reason" className="block text-xs font-semibold text-[#173f35]">
                     Cancellation Reason
                   </label>
                   <input
@@ -328,7 +328,7 @@ export function TrackOrderPage() {
                   <div className="flex gap-2">
                     <button
                       type="submit"
-                      className="px-4 py-2 text-xs font-semibold bg-[#b94b42] text-white rounded-[6px] cursor-pointer"
+                      className="px-4 py-2 text-xs font-semibold bg-[#762d3d] text-white rounded-[6px] cursor-pointer"
                     >
                       Confirm Cancellation
                     </button>
@@ -363,9 +363,9 @@ export function TrackOrderPage() {
                       setActionMessage('Demo return request submitted for staff review.');
                     }
                   }}
-                  className="p-4 bg-[#f5f2eb] border border-[#e9e6df] rounded-[7px] space-y-3"
+                  className="p-4 bg-[#f5f1e8] border border-[#e5dfd2] rounded-[7px] space-y-3"
                 >
-                  <h4 className="text-xs font-bold text-[#24221f]">Submit Return Request</h4>
+                  <h4 className="text-xs font-bold text-[#173f35]">Submit Return Request</h4>
                   <input
                     type="text"
                     required
@@ -404,7 +404,7 @@ export function TrackOrderPage() {
                   </select>
                   <button
                     type="submit"
-                    className="px-4 py-2 text-xs font-semibold bg-[#24221f] text-white rounded-[6px] cursor-pointer"
+                    className="px-4 py-2 text-xs font-semibold bg-[#173f35] text-white rounded-[6px] cursor-pointer"
                   >
                     Submit Return Request
                   </button>
@@ -413,18 +413,18 @@ export function TrackOrderPage() {
             </div>
 
             {orderReturns.length > 0 && (
-              <div className="p-5 bg-white border border-[#e9e6df] rounded-[9px] space-y-3">
-                <h3 className="text-sm font-bold text-[#24221f]">
+              <div className="p-5 bg-white border border-[#e5dfd2] rounded-[9px] space-y-3">
+                <h3 className="text-sm font-bold text-[#173f35]">
                   Return Requests for {liveOrder.orderNumber}
                 </h3>
                 <ul className="space-y-2.5 text-sm">
                   {orderReturns.map((ret) => (
-                    <li key={ret.id} className="p-3 bg-[#f5f2eb] rounded-[7px] border border-[#e9e6df]">
+                    <li key={ret.id} className="p-3 bg-[#f5f1e8] rounded-[7px] border border-[#e5dfd2]">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-semibold text-[#24221f]">{ret.itemSummary}</span>
+                        <span className="font-semibold text-[#173f35]">{ret.itemSummary}</span>
                         <ReturnStatusBadge status={ret.status} />
                       </div>
-                      <p className="text-xs text-[#77736d] mt-1">Reason: {ret.reason}</p>
+                      <p className="text-xs text-[#677068] mt-1">Reason: {ret.reason}</p>
                       {ret.staffNote && (
                         <p className="text-xs text-[#47724a] mt-1 font-medium">
                           Staff Note: {ret.staffNote}
@@ -439,10 +439,10 @@ export function TrackOrderPage() {
 
           {/* Receipt */}
           <div className="lg:col-span-5">
-            <div className="p-6 bg-white border border-[#e9e6df] rounded-[9px] space-y-4">
-              <h3 className="text-sm font-bold text-[#24221f]">Receipt &amp; Shipping</h3>
-              <div className="text-xs text-[#4f4b45] space-y-1">
-                <p className="font-semibold text-[#24221f]">{liveOrder.customerName}</p>
+            <div className="p-6 bg-white border border-[#e5dfd2] rounded-[9px] space-y-4">
+              <h3 className="text-sm font-bold text-[#173f35]">Receipt &amp; Shipping</h3>
+              <div className="text-xs text-[#4a554e] space-y-1">
+                <p className="font-semibold text-[#173f35]">{liveOrder.customerName}</p>
                 <p>
                   {liveOrder.customerEmail} · {liveOrder.customerPhone}
                 </p>
@@ -453,15 +453,15 @@ export function TrackOrderPage() {
                 <p>{liveOrder.shippingAddress.landmark}</p>
               </div>
 
-              <ul className="divide-y divide-[#f0ede6] text-sm pt-2 border-t border-[#e9e6df]">
+              <ul className="divide-y divide-[#f0ede6] text-sm pt-2 border-t border-[#e5dfd2]">
                 {liveOrder.items.map((item) => (
                   <li
                     key={`${item.sku}-${item.variantId}`}
                     className="py-2.5 flex justify-between gap-3"
                   >
                     <div>
-                      <p className="font-semibold text-[#24221f]">{item.productName}</p>
-                      <p className="text-xs text-[#77736d]">
+                      <p className="font-semibold text-[#173f35]">{item.productName}</p>
+                      <p className="text-xs text-[#677068]">
                         {item.variantLabel} × {item.quantity}
                       </p>
                     </div>
@@ -470,8 +470,8 @@ export function TrackOrderPage() {
                 ))}
               </ul>
 
-              <div className="pt-3 border-t border-[#e9e6df] space-y-1.5 text-sm">
-                <div className="flex justify-between text-[#77736d]">
+              <div className="pt-3 border-t border-[#e5dfd2] space-y-1.5 text-sm">
+                <div className="flex justify-between text-[#677068]">
                   <span>Subtotal</span>
                   <span className="tabular-nums">{formatKes(liveOrder.subtotalKes)}</span>
                 </div>
@@ -481,13 +481,13 @@ export function TrackOrderPage() {
                     <span className="tabular-nums">−{formatKes(liveOrder.discountKes)}</span>
                   </div>
                 )}
-                <div className="flex justify-between text-[#77736d]">
+                <div className="flex justify-between text-[#677068]">
                   <span>Delivery</span>
                   <span className="tabular-nums">
                     {liveOrder.deliveryFeeKes === 0 ? 'Free' : formatKes(liveOrder.deliveryFeeKes)}
                   </span>
                 </div>
-                <div className="flex justify-between text-base font-bold text-[#24221f] pt-2 border-t border-[#f0ede6]">
+                <div className="flex justify-between text-base font-bold text-[#173f35] pt-2 border-t border-[#f0ede6]">
                   <span>Total</span>
                   <span className="tabular-nums">{formatKes(liveOrder.totalKes)}</span>
                 </div>

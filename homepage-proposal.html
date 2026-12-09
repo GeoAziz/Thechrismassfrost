@@ -1,0 +1,3761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#173f35">
+<title>ChristnmassFrost — Christmas, beautifully discovered</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --forest:#173f35;
+  --forest2:#244e42;
+  --forest-dark:#102b24;
+  --ivory:#f5f1e8;
+  --ivory2:#ede6d8;
+  --paper:#fffdf8;
+  --gold:#b89555;
+  --gold-text:#83642b;
+  --gold-soft:#d9bc82;
+  --burgundy:#762d3d;
+  --burgundy-soft:#913a4d;
+  --ink:#1e2722;
+  --ink-soft:#4a554e;
+  --muted:#677068;
+  --line:#e5dfd2;
+  --radius:4px;
+  --shadow-sm:0 6px 20px rgba(20,42,32,.06);
+  --shadow-md:0 18px 44px rgba(20,42,32,.11);
+  --shadow-lg:0 28px 72px rgba(12,26,20,.22);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --sans:'Plus Jakarta Sans',Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --safe-t:env(safe-area-inset-top,0px);
+  --safe-b:env(safe-area-inset-bottom,0px);
+  --safe-l:env(safe-area-inset-left,0px);
+  --safe-r:env(safe-area-inset-right,0px);
+  --bottom-nav-h:58px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:15px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body.no-scroll{overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+img{max-width:100%}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.skip-link{
+  position:absolute;left:-9999px;top:12px;z-index:200;
+  background:var(--forest);color:#fff;padding:10px 16px;text-decoration:none;font-size:13px;border-radius:var(--radius);
+}
+.skip-link:focus{left:12px}
+
+/* Icons */
+.ico{width:19px;height:19px;display:inline-block;vertical-align:middle;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ico-sm{width:15px;height:15px}
+.ico-lg{width:24px;height:24px}
+
+/* Announcement */
+.announcement{
+  background:var(--forest);
+  color:#f8f3e8;
+  text-align:center;
+  padding:10px 16px;
+  font-size:12px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.announcement b{color:var(--gold-soft);margin:0 8px}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:40;
+  background:rgba(255,253,248,.96);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+  transition:box-shadow .3s var(--ease),background .3s var(--ease);
+}
+.site-header.scrolled{
+  box-shadow:0 8px 28px rgba(18,38,29,.08);
+  background:rgba(255,253,248,.99);
+}
+.utility{
+  max-width:1320px;margin:auto;
+  padding:14px 28px 10px;
+  display:grid;
+  grid-template-columns:1fr minmax(260px,430px) 1fr;
+  align-items:center;
+  gap:20px;
+  transition:padding .3s var(--ease);
+}
+.site-header.scrolled .utility{padding:10px 28px 8px}
+
+.brand-wrap{display:flex;align-items:center;gap:10px}
+.brand{
+  font-family:var(--serif);
+  font-size:25px;
+  font-weight:600;
+  letter-spacing:.12em;
+  color:var(--forest);
+  text-decoration:none;
+  white-space:nowrap;
+  line-height:1;
+}
+.brand small{
+  display:block;text-align:center;
+  font:600 10px var(--sans);
+  letter-spacing:.28em;
+  margin-top:4px;
+  color:var(--gold);
+}
+
+/* Search + Live Results */
+.search-wrap{position:relative;width:100%}
+.search{
+  display:flex;align-items:center;gap:10px;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:#fff;
+  padding:6px 6px 6px 13px;
+  color:var(--muted);
+  transition:border-color .2s,box-shadow .2s;
+}
+.search:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,149,85,.14)}
+.search input{border:0;outline:0;background:transparent;width:100%;font-size:14px;color:var(--ink);min-width:0}
+.search input::placeholder{color:#8a928a}
+.search-submit{
+  border:0;background:var(--ivory);color:var(--forest);
+  border-radius:3px;padding:6px 10px;display:inline-flex;align-items:center;justify-content:center;
+  transition:background .2s,color .2s;
+}
+.search-submit:hover{background:var(--forest);color:#fff}
+
+.search-dropdown{
+  position:absolute;top:calc(100% + 6px);left:0;right:0;
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow-md);z-index:55;display:none;overflow:hidden;
+}
+.search-dropdown.open{display:block;animation:fadeDown .2s var(--ease)}
+.search-hit{
+  display:flex;align-items:center;gap:12px;padding:10px 14px;text-decoration:none;
+  border-bottom:1px solid var(--line);transition:background .15s;
+}
+.search-hit:last-child{border-bottom:0}
+.search-hit:hover{background:var(--ivory)}
+.search-hit img{width:42px;height:48px;object-fit:cover;border-radius:2px;background:var(--ivory)}
+.search-hit strong{display:block;font-family:var(--serif);font-size:17px;font-weight:500;color:var(--forest);line-height:1.2}
+.search-hit span{font-size:12px;color:var(--muted)}
+.search-hit .hit-price{margin-left:auto;font-size:13px;font-weight:600;color:var(--forest);white-space:nowrap}
+.search-all-link{
+  display:block;text-align:center;padding:10px;background:var(--ivory);
+  font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--forest);text-decoration:none;
+}
+.search-all-link:hover{background:var(--ivory2)}
+
+.actions{display:flex;justify-content:flex-end;align-items:center;gap:6px}
+.icon-btn{
+  border:0;background:transparent;color:var(--forest);
+  width:44px;height:44px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;
+  position:relative;transition:background .2s,color .2s,transform .2s;
+}
+.icon-btn:hover{background:var(--ivory);color:var(--burgundy)}
+.count{
+  position:absolute;top:3px;right:2px;
+  background:var(--burgundy);color:#fff;border-radius:99px;
+  font-size:10px;font-weight:700;min-width:18px;height:18px;padding:0 4px;
+  display:inline-flex;align-items:center;justify-content:center;
+  transition:transform .25s var(--ease),opacity .2s;
+}
+.count.empty{opacity:0;transform:scale(.6);pointer-events:none}
+.count.bump{animation:badgePop .4s var(--ease)}
+
+/* Navigation & Animated Mega-Menu */
+.nav{display:flex;justify-content:center;gap:34px;padding:0 20px 10px}
+.nav-item{position:relative}
+.nav-link{
+  display:inline-flex;align-items:center;gap:5px;
+  border:0;background:none;text-decoration:none;color:#2c3a32;
+  font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;
+  padding:8px 0;position:relative;transition:color .2s;
+}
+.nav-link::after{
+  content:"";position:absolute;left:0;right:0;bottom:2px;height:1.5px;
+  background:var(--burgundy);transform:scaleX(0);transform-origin:left;
+  transition:transform .28s var(--ease);
+}
+.nav-link:hover,.nav-link.active{color:var(--burgundy)}
+.nav-link:hover::after,.nav-link.active::after{transform:scaleX(1)}
+
+.mega{
+  position:absolute;top:100%;left:50%;transform:translate(-50%,10px);
+  width:520px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow-md);padding:26px;
+  display:grid;grid-template-columns:1fr 1fr;gap:24px;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .24s var(--ease),transform .24s var(--ease),visibility .24s;
+}
+.nav-item:hover .mega,.nav-item:focus-within .mega{
+  opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0);
+}
+.nav-item.closing .mega{opacity:0;visibility:hidden;pointer-events:none}
+.mega h4{font:500 20px var(--serif);margin:0 0 12px;color:var(--forest)}
+.mega a{
+  display:block;text-decoration:none;color:var(--ink-soft);
+  padding:7px 0;font-size:13px;transition:color .18s,transform .18s;
+}
+.mega a:hover{color:var(--burgundy);transform:translateX(4px)}
+.mega-feature{
+  background:var(--ivory);padding:20px;border-radius:var(--radius);
+  display:flex;flex-direction:column;justify-content:center;
+}
+.mega-feature strong{font:500 24px/1.15 var(--serif);display:block;color:var(--forest);margin:8px 0}
+.mega-feature span{font-size:12px;color:var(--muted)}
+.mega-feature .eyebrow{font-size:10px}
+.mobile-menu{display:none}
+
+/* Page & View Transitions */
+.page{min-height:60vh}
+.page-enter{animation:pageIn .38s var(--ease)}
+
+/* Common UI */
+.eyebrow{
+  display:inline-block;
+  font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--burgundy);
+}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  text-decoration:none;border:1px solid var(--forest);border-radius:var(--radius);
+  background:var(--forest);color:#fff;
+  padding:13px 22px;text-transform:uppercase;letter-spacing:.1em;
+  font-size:12px;font-weight:600;
+  transition:background .22s,color .22s,border-color .22s,transform .22s var(--ease),box-shadow .22s;
+}
+.btn:hover{background:var(--forest2);border-color:var(--forest2);transform:translateY(-1px);box-shadow:0 8px 20px rgba(23,63,53,.18)}
+.btn:active{transform:translateY(0)}
+.btn.outline{background:transparent;color:var(--forest)}
+.btn.outline:hover{background:var(--forest);color:#fff}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn.gold:hover{background:#a58245;border-color:#a58245}
+.btn.light{border-color:#f7f0e5;color:var(--burgundy);background:#f7f0e5}
+.btn.light:hover{background:#fff;border-color:#fff}
+.btn.sm{padding:9px 15px;font-size:12px}
+
+/* Functional text floor */
+.badge-stack .tag,.product-info .type,.option-label,.form-field label,
+.delivery-table th,.char-count,.pdp-sticky-meta small,.eyebrow,
+.announcement,.pay-pill,.filter-group strong,.category-label small,
+.mega-feature .eyebrow,.editorial-text small,.campaign .tag,
+.tile-copy .tag,.budget-tile small,.review small{font-size:12px}
+
+/* Route loading and image fallback */
+.route-skeleton{padding:32px 16px 64px;max-width:1280px;margin:auto}
+.skeleton-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.skeleton-card{height:360px;border-radius:var(--radius);background:linear-gradient(110deg,#efeae0 8%,#f7f3eb 18%,#efeae0 33%);background-size:200% 100%;animation:shimmer 1.5s linear infinite}
+.image-status{position:fixed;right:16px;bottom:calc(var(--bottom-nav-h) + var(--safe-b) + 16px);z-index:130;background:var(--forest);color:#fff;padding:10px 14px;border-radius:var(--radius);font-size:12px;box-shadow:0 8px 24px rgba(0,0,0,.14)}
+
+/* Image Load Polish */
+.img-frame{background:linear-gradient(110deg,#efeae0 8%,#f7f3eb 18%,#efeae0 33%);background-size:200% 100%;animation:shimmer 1.5s linear infinite}
+.img-frame img{opacity:0;transition:opacity .45s var(--ease),transform .6s var(--ease)}
+.img-frame img.loaded{opacity:1}
+
+/* Hero */
+.hero{
+  max-width:1440px;margin:auto;min-height:580px;
+  position:relative;overflow:hidden;background:#e9e3d6;
+  display:grid;grid-template-columns:48% 52%;
+}
+.hero-copy{
+  padding:74px clamp(28px,6.5vw,96px);
+  display:flex;flex-direction:column;justify-content:center;
+  position:relative;z-index:2;
+}
+.hero h1{
+  font:400 clamp(48px,5.6vw,78px)/.98 var(--serif);
+  color:var(--forest);margin:16px 0 18px;max-width:560px;letter-spacing:-.02em;
+}
+.hero p{color:#465249;line-height:1.75;max-width:430px;font-size:15px;margin:0}
+.hero-buttons{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+
+.hero-stagger > *{opacity:0;transform:translateY(16px);animation:heroUp .7s var(--ease) forwards}
+.hero-stagger > *:nth-child(1){animation-delay:.06s}
+.hero-stagger > *:nth-child(2){animation-delay:.16s}
+.hero-stagger > *:nth-child(3){animation-delay:.26s}
+.hero-stagger > *:nth-child(4){animation-delay:.36s}
+
+.hero-image{
+  position:relative;overflow:hidden;min-height:580px;background:#dfd8c8;
+}
+.hero-image-bg{
+  position:absolute;inset:0;
+  background-size:cover;background-position:center 46%;
+  transform:scale(1.06);animation:heroZoom 1.6s var(--ease) forwards;
+}
+.hero-image::after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,#e9e3d6 0%,rgba(233,227,214,.72) 12%,rgba(233,227,214,0) 34%);
+}
+.hero-card{
+  position:absolute;right:28px;bottom:28px;z-index:3;
+  background:rgba(255,253,248,.94);backdrop-filter:blur(10px);
+  border:1px solid rgba(184,149,85,.35);border-radius:var(--radius);
+  padding:16px 20px;max-width:250px;box-shadow:var(--shadow-sm);
+  text-decoration:none;transition:transform .25s var(--ease);
+}
+.hero-card:hover{transform:translateY(-3px)}
+.hero-card small{display:block;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.hero-card strong{display:block;font:italic 500 19px/1.2 var(--serif);color:var(--forest)}
+.hero-card span{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-size:12px;font-weight:600;color:var(--burgundy)}
+
+/* Subtle Festive Snow Motes */
+.snow-layer{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.mote{
+  position:absolute;top:-12px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,253,245,.9),rgba(217,188,130,.25));
+  opacity:.55;animation:snowDrift linear infinite;
+}
+
+/* Trust Strip */
+.trust-strip{
+  display:flex;justify-content:center;gap:clamp(18px,4.5vw,56px);
+  padding:18px 24px;border-bottom:1px solid var(--line);
+  color:var(--ink-soft);flex-wrap:wrap;background:var(--paper);
+}
+.trust-strip span{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:500;letter-spacing:.03em}
+.trust-strip .ico{color:var(--gold)}
+
+/* Sections & Scroll Reveal */
+.section{max-width:1280px;margin:0 auto;padding:74px 28px}
+.section-head{text-align:center;margin-bottom:38px}
+.section-head .eyebrow{color:var(--gold)}
+.section-head h2{font:400 clamp(32px,3.8vw,46px)/1.08 var(--serif);color:var(--forest);margin:10px 0 12px}
+.section-head p{color:var(--muted);font-size:14px;line-height:1.7;max-width:560px;margin:0 auto}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s var(--ease),transform .65s var(--ease);transition-delay:var(--d,0ms)}
+.reveal.is-visible{opacity:1;transform:none}
+
+/* Category Cards */
+.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.category-card{
+  position:relative;overflow:hidden;border-radius:var(--radius);
+  aspect-ratio:4/5;background:#e8e1d4;color:#fff;text-decoration:none;display:block;
+}
+.category-card img{width:100%;height:100%;object-fit:cover;display:block}
+.category-card:hover img,.editorial-card:hover img{transform:scale(1.06)}
+.category-card::after,.editorial-card::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(16,27,22,0) 35%,rgba(16,27,22,.45) 68%,rgba(16,27,22,.84) 100%);
+}
+.category-label{position:absolute;z-index:2;bottom:22px;left:20px;right:20px}
+.category-label small{display:block;text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:600;color:var(--gold-soft);margin-bottom:5px}
+.category-label strong{font:400 28px/1.1 var(--serif);display:block}
+
+/* Gift Panel */
+.gift-panel{
+  background:var(--ivory);border-radius:var(--radius);border:1px solid var(--line);
+  display:grid;grid-template-columns:1fr 1fr;min-height:310px;overflow:hidden;
+}
+.gift-copy{padding:46px 8%;display:flex;flex-direction:column;justify-content:center}
+.gift-copy h2{font:400 clamp(34px,3.6vw,44px)/1.06 var(--serif);color:var(--forest);margin:12px 0 14px}
+.gift-copy p{line-height:1.75;color:var(--ink-soft);max-width:420px;font-size:14px;margin:0 0 24px}
+.gift-choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:34px;align-content:center}
+.gift-choice{
+  border:1px solid #d9d1c2;border-radius:var(--radius);background:var(--paper);
+  padding:18px 20px;text-align:left;color:var(--forest);text-decoration:none;
+  font:500 22px var(--serif);transition:border-color .22s,transform .22s var(--ease),box-shadow .22s;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.gift-choice:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:var(--shadow-sm)}
+.gift-choice small{
+  display:block;font:600 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);margin-top:6px;
+}
+
+/* Product Grid & Cards */
+.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.product-card{
+  position:relative;min-width:0;display:flex;flex-direction:column;height:100%;
+}
+.product-media{
+  position:relative;aspect-ratio:4/5;border-radius:var(--radius);overflow:hidden;background:#efeae0;
+}
+.product-image{display:block;width:100%;height:100%}
+.product-image img{width:100%;height:100%;object-fit:cover;display:block}
+.product-card:hover .product-image img{transform:scale(1.05)}
+
+.badge-stack{position:absolute;left:10px;right:58px;top:10px;display:flex;flex-direction:column;align-items:flex-start;gap:5px;z-index:2;pointer-events:none}
+.tag{
+  background:rgba(255,253,248,.95);padding:5px 9px;border-radius:2px;
+  font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--forest);
+  box-shadow:0 2px 8px rgba(0,0,0,.06);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.tag.sale{background:var(--burgundy);color:#fff}
+.tag.low{background:#fff4e2;color:#7a470d;border:1px solid rgba(184,149,85,.4)}
+
+.heart{
+  position:absolute;right:8px;top:8px;z-index:3;
+  background:rgba(255,253,248,.94);border:0;width:44px;height:44px;border-radius:50%;
+  color:var(--forest);display:inline-flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 12px rgba(0,0,0,.08);
+  transition:transform .2s var(--ease),background .2s,color .2s;
+}
+.heart:hover{background:#fff;transform:scale(1.08)}
+.heart.active{color:var(--burgundy)}
+.heart.active svg{fill:var(--burgundy);stroke:var(--burgundy)}
+.heart.pop{animation:heartPop .38s var(--ease)}
+
+.quick-view-btn{
+  position:absolute;left:10px;right:10px;bottom:10px;z-index:3;
+  background:rgba(255,253,248,.95);backdrop-filter:blur(6px);
+  color:var(--forest);border:1px solid rgba(23,63,53,.16);border-radius:3px;
+  padding:9px 12px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  opacity:0;transform:translateY(8px);transition:opacity .25s var(--ease),transform .25s var(--ease),background .2s,color .2s;
+}
+.quick-view-btn .qv-ico{display:none}
+.product-media:hover .quick-view-btn,.quick-view-btn:focus-visible{opacity:1;transform:translateY(0)}
+.quick-view-btn:hover{background:var(--forest);color:#fff;border-color:var(--forest)}
+
+.product-info{
+  padding:14px 2px 0;display:flex;flex-direction:column;flex:1;
+}
+.product-info .type{font-size:11px;font-weight:600;color:var(--gold-text);letter-spacing:.12em;text-transform:uppercase}
+.product-info h3{
+  font:500 21px/1.2 var(--serif);margin:6px 0 8px;color:var(--forest);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.4em;
+}
+.product-info h3 a{text-decoration:none;transition:color .2s}
+.product-info h3 a:hover{color:var(--burgundy)}
+.price-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.price{font-size:14px;font-weight:700;color:var(--ink)}
+.price.on-sale{color:var(--burgundy)}
+.old-price{color:var(--muted);text-decoration:line-through;font-size:13px;font-weight:400}
+.rating{color:#a87d34;font-size:12px;margin-top:6px;display:flex;align-items:center;gap:5px}
+.rating span{color:var(--muted);font-size:12px}
+
+.add{
+  margin-top:auto;padding-top:12px;
+}
+.add-btn{
+  width:100%;padding:11px 14px;border:1px solid var(--forest);border-radius:var(--radius);
+  background:transparent;color:var(--forest);
+  font-size:11px;font-weight:600;letter-spacing:.11em;text-transform:uppercase;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  transition:background .2s,color .2s,border-color .2s,transform .15s;
+}
+.add-btn:hover{background:var(--forest);color:#fff}
+.add-btn.added{background:var(--forest);color:#fff;border-color:var(--forest)}
+
+/* Campaign Banner */
+.campaign{
+  position:relative;overflow:hidden;
+  background:linear-gradient(120deg,var(--burgundy) 0%,#5d202e 100%);
+  color:#fff;padding:64px 8%;
+  display:grid;grid-template-columns:1fr auto;align-items:center;gap:28px;
+}
+.campaign > *{position:relative;z-index:2}
+.campaign h2{font:400 clamp(34px,4.2vw,52px)/1.06 var(--serif);margin:10px 0 12px}
+.campaign p{color:#f3e2e4;line-height:1.75;max-width:540px;font-size:15px;margin:0}
+.campaign .eyebrow{color:var(--gold-soft)}
+
+/* Editorial Cards */
+.editorial-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+.editorial-card{
+  position:relative;min-height:390px;overflow:hidden;border-radius:var(--radius);
+  background:#ddd;display:block;text-decoration:none;color:#fff;
+}
+.editorial-card img{width:100%;height:100%;min-height:390px;object-fit:cover;display:block}
+.editorial-text{position:absolute;z-index:2;left:28px;right:28px;bottom:28px;color:#fff;max-width:460px}
+.editorial-text small{letter-spacing:.16em;text-transform:uppercase;font-size:11px;font-weight:600;color:var(--gold-soft);display:block}
+.editorial-text h3{font:400 clamp(28px,3vw,36px)/1.1 var(--serif);margin:8px 0 12px}
+.editorial-cta{
+  display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;
+  letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid rgba(255,255,255,.55);padding-bottom:3px;
+  transition:gap .2s var(--ease),border-color .2s;
+}
+.editorial-card:hover .editorial-cta{gap:11px;border-color:#fff}
+
+/* Newsletter */
+.newsletter{background:var(--ivory);padding:64px 20px;text-align:center;border-top:1px solid var(--line)}
+.newsletter h2{font:400 clamp(32px,3.6vw,42px) var(--serif);color:var(--forest);margin:10px 0 10px}
+.newsletter p{color:var(--muted);font-size:14px;max-width:460px;margin:0 auto}
+.subscribe{display:flex;max-width:470px;margin:24px auto 0;gap:8px}
+.subscribe input{
+  flex:1;min-width:0;border:1px solid #d5cebf;border-radius:var(--radius);
+  background:#fff;padding:13px 15px;font-size:14px;outline:0;
+}
+.subscribe input:focus{border-color:var(--gold)}
+
+/* Footer */
+.footer{background:var(--forest-dark);color:#e8e9df;padding:58px 28px 26px}
+.footer-inner{max-width:1280px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px}
+.footer .brand{color:#fff}
+.footer .brand small{color:var(--gold-soft)}
+.footer p{color:#c0cabf;line-height:1.8;font-size:13px;max-width:330px;margin:14px 0 18px}
+.footer h4{font:500 20px var(--serif);margin:2px 0 16px;color:#fff}
+.footer a:not(.brand){
+  display:block;color:#c7d0c7;text-decoration:none;font-size:13px;margin:10px 0;
+  transition:color .2s,transform .2s;
+}
+.footer a:not(.brand):hover{color:var(--gold-soft);transform:translateX(3px)}
+.payment-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pay-pill{
+  border:1px solid rgba(255,255,255,.22);border-radius:3px;
+  padding:4px 10px;font-size:11px;font-weight:600;letter-spacing:.06em;color:#e6e8df;
+  background:rgba(255,255,255,.05);
+}
+.copyright{
+  max-width:1280px;margin:38px auto 0;border-top:1px solid rgba(255,255,255,.16);
+  padding-top:20px;color:#aeb9ae;font-size:12px;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;
+}
+
+/* Inner Pages */
+.page-hero{background:var(--ivory);padding:54px 28px;text-align:center;border-bottom:1px solid var(--line)}
+.page-hero .eyebrow{color:var(--gold)}
+.page-hero h1{font:400 clamp(38px,5vw,58px)/1.06 var(--serif);color:var(--forest);margin:12px 0 14px}
+.page-hero p{max-width:640px;margin:0 auto;color:var(--ink-soft);line-height:1.75;font-size:15px}
+.breadcrumbs{max-width:1280px;margin:0 auto;padding:18px 28px 0;color:var(--muted);font-size:12px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.breadcrumbs a{text-decoration:none;color:var(--forest);font-weight:500}
+.breadcrumbs a:hover{text-decoration:underline;color:var(--burgundy)}
+.page-wrap{max-width:1280px;margin:0 auto;padding:36px 28px 80px}
+.page-title-row{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:26px;flex-wrap:wrap}
+.page-title-row h2{font:400 clamp(28px,3.2vw,38px) var(--serif);color:var(--forest);margin:4px 0 0}
+.muted{color:var(--muted)}
+
+/* Shop Filters */
+.shop-hero{padding:34px 28px}
+.shop-layout{display:grid;grid-template-columns:245px 1fr;gap:34px}
+.filters{
+  border:1px solid var(--line);border-radius:var(--radius);padding:22px;height:max-content;background:#fff;
+  position:sticky;top:116px;
+}
+.filters-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:14px}
+.filters h3{font:500 24px var(--serif);color:var(--forest);margin:0}
+.clear-link{
+  border:0;background:none;padding:6px 2px;font-size:12px;font-weight:600;
+  color:var(--burgundy);text-decoration:underline;min-height:36px;display:inline-flex;align-items:center;
+}
+.clear-link:hover{color:var(--forest)}
+.filter-group{border-top:1px solid var(--line);padding:14px 0}
+.filter-group strong{display:block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--forest);margin-bottom:8px}
+.filter-group label{
+  display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 0;margin:0;
+  font-size:13px;color:var(--ink-soft);cursor:pointer;
+}
+.filter-group label.is-zero{opacity:.52}
+.filter-group input{accent-color:var(--forest);width:17px;height:17px;flex-shrink:0}
+.filter-count{margin-left:auto;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.toolbar-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.filter-trigger{
+  display:none;align-items:center;justify-content:center;gap:8px;
+  min-height:44px;padding:0 14px;border:1px solid var(--forest);border-radius:var(--radius);
+  background:#fff;color:var(--forest);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+}
+.filter-trigger:hover{background:var(--ivory)}
+.filter-badge{
+  background:var(--burgundy);color:#fff;border-radius:99px;
+  font-size:11px;font-weight:700;min-width:20px;height:20px;padding:0 6px;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.toolbar select,.field{
+  border:1px solid var(--line);border-radius:var(--radius);background:#fff;
+  padding:9px 12px;color:var(--ink);font-size:13px;min-height:44px;
+}
+.active-chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:20px}
+.chip{
+  display:inline-flex;align-items:center;gap:4px;min-height:40px;
+  background:var(--ivory);border:1px solid var(--line);border-radius:99px;
+  padding:0 4px 0 13px;font-size:12px;color:var(--forest);font-weight:500;
+}
+.chip button{
+  border:0;background:none;padding:0;color:var(--burgundy);font-size:17px;line-height:1;
+  min-width:36px;min-height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+}
+.chip button:hover{background:rgba(118,45,61,.08)}
+.shop-grid{grid-template-columns:repeat(3,1fr)}
+
+.empty-state{
+  text-align:center;padding:56px 24px;background:var(--ivory);
+  border-radius:var(--radius);border:1px solid var(--line);color:var(--muted);
+}
+.empty-state h3{font:400 32px var(--serif);color:var(--forest);margin:0 0 10px}
+.empty-state p{font-size:14px;margin:0 auto 22px;max-width:440px}
+
+/* PDP */
+.detail-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:start}
+.detail-gallery{display:flex;flex-direction:column;gap:12px;position:sticky;top:116px}
+.detail-main{position:relative;background:#efeae0;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/5;touch-action:pan-y}
+.detail-main img{width:100%;height:100%;object-fit:cover;display:block}
+.gallery-counter{
+  position:absolute;right:12px;bottom:12px;z-index:2;
+  background:rgba(23,63,53,.82);color:#fff;font-size:11px;font-weight:600;
+  padding:4px 10px;border-radius:99px;letter-spacing:.06em;pointer-events:none;
+}
+.thumb-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.thumb-btn{
+  border:2px solid transparent;border-radius:var(--radius);padding:0;overflow:hidden;
+  background:var(--ivory);aspect-ratio:4/5;transition:border-color .2s,transform .2s;
+}
+.thumb-btn.active,.thumb-btn:hover{border-color:var(--forest)}
+.thumb-btn img{width:100%;height:100%;object-fit:cover;display:block}
+
+.detail-copy{padding:6px 0}
+.detail-copy h1{font:400 clamp(36px,4vw,48px)/1.06 var(--serif);color:var(--forest);margin:10px 0 12px}
+.detail-copy .price{font-size:22px}
+.detail-copy .old-price{font-size:15px}
+.detail-copy .lead{line-height:1.8;color:var(--ink-soft);font-size:15px;margin:16px 0}
+.pdp-badges{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px}
+.stock-pill{
+  display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;
+  padding:5px 11px;border-radius:99px;background:#edf5f1;color:var(--forest);
+}
+.stock-pill.low{background:#fdf3e3;color:#7a470d}
+.delivery-pill{
+  display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;
+  padding:5px 11px;border-radius:99px;background:var(--ivory);color:var(--forest);border:1px solid var(--line);
+}
+.stock-dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+
+.option-label{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--forest);margin:20px 0 10px;display:block}
+.option-label strong{font-weight:600;text-transform:none;letter-spacing:0;color:var(--ink)}
+.variant-row{display:flex;flex-wrap:wrap;gap:8px}
+.variant-btn{
+  border:1px solid var(--line);background:#fff;border-radius:var(--radius);
+  padding:10px 15px;min-height:44px;font-size:13px;color:var(--ink);transition:border-color .2s,background .2s,color .2s;
+}
+.variant-btn.active{border-color:var(--forest);background:var(--forest);color:#fff}
+
+.gift-addon{
+  margin-top:20px;padding:16px;background:var(--ivory);border:1px solid var(--line);border-radius:var(--radius);
+}
+.gift-addon label.check-row{display:flex;align-items:center;gap:10px;min-height:44px;font-size:13px;font-weight:600;color:var(--forest);cursor:pointer}
+.gift-addon input[type="checkbox"]{width:18px;height:18px;accent-color:var(--forest);flex-shrink:0}
+.gift-scope-note{font-size:12px;color:var(--muted);margin:2px 0 8px 28px}
+.gift-addon textarea{
+  width:100%;margin-top:6px;padding:10px 12px;border:1px solid #d9d1c2;border-radius:var(--radius);
+  background:#fff;font-size:14px;resize:vertical;min-height:66px;
+}
+.char-count{display:block;text-align:right;font-size:11px;color:var(--muted);margin-top:4px;font-variant-numeric:tabular-nums}
+
+.quantity{
+  display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:var(--radius);background:#fff;
+}
+.quantity button{border:0;background:transparent;width:44px;height:44px;font-size:18px;color:var(--forest);display:inline-flex;align-items:center;justify-content:center}
+.quantity button:hover:not(:disabled){background:var(--ivory)}
+.quantity button:disabled{opacity:.38;cursor:not-allowed}
+.quantity span{min-width:36px;text-align:center;font-size:14px;font-weight:600}
+.stock-limit-hint{display:inline-block;margin-left:10px;font-size:12px;color:#7a470d;font-weight:500}
+
+.detail-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.detail-actions .btn{flex:1;min-width:180px;min-height:46px}
+
+.pdp-sticky-bar{
+  display:none;position:fixed;left:0;right:0;bottom:0;z-index:45;
+  background:rgba(255,253,248,.98);backdrop-filter:blur(10px);
+  border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(18,38,29,.08);
+  padding:10px calc(14px + var(--safe-r)) calc(10px + var(--safe-b)) calc(14px + var(--safe-l));
+  align-items:center;justify-content:space-between;gap:12px;
+  transform:translateY(100%);transition:transform .25s var(--ease);
+}
+.pdp-sticky-bar.visible{transform:translateY(0)}
+
+/* Persistent Mobile Bottom Navigation (<=680px) */
+.bottom-nav{
+  display:none;position:fixed;left:0;right:0;bottom:0;z-index:44;
+  background:rgba(255,253,248,.98);backdrop-filter:blur(12px);
+  border-top:1px solid var(--line);box-shadow:0 -6px 22px rgba(18,38,29,.07);
+  padding:0 var(--safe-r) var(--safe-b) var(--safe-l);
+  grid-template-columns:repeat(5,1fr);
+  transition:transform .25s var(--ease);
+}
+.bottom-nav a{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  min-height:var(--bottom-nav-h);text-decoration:none;color:var(--muted);
+  font-size:10px;font-weight:600;letter-spacing:.04em;position:relative;
+  transition:color .18s;
+}
+.bottom-nav a[aria-current="page"]{color:var(--forest)}
+.bottom-nav a[aria-current="page"]::before{
+  content:"";position:absolute;top:0;left:22%;right:22%;height:2px;background:var(--forest);border-radius:0 0 2px 2px;
+}
+.bottom-nav .bn-badge{
+  position:absolute;top:6px;right:calc(50% - 20px);
+  background:var(--burgundy);color:#fff;border-radius:99px;
+  font-size:9px;font-weight:700;min-width:16px;height:16px;padding:0 4px;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.bottom-nav .bn-badge.empty{display:none}
+body.pdp-sticky-active .bottom-nav,
+body.hide-bottom-nav .bottom-nav{transform:translateY(100%);pointer-events:none}
+.pdp-sticky-meta{min-width:0}
+.pdp-sticky-meta strong{display:block;font-size:15px;color:var(--forest);line-height:1.2}
+.pdp-sticky-meta small{display:block;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.accordion{border-top:1px solid var(--line);margin-top:26px}
+.accordion details{border-bottom:1px solid var(--line);padding:4px 0}
+.accordion summary{
+  list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;
+  min-height:44px;padding:10px 0;
+  font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--forest);
+}
+.accordion summary::-webkit-details-marker{display:none}
+.accordion summary::after{content:"+";font-size:18px;font-weight:400;transition:transform .2s}
+.accordion details[open] summary::after{content:"−"}
+.accordion details p,.accordion details ul{font-size:14px;color:var(--ink-soft);line-height:1.75;margin:12px 0 4px}
+.accordion details ul{padding-left:18px}
+
+.review-list{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.review{border:1px solid var(--line);border-radius:var(--radius);padding:22px;background:#fff}
+.review strong{font:500 20px var(--serif);color:var(--forest);display:block}
+.review p{font-size:14px;color:var(--ink-soft);line-height:1.7;margin:10px 0 12px}
+.review small{font-size:12px;color:var(--muted)}
+
+/* Gift Finder, Collections, Offers */
+.recipient-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.budget-grid,.collection-grid,.offer-grid,.support-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.choice-tile,.collection-tile{
+  position:relative;border:1px solid var(--line);border-radius:var(--radius);background:#fff;
+  text-decoration:none;color:var(--forest);overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .2s;
+}
+.choice-tile:hover,.collection-tile:hover{transform:translateY(-4px);box-shadow:var(--shadow-sm);border-color:var(--gold)}
+.choice-tile.selected{border:2px solid var(--forest);box-shadow:var(--shadow-sm);background:#fcfaf4}
+.choice-tile.selected::after{
+  content:"✓ Selected";position:absolute;top:12px;right:12px;z-index:3;
+  background:var(--forest);color:#fff;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  padding:5px 9px;border-radius:99px;
+}
+.choice-tile .tile-img,.collection-tile .tile-img{aspect-ratio:4/3;overflow:hidden;background:var(--ivory)}
+.choice-tile img,.collection-tile img{width:100%;height:100%;object-fit:cover;display:block}
+.choice-tile:hover img,.collection-tile:hover img{transform:scale(1.05)}
+.tile-copy{padding:20px;flex:1;display:flex;flex-direction:column}
+.tile-copy h3{font:500 24px/1.15 var(--serif);margin:0 0 7px;color:var(--forest)}
+.tile-copy p{font-size:13px;line-height:1.65;color:var(--muted);margin:0}
+
+.budget-tile{padding:26px 22px;align-items:flex-start}
+.budget-icon{
+  width:42px;height:42px;border-radius:50%;background:var(--ivory);color:var(--gold);
+  display:inline-flex;align-items:center;justify-content:center;margin-bottom:14px;
+}
+.choice-tile.selected .budget-icon{background:var(--forest);color:var(--gold-soft)}
+.choice-tile.is-zero{opacity:.58}
+.tile-count{
+  display:inline-block;margin-top:8px;font-size:11px;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--forest);
+}
+.choice-tile.is-zero .tile-count{color:var(--muted)}
+.budget-body{min-width:0;flex:1}
+
+.offer-tile{padding:28px;border-radius:var(--radius);border:1px solid var(--line);background:var(--ivory);display:flex;flex-direction:column}
+.offer-tile:nth-child(2){background:#f2e9e4}
+.offer-tile:nth-child(3){background:#e9efe8}
+.offer-tile h3{font:400 30px/1.12 var(--serif);margin:10px 0 10px;color:var(--forest)}
+.offer-tile p{color:var(--ink-soft);font-size:14px;line-height:1.7;margin:0 0 20px;flex:1}
+
+/* Cart Page */
+.cart-layout{display:grid;grid-template-columns:1.45fr .85fr;gap:32px;align-items:start}
+.delivery-bar{
+  background:var(--ivory);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px 18px;margin-bottom:20px;font-size:13px;color:var(--forest);
+}
+.progress-track{height:6px;background:#dfd8c8;border-radius:99px;overflow:hidden;margin-top:9px}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--forest),var(--gold));border-radius:99px;transition:width .4s var(--ease)}
+
+.cart-item{
+  display:grid;grid-template-columns:108px 1fr auto;gap:18px;
+  padding:20px 0;border-bottom:1px solid var(--line);align-items:center;
+}
+.cart-item img{width:108px;height:122px;object-fit:cover;border-radius:var(--radius);background:var(--ivory)}
+.cart-item h3{font:500 22px var(--serif);color:var(--forest);margin:0 0 5px}
+.cart-item p{font-size:13px;color:var(--muted);margin:0 0 10px}
+.remove-btn{
+  border:0;background:none;color:var(--burgundy);font-size:12px;font-weight:600;
+  text-decoration:underline;margin-top:8px;padding:4px 0;
+}
+
+.summary{background:var(--ivory);border:1px solid var(--line);border-radius:var(--radius);padding:26px;position:sticky;top:116px}
+.summary h3{font:500 26px var(--serif);color:var(--forest);margin:0 0 18px}
+.summary-line{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #dcd5c7;font-size:14px}
+.summary-line.total{border-bottom:0;font-size:16px;padding-top:14px;color:var(--forest)}
+.promo-row{display:flex;gap:8px;margin:16px 0}
+.promo-row input{flex:1;min-width:0;padding:10px 12px;border:1px solid #d6cebe;border-radius:var(--radius);background:#fff;font-size:13px}
+.summary .btn{width:100%;margin-top:14px}
+
+/* Account & Support */
+.account-layout{display:grid;grid-template-columns:230px 1fr;gap:28px}
+.account-nav{border:1px solid var(--line);border-radius:var(--radius);padding:10px;height:max-content;background:#fff}
+.account-nav a{
+  display:block;width:100%;text-align:left;padding:12px 14px;border:0;border-radius:3px;text-decoration:none;
+  background:none;color:var(--ink-soft);font-size:14px;font-weight:500;transition:background .18s,color .18s;
+}
+.account-nav a:hover{background:var(--ivory)}
+.account-nav a[aria-current="page"]{background:var(--forest);color:#fff}
+.account-panel{border:1px solid var(--line);border-radius:var(--radius);padding:28px;min-height:280px;background:#fff}
+.account-panel h2{font:400 32px var(--serif);color:var(--forest);margin:0 0 12px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-field label{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:7px}
+.form-field input,.form-field select,.form-field textarea{
+  width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;font-size:14px;
+}
+.support-card{padding:26px;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+.support-card h3{font:500 24px var(--serif);color:var(--forest);margin:10px 0 8px}
+.support-card p{font-size:14px;color:var(--ink-soft);line-height:1.75;margin:0 0 12px}
+.support-card a{font-size:13px;font-weight:600;color:var(--burgundy);text-decoration:none}
+.support-card a:hover{text-decoration:underline}
+
+.delivery-table{width:100%;border-collapse:collapse;margin-top:16px;font-size:14px;background:#fff;border:1px solid var(--line)}
+.delivery-table th,.delivery-table td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line)}
+.delivery-table th{background:var(--ivory);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--forest)}
+
+/* Drawers (Mobile Nav + Slide-Over Mini-Cart) */
+.drawer-backdrop{
+  position:fixed;inset:0;z-index:80;background:rgba(12,24,19,.52);backdrop-filter:blur(3px);
+  opacity:0;visibility:hidden;pointer-events:none;transition:opacity .26s var(--ease),visibility .26s;
+}
+.drawer-backdrop.show{opacity:1;visibility:visible;pointer-events:auto}
+.drawer-panel{
+  position:absolute;top:0;bottom:0;background:var(--paper);
+  width:min(92vw,410px);display:flex;flex-direction:column;
+  box-shadow:var(--shadow-lg);transition:transform .34s var(--ease);
+}
+.drawer-left .drawer-panel{left:0;transform:translateX(-100%)}
+.drawer-right .drawer-panel{right:0;transform:translateX(100%)}
+.drawer-backdrop.show .drawer-panel{transform:translateX(0)}
+.drawer-head{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:20px 22px;border-bottom:1px solid var(--line);
+}
+.drawer-head h3{font:500 24px var(--serif);color:var(--forest);margin:0}
+.drawer-body{flex:1;overflow-y:auto;padding:20px 22px}
+.drawer-foot{padding:18px 22px calc(18px + var(--safe-b));border-top:1px solid var(--line);background:var(--ivory)}
+.drawer-links a{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 0;border-bottom:1px solid var(--line);
+  color:var(--forest);text-decoration:none;font:500 22px var(--serif);
+}
+.mini-item{display:grid;grid-template-columns:68px 1fr auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+.mini-item img{width:68px;height:80px;object-fit:cover;border-radius:3px;background:var(--ivory)}
+.mini-item h4{font:500 18px var(--serif);margin:0 0 3px;color:var(--forest)}
+.mini-item small{display:block;font-size:12px;color:var(--muted);margin-bottom:8px}
+
+/* Modal (Quick View & Checkout Preview) */
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(12,24,19,.6);backdrop-filter:blur(4px);
+  z-index:90;display:flex;align-items:center;justify-content:center;padding:18px;
+  opacity:0;visibility:hidden;pointer-events:none;transition:opacity .24s var(--ease),visibility .24s;
+}
+.modal-backdrop.show{opacity:1;visibility:visible;pointer-events:auto}
+.modal{
+  background:var(--paper);max-width:720px;width:100%;max-height:90vh;overflow-y:auto;
+  border-radius:var(--radius);padding:28px;position:relative;box-shadow:var(--shadow-lg);
+  transform:translateY(14px) scale(.98);transition:transform .28s var(--ease);
+}
+.modal-backdrop.show .modal{transform:none}
+.modal h2{font:400 32px/1.1 var(--serif);color:var(--forest);margin:6px 0 12px}
+.close{
+  position:absolute;right:14px;top:14px;border:0;background:var(--ivory);
+  width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+  color:var(--forest);transition:background .2s;
+}
+.close:hover{background:var(--ivory2)}
+.qv-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.qv-grid img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--radius);background:var(--ivory)}
+
+.pay-options{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 18px}
+.pay-opt{
+  border:1px solid var(--line);border-radius:var(--radius);padding:12px;text-align:center;
+  background:#fff;font-size:13px;font-weight:600;color:var(--forest);
+}
+.pay-opt.active{border-color:var(--forest);background:var(--ivory);box-shadow:inset 0 0 0 1px var(--forest)}
+
+/* Toast */
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translate(-50%,16px);
+  background:var(--forest);color:#fff;padding:12px 20px;border-radius:99px;
+  font-size:13px;font-weight:500;z-index:110;opacity:0;pointer-events:none;
+  box-shadow:var(--shadow-md);display:inline-flex;align-items:center;gap:8px;
+  transition:opacity .25s var(--ease),transform .25s var(--ease);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* Keyframes */
+@keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes heroUp{to{opacity:1;transform:none}}
+@keyframes heroZoom{to{transform:scale(1)}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes shimmer{to{background-position-x:-200%}}
+@keyframes heartPop{0%{transform:scale(1)}45%{transform:scale(1.32)}100%{transform:scale(1)}}
+@keyframes badgePop{0%{transform:scale(1)}45%{transform:scale(1.35)}100%{transform:scale(1)}}
+@keyframes snowDrift{
+  0%{transform:translate3d(0,-10px,0);opacity:0}
+  15%{opacity:.65}
+  85%{opacity:.55}
+  100%{transform:translate3d(28px,600px,0);opacity:0}
+}
+
+/* Responsive */
+@media(max-width:980px){
+  .utility{grid-template-columns:auto 1fr auto;padding:12px 18px}
+  .brand{font-size:21px}
+  .nav{gap:20px}
+  button,.btn,.icon-btn,.chip,.chip button,.remove-btn,.account-nav a,.bottom-nav a,
+  .quantity button,.heart,.quick-view-btn,.filter-trigger,.checkout-summary-details summary{
+    min-height:44px;
+  }
+  .hero{min-height:500px;grid-template-columns:52% 48%}
+  .hero-copy{padding:52px 32px}
+  .hero-image{min-height:500px}
+  .category-grid,.product-grid,.recipient-grid,.collection-grid{grid-template-columns:repeat(2,1fr)}
+  .shop-layout{grid-template-columns:215px 1fr;gap:24px}
+  .shop-grid{grid-template-columns:repeat(2,1fr)}
+  .detail-layout{gap:32px}
+  .review-list{grid-template-columns:repeat(2,1fr)}
+  .footer-inner{grid-template-columns:1.5fr 1fr 1fr}
+  .footer-inner>div:last-child{grid-column:2/4}
+}
+
+/* Touch devices: natural floating Quick View icon */
+@media(hover:none){
+  .quick-view-btn{
+    left:auto;right:8px;bottom:8px;width:44px;height:44px;padding:0;border-radius:50%;
+    opacity:1;transform:none;box-shadow:0 4px 12px rgba(0,0,0,.1);
+  }
+  .quick-view-btn .qv-ico{display:inline-flex}
+  .quick-view-btn .qv-text{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+}
+
+@media(max-width:680px){
+  .announcement{font-size:11px;padding:9px 12px}
+  .utility{grid-template-columns:44px 1fr 44px;gap:8px;padding:8px calc(10px + var(--safe-r)) 8px calc(10px + var(--safe-l))}
+  .brand-wrap{grid-column:1/3;grid-row:1;display:contents}
+  .mobile-menu{grid-column:1;grid-row:1;justify-self:start;display:inline-flex;align-items:center;justify-content:center;border:0;background:none;color:var(--forest);width:44px;height:44px;padding:0;flex-shrink:0}
+  .brand{grid-column:2;grid-row:1;justify-self:center;text-align:center;font-size:18px;letter-spacing:.08em}
+  .brand small{font-size:12px;letter-spacing:.12em}
+  .search-wrap{grid-column:1/4;grid-row:2}
+  .search input{font-size:16px} /* Prevents iOS zoom */
+  .actions{grid-column:3;grid-row:1;justify-self:end;gap:0}
+  .actions .hide-mobile-action{display:none}
+  .icon-btn{width:44px;height:44px}
+  .nav{display:none}
+  .bottom-nav{display:grid}
+  body:not(.hide-bottom-nav){padding-bottom:calc(var(--bottom-nav-h) + var(--safe-b))}
+  .toast{bottom:calc(var(--bottom-nav-h) + var(--safe-b) + 14px);max-width:calc(100vw - 24px)}
+  .promo-row input,.form-field input,.form-field select,.form-field textarea{font-size:16px;min-height:44px}
+  .remove-btn{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:flex-end;padding:8px 0}
+  .footer a:not(.brand){min-height:44px;display:flex;align-items:center;margin:0}
+  .trust-strip{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;padding:14px 16px}
+  .hero{display:flex;flex-direction:column-reverse;min-height:0}
+  .hero-image{min-height:290px}
+  .hero-image::after{background:linear-gradient(0deg,#e9e3d6 0%,rgba(233,227,214,0) 28%)}
+  .hero-copy{padding:32px 20px 38px;background:var(--ivory)}
+  .hero h1{font-size:46px}
+  .hero-card{display:none}
+  .trust-strip{gap:12px 20px;padding:14px 14px}
+  .section{padding:50px 16px}
+  .breadcrumbs{padding:12px 14px 0}
+  .page-hero{padding:28px 16px}
+  .page-hero h1{font-size:34px;margin:8px 0 8px}
+  .page-hero p{font-size:14px}
+  .page-wrap{padding:20px 14px 64px}
+  .category-grid{gap:10px}
+  .category-label strong{font-size:22px}
+  .gift-panel{grid-template-columns:1fr}
+  .gift-copy{padding:32px 20px 10px}
+  .gift-choices{padding:18px 20px 28px}
+  .product-grid,.shop-grid{grid-template-columns:repeat(2,1fr);gap:18px 11px}
+  .badge-stack{left:6px;right:54px;top:6px;gap:4px}
+  .badge-stack .tag{padding:3px 6px;font-size:12px;letter-spacing:.07em}
+  .badge-stack .tag:nth-child(n+3){display:none}
+  .heart{right:6px;top:6px}
+  .quick-view-btn{
+    left:auto;right:6px;bottom:6px;width:44px;height:44px;padding:0;border-radius:50%;
+    opacity:1;transform:none;box-shadow:0 4px 12px rgba(0,0,0,.1);
+  }
+  .quick-view-btn .qv-ico{display:inline-flex}
+  .quick-view-btn .qv-text{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .product-info h3{font-size:18px}
+  .campaign{grid-template-columns:1fr;padding:44px 20px;gap:20px}
+  .campaign .btn{justify-self:start}
+  .editorial-grid{grid-template-columns:1fr}
+  .editorial-card,.editorial-card img{min-height:300px}
+  .subscribe{flex-direction:column}
+  .subscribe input{font-size:16px}
+  .footer-inner{grid-template-columns:1fr 1fr;gap:26px}
+  .footer-inner>div:first-child{grid-column:1/3}
+  .footer-inner>div:last-child{grid-column:auto}
+  .shop-layout,.detail-layout,.cart-layout,.account-layout,.qv-grid{grid-template-columns:1fr}
+  .shop-layout > .filters{display:none}
+  .filter-trigger{display:inline-flex}
+  .toolbar{gap:10px}
+  .toolbar-controls{width:100%;justify-content:space-between}
+  .toolbar label{display:inline-flex;align-items:center;gap:6px;flex:1;justify-content:flex-end}
+  .toolbar select{font-size:16px;min-height:44px;max-width:100%}
+  .chip{min-height:44px}
+  .chip button{min-width:44px;min-height:44px}
+  .summary{position:static}
+  .detail-gallery{position:static}
+  .gift-addon textarea{font-size:16px} /* Prevents iOS zoom */
+  .pdp-sticky-bar{display:flex}
+  .pdp-wrap{padding-bottom:92px}
+  .btn.sm{min-height:44px}
+  .tile-copy{padding:12px}
+  .tile-copy h3{font-size:19px}
+  .budget-tile{flex-direction:row;align-items:center;gap:14px;padding:14px 16px}
+  .budget-icon{margin-bottom:0;flex-shrink:0}
+  .budget-tile h3{font-size:20px !important;margin:0 0 3px !important}
+  .review-list,.budget-grid,.collection-grid,.offer-grid,.support-grid,.form-grid,.pay-options{grid-template-columns:1fr}
+  .cart-item{grid-template-columns:80px 1fr;gap:12px}
+  .cart-item img{width:80px;height:94px}
+  .cart-item-total{grid-column:1/3;display:flex;justify-content:space-between;align-items:center;border-top:1px dashed var(--line);padding-top:10px}
+  .account-nav{display:flex;overflow-x:auto;gap:6px}
+  .account-nav a{white-space:nowrap;width:auto;min-height:44px;display:inline-flex;align-items:center}
+  .field-error{color:var(--burgundy);font-size:12px;margin-top:5px;display:block}
+  .checkout-summary-details{background:var(--ivory);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-bottom:20px}
+  .checkout-summary-details summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:44px;font-weight:600;color:var(--forest);font-size:14px}
+  .checkout-summary-details summary::-webkit-details-marker{display:none}
+}
+
+@media(max-width:380px){
+  .utility{padding:8px 8px;gap:4px}
+  .brand{font-size:15px;letter-spacing:.05em}
+  .brand small{font-size:12px;letter-spacing:.10em;margin-top:3px}
+  .hero-image{min-height:230px}
+  .page-wrap{padding:16px 12px 56px}
+  .breadcrumbs{padding:10px 12px 0}
+  .add-btn{padding:11px 8px;font-size:10px;letter-spacing:.06em;gap:5px}
+}
+
+/* Reduced Motion */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  .reveal,.hero-stagger>*{opacity:1 !important;transform:none !important}
+  .snow-layer{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#app">Skip to main content</a>
+<div class="announcement">
+  Christmas Dispatch <b>✦</b> Order by Dec 21 for Nairobi delivery before Christmas <b>✦</b> M-Pesa &amp; Card accepted
+</div>
+
+<header class="site-header" id="siteHeader">
+  <div class="utility">
+    <div class="brand-wrap">
+      <button class="mobile-menu" id="menuOpen" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+        <svg class="ico ico-lg" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <a class="brand" href="#/">CHRISTNMASSFROST<small>THE CHRISTMAS EDITION</small></a>
+    </div>
+
+    <div class="search-wrap" id="searchWrap">
+      <form class="search" id="searchForm" role="search">
+        <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg>
+        <input id="searchInput" type="search" autocomplete="off" placeholder="Search gifts, hampers, candles…" aria-label="Search products">
+        <button class="search-submit" type="submit" aria-label="Submit search">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </form>
+      <div class="search-dropdown" id="searchDropdown" role="listbox" aria-label="Search suggestions"></div>
+    </div>
+
+    <div class="actions">
+      <button class="icon-btn hide-mobile-action" aria-label="My account" data-route="/account">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </button>
+      <button class="icon-btn hide-mobile-action" aria-label="Wishlist" data-route="/account?tab=wishlist">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span class="count empty" id="wishCount">0</span>
+      </button>
+      <button class="icon-btn" id="bagOpen" aria-label="Open shopping bag" aria-expanded="false" aria-controls="bagDrawer">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="count empty" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+
+  <nav class="nav" aria-label="Main navigation">
+    <div class="nav-item"><a class="nav-link" data-nav="/" href="#/">Home</a></div>
+    <div class="nav-item">
+      <a class="nav-link" data-nav="/shop" href="#/shop">Shop</a>
+      <div class="mega">
+        <div>
+          <h4>Explore the shop</h4>
+          <a href="#/shop">All products</a>
+          <a href="#/shop?sort=new">New arrivals</a>
+          <a href="#/shop?sort=popular">Bestsellers</a>
+          <a href="#/shop?category=Gifts">Gifts &amp; hampers</a>
+          <a href="#/shop?category=Home%20%26%20Living">Home &amp; living</a>
+          <a href="#/shop?category=Decor">Festive decor</a>
+        </div>
+        <div class="mega-feature">
+          <span class="eyebrow">The seasonal edit</span>
+          <strong>Find something wonderful.</strong>
+          <span>Thoughtful picks, beautifully wrapped and delivered across Kenya.</span>
+        </div>
+      </div>
+    </div>
+    <div class="nav-item">
+      <a class="nav-link" data-nav="/gifts" href="#/gifts">Gifts</a>
+      <div class="mega">
+        <div>
+          <h4>Gifts by person</h4>
+          <a href="#/gifts?recipient=her">For her</a>
+          <a href="#/gifts?recipient=him">For him</a>
+          <a href="#/gifts?recipient=family">For family</a>
+          <a href="#/gifts?recipient=friend">For a friend</a>
+        </div>
+        <div>
+          <h4>Gifts by budget</h4>
+          <a href="#/gifts?budget=under2000">Under KSh 2,000</a>
+          <a href="#/gifts?budget=2000to5000">KSh 2,000 – 5,000</a>
+          <a href="#/gifts?budget=over5000">KSh 5,000+</a>
+          <a href="#/gifts">Full gift finder</a>
+        </div>
+      </div>
+    </div>
+    <div class="nav-item"><a class="nav-link" data-nav="/collections" href="#/collections">Collections</a></div>
+    <div class="nav-item">
+      <a class="nav-link" data-nav="/christmas" href="#/christmas">Christmas</a>
+      <div class="mega">
+        <div>
+          <h4>Christmas at ChristnmassFrost</h4>
+          <a href="#/christmas">Christmas destination</a>
+          <a href="#/collections/christmas-home">The Christmas home</a>
+          <a href="#/gifts">Gift finder</a>
+          <a href="#/offers">Seasonal offers</a>
+        </div>
+        <div class="mega-feature">
+          <span class="eyebrow">Make it memorable</span>
+          <strong>A little magic goes a long way.</strong>
+          <span>Free Nairobi delivery on orders above KSh 4,500.</span>
+        </div>
+      </div>
+    </div>
+    <div class="nav-item"><a class="nav-link" data-nav="/offers" href="#/offers">Offers</a></div>
+  </nav>
+</header>
+
+<main id="app" class="page" tabindex="-1"></main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <a class="brand" href="#/">CHRISTNMASSFROST<small>THE CHRISTMAS EDITION</small></a>
+      <p>A considered destination for thoughtful gifts, festive home pieces and the little moments that make the season meaningful.</p>
+      <div class="payment-badges" aria-label="Accepted payment methods">
+        <span class="pay-pill">M-PESA</span>
+        <span class="pay-pill">VISA</span>
+        <span class="pay-pill">MASTERCARD</span>
+        <span class="pay-pill">AIRTEL MONEY</span>
+      </div>
+    </div>
+    <div>
+      <h4>Discover</h4>
+      <a href="#/shop">Shop all</a>
+      <a href="#/shop?category=Home%20%26%20Living">Home &amp; living</a>
+      <a href="#/gifts">Gift finder</a>
+      <a href="#/collections">Collections</a>
+      <a href="#/offers">Seasonal offers</a>
+    </div>
+    <div>
+      <h4>Customer care</h4>
+      <a href="#/help">Contact &amp; support</a>
+      <a href="#/help#delivery">Delivery timelines</a>
+      <a href="#/help#returns">Returns &amp; exchanges</a>
+      <a href="#/help#faqs">FAQs</a>
+    </div>
+    <div>
+      <h4>About</h4>
+      <a href="#/about">Our story</a>
+      <a href="#/policy">Privacy &amp; terms</a>
+      <a href="#/christmas">Christmas 2026 edit</a>
+      <a href="#/account">My account</a>
+    </div>
+  </div>
+  <div class="copyright">
+    <span>© 2026 ChristnmassFrost. All rights reserved.</span>
+    <span>Nairobi, Kenya · Made for meaningful moments.</span>
+  </div>
+</footer>
+
+<!-- Persistent Mobile Bottom Navigation -->
+<nav class="bottom-nav" id="bottomNav" aria-label="Primary mobile navigation">
+  <a href="#/" data-bn="home">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+    <span>Home</span>
+  </a>
+  <a href="#/shop" data-bn="shop">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+    <span>Shop</span>
+  </a>
+  <a href="#/gifts" data-bn="gifts">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+    <span>Gifts</span>
+  </a>
+  <a href="#/account?tab=wishlist" data-bn="saved">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    <span class="bn-badge empty" id="bnWishCount">0</span>
+    <span>Saved</span>
+  </a>
+  <a href="#/account" data-bn="account">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    <span>Account</span>
+  </a>
+</nav>
+
+<!-- Mobile Navigation Drawer -->
+<div class="drawer-backdrop drawer-left" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Mobile navigation" aria-hidden="true" inert>
+  <div class="drawer-panel">
+    <div class="drawer-head">
+      <span class="brand" style="font-size:19px">CHRISTNMASSFROST</span>
+      <button class="close" style="position:static" id="menuClose" aria-label="Close menu">
+        <svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-links">
+        <a href="#/">Home <span>→</span></a>
+        <a href="#/shop">Shop all <span>→</span></a>
+        <a href="#/gifts">Gift finder <span>→</span></a>
+        <a href="#/collections">Collections <span>→</span></a>
+        <a href="#/christmas">Christmas 2026 <span>→</span></a>
+        <a href="#/offers">Seasonal offers <span>→</span></a>
+        <a href="#/account?tab=wishlist">Wishlist <span>→</span></a>
+        <a href="#/account">My account <span>→</span></a>
+        <a href="#/cart">Shopping bag <span>→</span></a>
+        <a href="#/help">Delivery &amp; support <span>→</span></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Slide-Over Mini-Cart Drawer -->
+<div class="drawer-backdrop drawer-right" id="bagDrawer" role="dialog" aria-modal="true" aria-label="Shopping bag" aria-hidden="true" inert>
+  <div class="drawer-panel">
+    <div class="drawer-head">
+      <h3>Your shopping bag</h3>
+      <button class="close" style="position:static" id="bagClose" aria-label="Close shopping bag">
+        <svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="bagDrawerBody"></div>
+    <div class="drawer-foot" id="bagDrawerFoot"></div>
+  </div>
+</div>
+
+<!-- Slide-Over Shop Filter Drawer (Mobile) -->
+<div class="drawer-backdrop drawer-left" id="filterDrawer" role="dialog" aria-modal="true" aria-label="Filter products" aria-hidden="true" inert>
+  <div class="drawer-panel">
+    <div class="drawer-head">
+      <h3>Refine your edit</h3>
+      <button class="close" style="position:static" id="filterClose" aria-label="Close filters">
+        <svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="filterDrawerBody"></div>
+    <div class="drawer-foot" id="filterDrawerFoot"></div>
+  </div>
+</div>
+
+<!-- Reusable Modal (Quick View & Checkout Preview) -->
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-hidden="true" inert>
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="image-status" id="imageStatus" role="status" aria-live="polite" hidden></div>
+
+<script>
+/* ---------------- UTILITIES & FALLBACK ---------------- */
+const FREE_DELIVERY_THRESHOLD = 4500;
+const GIFT_WRAP_FEE = 350;
+const DELIVERY_ZONES = {
+  nairobi: { id:'nairobi', label:'Nairobi CBD & Suburbs', fee:450, freeEligible:true, eta:'Same-day / Next-day' },
+  kiambu: { id:'kiambu', label:'Kiambu, Ruaka, Ngong, Syokimau', fee:550, freeEligible:true, eta:'Next business day' },
+  upcountry: { id:'upcountry', label:'Mombasa, Kisumu, Nakuru, Eldoret', fee:650, freeEligible:false, eta:'2–3 business days' }
+};
+
+const FALLBACK_IMG = "data:image/svg+xml," + encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750"><rect width="600" height="750" fill="#efeae0"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#173f35" font-family="Georgia,serif" font-size="24" letter-spacing="4">CHRISTNMASSFROST</text></svg>`
+);
+
+function responsiveSrcset(src){
+  if (!src || !src.includes('images.unsplash.com')) return '';
+  const base = src.replace(/([?&])w=\d+/, '$1w=900');
+  return [480,720,900].map(w => `${base.replace(/([?&])w=\d+/, `$1w=${w}`)} ${w}w`).join(', ');
+}
+
+function esc(str){
+  return String(str ?? '').replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+}
+function money(n){ return 'KSh ' + Number(n).toLocaleString('en-KE'); }
+function savePct(p){ return p.old ? Math.round(((p.old - p.price) / p.old) * 100) : 0; }
+function stars(r){ const full = Math.round(r); return '★'.repeat(full) + '☆'.repeat(5 - full); }
+
+const ICONS = {
+  heart: '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+  bag: '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>',
+  check: '<svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>',
+  gift: '<svg class="ico" viewBox="0 0 24 24"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>',
+  truck: '<svg class="ico" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>',
+  shield: '<svg class="ico" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+  sparkle: '<svg class="ico" viewBox="0 0 24 24"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg>',
+  close: '<svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+  eye: '<svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>',
+  filter: '<svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg>'
+};
+
+/* ---------------- CATALOGUE DATA ---------------- */
+const products = [
+  {
+    id:'keepsake', name:'The Keepsake Gift Box', category:'Gifts', type:'The thoughtful gift',
+    price:1850, old:2200, tag:'Bestseller', rating:4.9, reviews:18, popular:1, isNew:false,
+    recipients:['her','friend','family'], collection:'thoughtful', stock:'In stock', lowStock:false,
+    variants:['Forest Ribbon','Burgundy Velvet','Champagne Gold'],
+    img:'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=900&q=85',
+    gallery:[
+      'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=900&q=85'
+    ],
+    desc:'A beautifully considered gift box curated with spiced tea, artisanal shortbread, a miniature hand-poured votive, and a blank linen card ready for your personal note.',
+    specs:['Box dimensions: 24 × 18 × 10 cm','Includes textured ribbon & handwritten-ready gift card','Reusable rigid linen-finish keepsake box'],
+    reviewsList:[
+      {author:'Wanjiku M. · Nairobi',title:'Presentation felt truly luxury',rating:5,text:'Ordered two for my sisters—arrived in Westlands the same afternoon looking even better than the photos.'},
+      {author:'Brian K. · Karen',title:'Effortless gifting',rating:5,text:'The ribbon finish and handwritten card saved me hours of wrapping. Worth every shilling.'},
+      {author:'Amina S. · Mombasa',title:'Lovely keepsake box',rating:5,text:'Arrived neatly packed via courier with zero dents. Already reusing the box on my dresser.'}
+    ]
+  },
+  {
+    id:'candle', name:'Winter Evening Soy Candle', category:'Home & Living', type:'Slow moments',
+    price:2400, tag:'A little luxury', rating:4.9, reviews:14, popular:2, isNew:true,
+    recipients:['her','him','friend','family'], collection:'home', stock:'In stock', lowStock:false,
+    variants:['Cedar & Spiced Fig','Pine & Warm Amber','Vanilla Bean & Clove'],
+    img:'https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=900&q=85',
+    gallery:[
+      'https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=900&q=85',
+      'https://images.unsplash.com/photo-1572726729207-a78d6feb18d7?auto=format&fit=crop&w=900&q=85',
+      'https://images.unsplash.com/photo-1602607616670-895d4c9c33c2?auto=format&fit=crop&w=900&q=85'
+    ],
+    desc:'Hand-poured natural soy wax candle housed in a frosted reusable amber tumbler. Blended for crisp evening gatherings with a gentle 48-hour clean burn.',
+    specs:['Weight: 260g net soy wax','Burn time: approx. 45–50 hours','Lead-free cotton wick · reusable glass vessel'],
+    reviewsList:[
+      {author:'Njeri T. · Kilimani',title:'Fills the whole lounge softly',rating:5,text:'Cedar & Spiced Fig smells like a cosy December evening without being overpowering.'},
+      {author:'David O. · Runda',title:'Clean, even burn',rating:5,text:'No soot at all and the frosted vessel looks understated on our coffee table.'},
+      {author:'Faith N. · Nakuru',title:'Bought a second one',rating:4,text:'Lovely scent throw—would love an even larger 3-wick version next season.'}
+    ]
+  },
+  {
+    id:'keepsake-home', name:'Nordic Evergreen Wreath', category:'Home & Living', type:'For the home',
+    price:3200, tag:'Curated pick', rating:4.7, reviews:9, popular:5, isNew:true,
+    recipients:['family','her'], collection:'christmas', stock:'Low stock — 4 left', stockQty:4, lowStock:true,
+    variants:['40cm Classic','50cm Statement'],
+    img:'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=900&q=85',
+    gallery:[
+      'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=900&q=85'
+    ],
+    desc:'A timeless faux-cedar and eucalyptus accent piece finished with brushed brass bells and velvet ribbon. Designed to bring warm festive character to doors and mantelpieces year after year.',
+    specs:['Hand-assembled foliage on natural vine base','Includes velvet hanging loop','Suitable for indoor or sheltered entryway use'],
+    reviewsList:[
+      {author:'Grace W. · Lavington',title:'Looks genuinely fresh',rating:5,text:'The muted eucalyptus tone feels refined rather than plastic. Instant upgrade to our front door.'},
+      {author:'Peter M. · Kileleshwa',title:'Great craftsmanship',rating:5,text:'Packed flat in a protective box so it arrived in great shape.'},
+      {author:'Sharon A. · Kisumu',title:'Beautiful ribbon detail',rating:4,text:'Slightly smaller than expected on the 40cm size, but very tasteful.'}
+    ]
+  },
+  {
+    id:'little-joy', name:'The Little Joy Gift Set', category:'Gifts', type:'Small but special',
+    price:1450, tag:'Under KSh 2,000', rating:4.8, reviews:15, popular:3, isNew:false,
+    recipients:['friend','her','him'], collection:'thoughtful', stock:'In stock', lowStock:false,
+    variants:['Spiced Cocoa Duo','Artisan Coffee & Honey'],
+    img:'https://images.unsplash.com/photo-1512909006721-3d6018887383?auto=format&fit=crop&w=900&q=85',
+    gallery:[
+      'https://images.unsplash.com/photo-1512909006721-3d6018887383?auto=format&fit=crop&w=900&q=85'
+    ],
+    desc:'A charming gesture with an unmistakable sense of occasion—ideal for Secret Santa exchanges, colleagues, teachers, and thoughtful dinner-party thank-yous.',
+    specs:['Curated Kenyan single-origin pairing','Gift-tagged and ribbon-sealed','Compact 16 × 14 cm presentation box'],
+    reviewsList:[
+      {author:'Cynthia R. · Upper Hill',title:'Best office Secret Santa win',rating:5,text:'Everyone asked where I got it. Feels far more thoughtful than a generic voucher.'},
+      {author:'Kevin N. · Westlands',title:'Loved the coffee & honey',rating:5,text:'Gifted to my team of six—fast M-Pesa checkout and neat packaging.'},
+      {author:'Lucy G. · Ruaka',title:'Sweet & affordable',rating:4,text:'Small size, big impression. Would definitely reorder.'}
+    ]
+  },
+  {
+    id:'ornament', name:'Golden Hour Glass Ornaments (Set of 6)', category:'Decor', type:'Festive details',
+    price:1650, old:1950, tag:'Seasonal favourite', rating:4.9, reviews:11, popular:6, isNew:true,
+    recipients:['family','her','friend'], collection:'christmas', stock:'In stock', lowStock:false,
+    variants:['Brushed Gold & Ivory','Forest Green & Brass'],
+    img:'https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=900&q=85',
+    gallery:[
+      'https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=900&q=85',
+      'https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=900&q=85'
+    ],
+    desc:'Six mouth-blown ribbed glass baubles with antique brass caps and silk hanging ties, presented in a compartmentalised heirloom storage tray.',
+    specs:['Set of 6 fluted glass ornaments (7cm diameter)','Includes divided off-season storage box','Pre-strung with silk ribbons'],
+    reviewsList:[
+      {author:'Mercy L. · Gigiri',title:'Catches the tree lights beautifully',rating:5,text:'The ribbed glass has a lovely vintage glow at night. Storage tray is a thoughtful bonus.'},
+      {author:'Samir P. · Parklands',title:'Carefully cushioned delivery',rating:5,text:'Was nervous ordering glass online, but every single bauble arrived intact.'},
+      {author:'Joy K. · Syokimau',title:'Heirloom feel',rating:5,text:'Paired two sets on our 6ft tree—looks like a boutique hotel.'}
+    ]
+  },
+  {
+    id:'gift-wrap', name:'The Finishing Touch Wrap Set', category:'Gifts', type:'Beautifully wrapped',
+    price:1250, tag:'Gift-ready', rating:4.7, reviews:8, popular:8, isNew:false,
+    recipients:[], collection:'thoughtful', stock:'In stock', lowStock:false,
+    variants:['Botanical Forest','Classic Burgundy Plaid'],
+    img:'https://images.unsplash.com/photo-1513883049090-d0b7439799bf?auto=format&fit=crop&w=900&q=85',
+    gallery:[
+      'https://images.unsplash.com/photo-1513883049090-d0b7439799bf?auto=format&fit=crop&w=900&q=85'
+    ],
+    desc:'Complete every present with thick FSC-certified matte wrapping sheets, woven cotton ribbon spools, brass gift tags, and wax-style botanical seals.',
+    specs:['6 heavyweight sheets (70 × 50 cm each)','10m woven ribbon + 12 gold-foil tags','Recyclable uncoated archival paper'],
+    reviewsList:[
+      {author:'Esther W. · Kitisuru',title:'Thick paper that folds crisply',rating:5,text:'Doesn’t tear at the corners like supermarket wrap. My tree looks magazine-ready.'},
+      {author:'Pauline D. · Langata',title:'Love the tags included',rating:4,text:'Lovely forest green palette—wish there were even more ribbon metres!' },
+      {author:'Ian M. · Eldoret',title:'Elevated my gifts',rating:5,text:'Turned simple gifts into something really special.'}
+    ]
+  },
+  {
+    id:'table-edit', name:'Gather Together Table Edit', category:'Home & Living', type:'For gathering',
+    price:4850, tag:'The Christmas edit', rating:4.9, reviews:13, popular:4, isNew:false,
+    recipients:['family','her'], collection:'christmas', stock:'In stock', lowStock:false,
+    variants:['Ivory Linen & Brass (6-seater)','Forest Green & Gold (6-seater)'],
+    img:'https://images.unsplash.com/photo-1482517967863-00e15c9b44be?auto=format&fit=crop&w=900&q=85',
+    gallery:[
+      'https://images.unsplash.com/photo-1482517967863-00e15c9b44be?auto=format&fit=crop&w=900&q=85'
+    ],
+    desc:'An effortless Christmas tablescape in a box: stonewashed cotton-linen runner, four brushed brass taper holders, and six matching hemstitched napkins.',
+    specs:['Table runner: 240 × 38 cm (washable cotton-linen)','6 hemstitched napkins + 4 taper holders','Gift-boxed for hosting or housewarming'],
+    reviewsList:[
+      {author:'Beatrice N. · Muthaiga',title:'Made hosting effortless',rating:5,text:'Everything coordinates out of the box. Our Christmas Eve table looked unforgettable.'},
+      {author:'Dennis K. · Ridgeways',title:'Heavy, quality linen',rating:5,text:'Washed cleanly after dinner and the brass holders have great weight.'},
+      {author:'Hannah O. · Nyali',title:'Gorgeous family gift',rating:5,text:'Sent this to my parents for the holidays—they loved it.'}
+    ]
+  },
+  {
+    id:'self-care', name:'A Moment for You Ritual Set', category:'Gifts', type:'A little indulgence',
+    price:3900, tag:'Thoughtful gift', rating:4.9, reviews:10, popular:7, isNew:true,
+    recipients:['her','friend'], collection:'home', stock:'In stock', lowStock:false,
+    variants:['Eucalyptus & Shea','Rosewood & Oat'],
+    img:'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=900&q=85',
+    gallery:[
+      'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=900&q=85'
+    ],
+    desc:'An invitation to pause after a busy year: botanical bath soak, whipped shea body balm, waffle-weave face cloth, and a calming herbal night infusion.',
+    specs:['Small-batch botanical formulations (paraben-free)','100% cotton waffle cloth included','Presented in an ivory keepsake gift hamper'],
+    reviewsList:[
+      {author:'Lydia M. · Riverside',title:'Spa evening at home',rating:5,text:'The Eucalyptus & Shea balm absorbs like silk. Bought one for my mum and kept one for myself.'},
+      {author:'Claire B. · Karen',title:'Smells heavenly',rating:5,text:'Thoughtfully curated—nothing feels like filler.'},
+      {author:'Rita N. · Thika',title:'Arrived gift-ready',rating:5,text:'Zero extra wrapping needed and smelled divine the moment we opened the parcel.'}
+    ]
+  },
+  {
+    id:'gentleman-edit', name:'The Fireside Pour & Leather Set', category:'Gifts', type:'Something memorable',
+    price:5400, tag:'Signature gift', rating:4.9, reviews:9, popular:5, isNew:true,
+    recipients:['him','family'], collection:'thoughtful', stock:'In stock', lowStock:false,
+    variants:['Espresso Brown Leather','Forest Green Leather'],
+    img:'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=900&q=85',
+    gallery:[
+      'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=900&q=85'
+    ],
+    desc:'Crafted for unhurried mornings and evening conversations: hand-stitched full-grain leather coaster set, double-walled tasting tumblers, and small-batch Kenyan AA roast.',
+    specs:['4 full-grain stitched leather coasters','2 heavy-base tasting tumblers + 250g AA roast','Presented in a forest green gift box'],
+    reviewsList:[
+      {author:'Martin W. · Loresho',title:'Finally a great gift for men',rating:5,text:'The leather stitching is top-notch and the coffee roast was genuinely fresh.'},
+      {author:'Sylvia K. · Westlands',title:'My husband loved it',rating:5,text:'Hard to shop for him every December—this was an instant hit.'},
+      {author:'George T. · Naivasha',title:'Solid weight & finish',rating:5,text:'Looks timeless on my study desk.'}
+    ]
+  },
+  {
+    id:'grand-hamper', name:'The Grand Christmas Hamper', category:'Gifts', type:'The showstopper',
+    price:6850, old:7600, tag:'Limited edition', rating:5.0, reviews:12, popular:2, isNew:true,
+    recipients:['family','her','him'], collection:'christmas', stock:'Low stock — 3 left', stockQty:3, lowStock:true,
+    variants:['Classic Festive Hamper','Non-Alcoholic Celebration'],
+    img:'https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=900&q=85',
+    gallery:[
+      'https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=900&q=85'
+    ],
+    desc:'Our most generous seasonal edit in a woven lidded basket: Winter Evening candle, spiced biscuits, single-origin tea, festive jam, brass ornament pair, and sparkling celebratory blend.',
+    specs:['Woven heirloom hamper basket (38 × 28 × 18 cm)','7 curated full-size festive pieces','Includes complimentary Nairobi courier delivery'],
+    reviewsList:[
+      {author:'Dr. Caroline M. · Karen',title:'Sent to our corporate clients',rating:5,text:'Ordered five hampers—every recipient called to rave about the curation and quality.'},
+      {author:'Josephine A. · Rosslyn',title:'True centrepiece gift',rating:5,text:'Unpacking the basket together on Christmas morning was a joy.'},
+      {author:'Victor O. · Mombasa',title:'Delivered right on schedule',rating:5,text:'Worth every shilling for a special family gift.'}
+    ]
+  }
+];
+
+const collections = [
+  {id:'christmas-home',label:'Festive Decor & Hosting',title:'The Christmas Home',desc:'Gather close, set the scene and make everyday rooms glow with seasonal warmth.',img:'https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=1000&q=85',key:'christmas'},
+  {id:'thoughtful-giving',label:'Curated Gifts & Wrapping',title:'Thoughtful Giving',desc:'Considered keepsakes, curated hampers and ribbon-tied gestures for the people who matter most.',img:'https://images.unsplash.com/photo-1513883049090-d0b7439799bf?auto=format&fit=crop&w=1000&q=85',key:'thoughtful'},
+  {id:'slow-moments',label:'Candlelight & Calm',title:'Slow Moments',desc:'Create a little space for candlelight, calm evenings and comfort throughout December.',img:'https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=1000&q=85',key:'home'}
+];
+
+/* ---------------- PERSISTENT STATE ---------------- */
+const STORAGE_KEY = 'cfrost_state_v2';
+let state = {
+  cart: {}, // { "productId::variant": { productId, qty, variant } }
+  wishlist: [],
+  promo: '',
+  cartGiftWrap: false,
+  cartGiftNote: '',
+  profile: { first:'', last:'', email:'', phone:'+254 ' },
+  orders: []
+};
+function makeCartKey(productId, variant){
+  return `${productId}::${variant || ''}`;
+}
+function migrateCart(rawCart){
+  const next = {};
+  if (!rawCart || typeof rawCart !== 'object') return next;
+  Object.entries(rawCart).forEach(([key, item]) => {
+    if (!item || !item.qty || item.qty <= 0) return;
+    const productId = item.productId || (key.includes('::') ? key.split('::')[0] : key);
+    const p = products.find(x => x.id === productId);
+    if (!p) return;
+    const variant = item.variant || (key.includes('::') ? key.split('::').slice(1).join('::') : '') || (p.variants?.[0] || '');
+    const newKey = makeCartKey(productId, variant);
+    if (next[newKey]) next[newKey].qty += item.qty;
+    else next[newKey] = { productId, qty: item.qty, variant };
+  });
+  return next;
+}
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+  if (saved && typeof saved === 'object'){
+    state = { ...state, ...saved };
+    state.cart = migrateCart(state.cart);
+  }
+} catch(e){}
+
+function persist(){
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e){}
+}
+
+function getAvailableStock(p, variant = ''){
+  if (!p) return 0;
+  if (p.variantStock && variant && typeof p.variantStock[variant] === 'number') return p.variantStock[variant];
+  if (typeof p.stockQty === 'number') return p.stockQty;
+  if (p.lowStock){
+    const m = String(p.stock || '').match(/(\d+)/);
+    if (m) return parseInt(m[1], 10);
+  }
+  return 99;
+}
+function getProductMaxStock(p, variant = ''){
+  const s = getAvailableStock(p, variant);
+  return s < 99 ? s : null;
+}
+function getExistingCartQty(p, variant = ''){
+  if (!p) return 0;
+  if (p.variantStock && variant && typeof p.variantStock[variant] === 'number'){
+    return state.cart[makeCartKey(p.id, variant)]?.qty || 0;
+  }
+  return Object.values(state.cart).reduce((sum, item) => sum + (item.productId === p.id ? (item.qty || 0) : 0), 0);
+}
+function getProductCartQty(productId){
+  return Object.values(state.cart).reduce((sum, item) => sum + (item.productId === productId ? (item.qty || 0) : 0), 0);
+}
+
+let activeProduct = null, detailQty = 1, detailVariant = '', accountTab = 'overview', lastPath = null, pdpStickyObserver = null;
+const app = document.getElementById('app');
+let toastTimer, revealObserver;
+
+/* ---------------- CORE HELPERS ---------------- */
+function notify(msg){
+  const t = document.getElementById('toast');
+  t.innerHTML = `${ICONS.check} <span>${esc(msg)}</span>`;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+function getCartCount(){
+  return Object.values(state.cart).reduce((sum, item) => sum + (item.qty || 0), 0);
+}
+function getCartSubtotal(){
+  return Object.values(state.cart).reduce((sum, item) => {
+    const p = products.find(x => x.id === item.productId);
+    return sum + (p ? p.price * item.qty : 0);
+  }, 0);
+}
+function calculateOrderTotals(cart = state.cart, promoCode = state.promo, giftWrapEnabled = state.cartGiftWrap, deliveryZoneId = state.deliveryZone || 'nairobi'){
+  const subtotal = Object.values(cart).reduce((sum, item) => {
+    const p = products.find(x => x.id === item.productId);
+    return sum + (p ? p.price * item.qty : 0);
+  }, 0);
+  const discount = promoCode === 'FROST10' ? Math.round(subtotal * 0.10) : 0;
+  const discountedSubtotal = Math.max(0, subtotal - discount);
+  const wrap = giftWrapEnabled && subtotal > 0 ? GIFT_WRAP_FEE : 0;
+  const zone = DELIVERY_ZONES[deliveryZoneId] || DELIVERY_ZONES.nairobi;
+  const qualifiesFree = zone.freeEligible && discountedSubtotal >= FREE_DELIVERY_THRESHOLD;
+  const delivery = subtotal === 0 ? 0 : (qualifiesFree ? 0 : zone.fee);
+  const total = Math.max(0, discountedSubtotal + wrap + delivery);
+  return { subtotal, discount, discountedSubtotal, wrap, zone, delivery, qualifiesFree, total };
+}
+function getCartTotals(zoneId){
+  return calculateOrderTotals(state.cart, state.promo, state.cartGiftWrap, zoneId || state.deliveryZone || 'nairobi');
+}
+
+function updateHeaderCounts(bumpCart = false, bumpWish = false){
+  const c = getCartCount();
+  const w = state.wishlist.length;
+  const cc = document.getElementById('cartCount');
+  const wc = document.getElementById('wishCount');
+  const bnwc = document.getElementById('bnWishCount');
+  cc.textContent = c;
+  cc.classList.toggle('empty', c === 0);
+  wc.textContent = w;
+  wc.classList.toggle('empty', w === 0);
+  if (bnwc){
+    bnwc.textContent = w;
+    bnwc.classList.toggle('empty', w === 0);
+  }
+  if (bumpCart){ cc.classList.remove('bump'); void cc.offsetWidth; cc.classList.add('bump'); }
+  if (bumpWish){ wc.classList.remove('bump'); void wc.offsetWidth; wc.classList.add('bump'); }
+}
+
+function addToCart(id, qty = 1, variant = '', openDrawer = false){
+  const p = products.find(x => x.id === id);
+  if (!p) return false;
+  const chosenVariant = variant || (p.variants ? p.variants[0] : '');
+  const key = makeCartKey(p.id, chosenVariant);
+  const maxStock = getProductMaxStock(p);
+  const currentProductQty = getProductCartQty(p.id);
+  let addQty = Math.max(1, qty);
+
+  if (maxStock !== null){
+    const remaining = Math.max(0, maxStock - currentProductQty);
+    if (remaining === 0){
+      notify(`Only ${maxStock} left in stock for ${p.name}`);
+      return false;
+    }
+    if (addQty > remaining){
+      addQty = remaining;
+      notify(`Adjusted to ${remaining} available in stock for ${p.name}`);
+    }
+  }
+
+  const existing = state.cart[key];
+  state.cart[key] = {
+    productId: p.id,
+    qty: (existing ? existing.qty : 0) + addQty,
+    variant: chosenVariant
+  };
+  persist();
+  updateHeaderCounts(true, false);
+  renderBagDrawer();
+  notify(`Added ${p.name}${chosenVariant ? ' (' + chosenVariant + ')' : ''} to your bag`);
+  if (openDrawer) openBagDrawer();
+  return true;
+}
+
+function toggleWishlist(id, btnEl){
+  const idx = state.wishlist.indexOf(id);
+  const added = idx === -1;
+  if (added) state.wishlist.push(id);
+  else state.wishlist.splice(idx, 1);
+  persist();
+  updateHeaderCounts(false, true);
+
+  document.querySelectorAll(`[data-wish="${id}"]`).forEach(el => {
+    el.classList.toggle('active', added);
+    el.setAttribute('aria-pressed', String(added));
+    if (el === btnEl){ el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
+  });
+  notify(added ? 'Saved to your wishlist' : 'Removed from your wishlist');
+
+  // If currently on Account -> Wishlist tab, re-render smoothly without scroll jump
+  const { path, params } = route();
+  if (path === '/account' && (params.get('tab') || accountTab) === 'wishlist'){
+    render({ keepScroll: true, animate: false });
+  }
+}
+
+function route(){
+  const raw = location.hash.slice(1) || '/';
+  const [pathAndAnchor, qs = ''] = raw.split('?');
+  const [path] = pathAndAnchor.split('#');
+  return { path: path || '/', params: new URLSearchParams(qs) };
+}
+function go(path){ location.hash = '#' + path; }
+
+/* ---------------- REUSABLE UI TEMPLATES ---------------- */
+function crumbs(items){
+  const list = [{ label: 'Home', href: '#/' }, ...items];
+  return `<nav class="breadcrumbs" aria-label="Breadcrumb">${
+    list.map((x, i) => i < list.length - 1 && x.href
+      ? `<a href="${x.href}">${esc(x.label)}</a><span aria-hidden="true">/</span>`
+      : `<span aria-current="page">${esc(x.label)}</span>`
+    ).join('')
+  }</nav>`;
+}
+
+function pageHero(kicker, title, desc){
+  return `<section class="page-hero"><span class="eyebrow">${esc(kicker)}</span><h1>${esc(title)}</h1><p>${esc(desc)}</p></section>`;
+}
+
+function snowMarkup(count = 14){
+  let html = '<div class="snow-layer" aria-hidden="true">';
+  for (let i = 0; i < count; i++){
+    const left = (i * 7.3 + (i % 3) * 2) % 98;
+    const size = 3 + (i % 4) * 1.4;
+    const dur = 9 + (i % 5) * 2.5;
+    const delay = -(i * 1.3);
+    html += `<span class="mote" style="left:${left}%;width:${size}px;height:${size}px;animation-duration:${dur}s;animation-delay:${delay}s"></span>`;
+  }
+  return html + '</div>';
+}
+
+function productCard(p, index = 0){
+  const saved = state.wishlist.includes(p.id);
+  const pct = savePct(p);
+  return `
+  <article class="product-card reveal" style="--d:${(index % 4) * 60}ms">
+    <div class="product-media img-frame">
+      <a class="product-image" href="#/product/${p.id}">
+        <img loading="lazy" width="600" height="750" src="${p.img}" srcset="${responsiveSrcset(p.img)}" sizes="(max-width:680px) 50vw, (max-width:980px) 33vw, 280px" alt="${esc(p.name)}" onerror="this.src='${FALLBACK_IMG}';this.classList.add('loaded')" onload="this.classList.add('loaded')">
+      </a>
+      <div class="badge-stack">
+        ${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ''}
+        ${pct ? `<span class="tag sale">Save ${pct}%</span>` : ''}
+        ${p.lowStock ? `<span class="tag low">${esc(p.stock)}</span>` : ''}
+      </div>
+      <button class="heart ${saved ? 'active' : ''}" data-wish="${p.id}" aria-label="Toggle wishlist for ${esc(p.name)}" aria-pressed="${saved}">
+        ${ICONS.heart}
+      </button>
+      <button class="quick-view-btn" data-qv="${p.id}" type="button" aria-label="Quick view ${esc(p.name)}">
+        <span class="qv-ico">${ICONS.eye}</span>
+        <span class="qv-text">Quick view</span>
+      </button>
+    </div>
+    <div class="product-info">
+      <span class="type">${esc(p.type)}</span>
+      <h3><a href="#/product/${p.id}">${esc(p.name)}</a></h3>
+      <div class="price-row">
+        <span class="price ${p.old ? 'on-sale' : ''}">${money(p.price)}</span>
+        ${p.old ? `<span class="old-price">${money(p.old)}</span>` : ''}
+      </div>
+      <div class="rating" aria-label="Rated ${p.rating} out of 5 from ${p.reviews} reviews">
+        ${stars(p.rating)} <span>(${p.reviews})</span>
+      </div>
+      <div class="add">
+        <button class="add-btn" data-add="${p.id}" type="button">${ICONS.bag} <span>Add to bag</span></button>
+      </div>
+    </div>
+  </article>`;
+}
+
+function productGrid(items, cls = 'product-grid'){
+  return `<div class="${cls}">${items.map((p, i) => productCard(p, i)).join('')}</div>`;
+}
+
+function deliveryProgressMarkup(subtotal){
+  const remaining = Math.max(0, FREE_DELIVERY_THRESHOLD - subtotal);
+  const pct = Math.min(100, Math.round((subtotal / FREE_DELIVERY_THRESHOLD) * 100));
+  return `
+  <div class="delivery-bar">
+    ${remaining > 0
+      ? `Add <strong>${money(remaining)}</strong> more for <strong>complimentary Nairobi delivery</strong>.`
+      : `<strong>✦ You’ve unlocked complimentary Nairobi delivery!</strong>`}
+    <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+  </div>`;
+}
+
+/* ---------------- PAGE RENDERERS ---------------- */
+function homePage(){
+  return `
+  <section class="hero">
+    ${snowMarkup(16)}
+    <div class="hero-copy hero-stagger">
+      <span class="eyebrow">The Christmas collection · 2026</span>
+      <h1>Christmas,<br>beautifully<br>discovered.</h1>
+      <p>Thoughtful gifts, festive home pieces and little moments that make December feel extraordinary. Wrapped with care and delivered across Kenya.</p>
+      <div class="hero-buttons">
+        <a class="btn" href="#/christmas">Shop Christmas</a>
+        <a class="btn outline" href="#/gifts">Open gift finder</a>
+      </div>
+    </div>
+    <div class="hero-image" role="img" aria-label="Warm festive Christmas tree and wrapped gifts">
+      <div class="hero-image-bg" style="background-image:url('https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=1600&q=85')"></div>
+      <a class="hero-card" href="#/collections/christmas-home">
+        <small>December Dispatch</small>
+        <strong>Give a little wonder.</strong>
+        <span>Explore the festive edit →</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="trust-strip">
+    <span>${ICONS.sparkle} Thoughtfully curated</span>
+    <span>${ICONS.truck} Same-day Nairobi dispatch</span>
+    <span>${ICONS.shield} M-Pesa &amp; Card secured</span>
+    <span>${ICONS.gift} Signature gift wrapping</span>
+  </div>
+
+  <section class="section">
+    <div class="section-head reveal">
+      <span class="eyebrow">A world of Christmas</span>
+      <h2>Where will the season take you?</h2>
+      <p>Explore the little details, considered keepsakes and festive finds that make this time of year feel special.</p>
+    </div>
+    <div class="category-grid">
+      <a class="category-card img-frame reveal" style="--d:0ms" href="#/shop?category=Gifts">
+        <img loading="lazy" width="700" height="700" src="https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=700&q=80" srcset="https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=480&q=80 480w, https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=700&q=80 700w" sizes="(max-width:680px) 50vw, 25vw" alt="Wrapped gifts" onload="this.classList.add('loaded')" onerror="this.src='${FALLBACK_IMG}';this.classList.add('loaded')">
+        <div class="category-label"><small>Thoughtful surprises</small><strong>Gifts &amp; giving</strong></div>
+      </a>
+      <a class="category-card img-frame reveal" style="--d:70ms" href="#/shop?category=Home%20%26%20Living">
+        <img loading="lazy" width="700" height="700" src="https://images.unsplash.com/photo-1576919228236-a097c32a5cd4?auto=format&fit=crop&w=700&q=80" srcset="https://images.unsplash.com/photo-1576919228236-a097c32a5cd4?auto=format&fit=crop&w=480&q=80 480w, https://images.unsplash.com/photo-1576919228236-a097c32a5cd4?auto=format&fit=crop&w=700&q=80 700w" sizes="(max-width:680px) 50vw, 25vw" alt="Cosy festive living room" onload="this.classList.add('loaded')" onerror="this.src='${FALLBACK_IMG}';this.classList.add('loaded')">
+        <div class="category-label"><small>Bring home the warmth</small><strong>Home &amp; living</strong></div>
+      </a>
+      <a class="category-card img-frame reveal" style="--d:140ms" href="#/shop?category=Decor">
+        <img loading="lazy" width="700" height="700" src="https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=700&q=80" srcset="https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=480&q=80 480w, https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=700&q=80 700w" sizes="(max-width:680px) 50vw, 25vw" alt="Golden Christmas ornaments" onload="this.classList.add('loaded')" onerror="this.src='${FALLBACK_IMG}';this.classList.add('loaded')">
+        <div class="category-label"><small>Heirloom accents</small><strong>Festive decor</strong></div>
+      </a>
+      <a class="category-card img-frame reveal" style="--d:210ms" href="#/collections">
+        <img loading="lazy" width="700" height="700" src="https://images.unsplash.com/photo-1545048702-79362596cdc9?auto=format&fit=crop&w=700&q=80" srcset="https://images.unsplash.com/photo-1545048702-79362596cdc9?auto=format&fit=crop&w=480&q=80 480w, https://images.unsplash.com/photo-1545048702-79362596cdc9?auto=format&fit=crop&w=700&q=80 700w" sizes="(max-width:680px) 50vw, 25vw" alt="Curated holiday table" onload="this.classList.add('loaded')" onerror="this.src='${FALLBACK_IMG}';this.classList.add('loaded')">
+        <div class="category-label"><small>Seasonal stories</small><strong>Curated edits</strong></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="gift-panel reveal">
+      <div class="gift-copy">
+        <span class="eyebrow">The art of giving</span>
+        <h2>The perfect gift<br>is closer than you think.</h2>
+        <p>Whether you’re celebrating someone close or picking a little joy for a colleague, start with the person or the budget you have in mind.</p>
+        <a class="btn" href="#/gifts" style="align-self:flex-start">Explore the gift finder</a>
+      </div>
+      <div class="gift-choices">
+        <a class="gift-choice" href="#/gifts?recipient=her">For her<small>Thoughtful favourites</small></a>
+        <a class="gift-choice" href="#/gifts?recipient=him">For him<small>Something memorable</small></a>
+        <a class="gift-choice" href="#/gifts?recipient=family">For family<small>Made to be shared</small></a>
+        <a class="gift-choice" href="#/gifts?budget=under2000">Under KSh 2,000<small>Little joys, lovely finds</small></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:10px">
+    <div class="section-head reveal">
+      <span class="eyebrow">A few things we love</span>
+      <h2>Discover the season’s favourites</h2>
+      <p>A considered edit of bestsellers and new December arrivals to make every moment count.</p>
+    </div>
+    ${productGrid(products.slice(0, 4))}
+    <div style="text-align:center;margin-top:34px" class="reveal">
+      <a class="btn outline" href="#/shop">Explore all ${products.length} products</a>
+    </div>
+  </section>
+
+  <section class="campaign reveal">
+    ${snowMarkup(12)}
+    <div>
+      <span class="eyebrow">A season worth celebrating</span>
+      <h2>A little Christmas magic,<br>for a little less.</h2>
+      <p>Enjoy 10% off your seasonal order with code <strong>FROST10</strong>, plus complimentary Nairobi delivery on orders above KSh 4,500.</p>
+    </div>
+    <a class="btn light" href="#/offers">Explore the offers</a>
+  </section>
+
+  <section class="section">
+    <div class="section-head reveal">
+      <span class="eyebrow">Stories of the season</span>
+      <h2>Make room for a little wonder.</h2>
+      <p>Inspiration for thoughtful giving, candlelit tables and the quiet moments in between.</p>
+    </div>
+    <div class="editorial-grid">
+      <a class="editorial-card img-frame reveal" style="--d:0ms" href="#/collections/christmas-home">
+        <img loading="lazy" width="1100" height="780" src="https://images.unsplash.com/photo-1511268011861-691ed210aae8?auto=format&fit=crop&w=1100&q=80" srcset="https://images.unsplash.com/photo-1511268011861-691ed210aae8?auto=format&fit=crop&w=480&q=80 480w, https://images.unsplash.com/photo-1511268011861-691ed210aae8?auto=format&fit=crop&w=1100&q=80 1100w" sizes="(max-width:680px) 100vw, 50vw" alt="Warm festive home gathering" onload="this.classList.add('loaded')" onerror="this.src='${FALLBACK_IMG}';this.classList.add('loaded')">
+        <div class="editorial-text">
+          <small>The Christmas home</small>
+          <h3>Gather close. Make memories.</h3>
+          <span class="editorial-cta">Explore the festive edit →</span>
+        </div>
+      </a>
+      <a class="editorial-card img-frame reveal" style="--d:90ms" href="#/collections/thoughtful-giving">
+        <img loading="lazy" width="900" height="780" src="https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=900&q=80" srcset="https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=480&q=80 480w, https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=900&q=80 900w" sizes="(max-width:680px) 100vw, 50vw" alt="Hands wrapping a ribboned gift" onload="this.classList.add('loaded')" onerror="this.src='${FALLBACK_IMG}';this.classList.add('loaded')">
+        <div class="editorial-text">
+          <small>The art of giving</small>
+          <h3>It’s the thought that makes it.</h3>
+          <span class="editorial-cta">Discover thoughtful gifts →</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="newsletter reveal">
+    <span class="eyebrow">A note from us</span>
+    <h2>Let a little wonder find you.</h2>
+    <p>Join our seasonal list for early access to limited hampers, festive styling notes, and 10% off your first order.</p>
+    <form class="subscribe" id="subscribeForm">
+      <input type="email" placeholder="Your email address" required aria-label="Email address">
+      <button class="btn" type="submit">Join the list</button>
+    </form>
+  </section>`;
+}
+
+function matchesSearch(p, q){
+  if (!q) return true;
+  const ql = q.toLowerCase();
+  return (p.name + ' ' + p.category + ' ' + p.type + ' ' + p.desc).toLowerCase().includes(ql);
+}
+function matchesPrice(p, price){
+  if (price === 'under2000') return p.price < 2000;
+  if (price === '2000to5000') return p.price >= 2000 && p.price <= 5000;
+  if (price === 'over5000') return p.price > 5000;
+  return true;
+}
+function renderFilterGroupsMarkup(cat, price, q, namePrefix = ''){
+  const searchBase = products.filter(p => matchesSearch(p, q));
+  const catBase = searchBase.filter(p => matchesPrice(p, price));
+  const priceBase = searchBase.filter(p => !cat || p.category.toLowerCase() === cat.toLowerCase());
+
+  const catOptions = ['All','Gifts','Home & Living','Decor'].map(c => {
+    const count = c === 'All' ? catBase.length : catBase.filter(p => p.category.toLowerCase() === c.toLowerCase()).length;
+    const checked = (!cat && c === 'All') || cat.toLowerCase() === c.toLowerCase();
+    return `
+      <label class="${count === 0 && !checked ? 'is-zero' : ''}">
+        <input type="radio" name="${namePrefix}category" data-filter-cat value="${c}" ${checked ? 'checked' : ''}>
+        <span>${esc(c)}</span>
+        <span class="filter-count">(${count})</span>
+      </label>`;
+  }).join('');
+
+  const priceOptions = [
+    ['all','All prices'],
+    ['under2000','Under KSh 2,000'],
+    ['2000to5000','KSh 2,000 – 5,000'],
+    ['over5000','KSh 5,000+']
+  ].map(([val, lbl]) => {
+    const count = priceBase.filter(p => matchesPrice(p, val)).length;
+    const checked = price === val;
+    return `
+      <label class="${count === 0 && !checked ? 'is-zero' : ''}">
+        <input type="radio" name="${namePrefix}price" data-filter-price value="${val}" ${checked ? 'checked' : ''}>
+        <span>${lbl}</span>
+        <span class="filter-count">(${count})</span>
+      </label>`;
+  }).join('');
+
+  return `
+    <div class="filter-group">
+      <strong>Categories</strong>
+      <div class="filter-row">${catOptions}</div>
+    </div>
+    <div class="filter-group">
+      <strong>Price range</strong>
+      <div class="filter-row">${priceOptions}</div>
+    </div>`;
+}
+
+function shopPage(params){
+  const cat = params.get('category') || '';
+  const price = params.get('price') || 'all';
+  const q = (params.get('q') || '').trim();
+  const sort = params.get('sort') || 'featured';
+
+  let items = products.filter(p =>
+    (!cat || p.category.toLowerCase() === cat.toLowerCase()) &&
+    matchesSearch(p, q) &&
+    matchesPrice(p, price)
+  );
+
+  if (sort === 'low') items.sort((a, b) => a.price - b.price);
+  else if (sort === 'high') items.sort((a, b) => b.price - a.price);
+  else if (sort === 'new') items.sort((a, b) => Number(b.isNew) - Number(a.isNew) || a.popular - b.popular);
+  else if (sort === 'popular') items.sort((a, b) => a.popular - b.popular);
+
+  // Build active filter chips
+  const chips = [];
+  if (cat) chips.push({ key:'category', label: `Category: ${cat}` });
+  if (price !== 'all'){
+    const pLabels = { under2000:'Under KSh 2,000', '2000to5000':'KSh 2,000 – 5,000', over5000:'KSh 5,000+' };
+    chips.push({ key:'price', label: `Budget: ${pLabels[price] || price}` });
+  }
+  if (q) chips.push({ key:'q', label: `Search: “${q}”` });
+  const activeFilterCount = (cat ? 1 : 0) + (price !== 'all' ? 1 : 0);
+
+  return `
+  ${crumbs([{ label: q ? `Search: ${q}` : 'Shop' }])}
+  <section class="page-hero shop-hero"><span class="eyebrow">The ChristnmassFrost shop</span><h1>${esc(q ? `Results for “${q}”` : 'Find something wonderful.')}</h1><p>Explore our complete edit of thoughtful gifts, festive details and pieces for the home.</p></section>
+  <div class="page-wrap">
+    <div class="shop-layout">
+      <aside class="filters" aria-label="Filter products">
+        <div class="filters-head">
+          <h3>Refine your edit</h3>
+          ${chips.length ? `<button class="clear-link" id="clearFilters" type="button">Clear all</button>` : ''}
+        </div>
+        ${renderFilterGroupsMarkup(cat, price, q, 'side_')}
+      </aside>
+
+      <div>
+        <div class="toolbar">
+          <span>Showing <strong>${items.length}</strong> ${items.length === 1 ? 'product' : 'products'}${q ? ` matching “${esc(q)}”` : ''}</span>
+          <div class="toolbar-controls">
+            <button type="button" class="filter-trigger" id="filterOpen" aria-expanded="false" aria-controls="filterDrawer">
+              ${ICONS.filter}
+              <span>Filter</span>
+              ${activeFilterCount ? `<span class="filter-badge">${activeFilterCount}</span>` : ''}
+            </button>
+            <label>Sort by
+              <select id="shopSort" aria-label="Sort products">
+                <option value="featured" ${sort === 'featured' ? 'selected' : ''}>Featured</option>
+                <option value="popular" ${sort === 'popular' ? 'selected' : ''}>Bestsellers</option>
+                <option value="new" ${sort === 'new' ? 'selected' : ''}>New arrivals</option>
+                <option value="low" ${sort === 'low' ? 'selected' : ''}>Price: low to high</option>
+                <option value="high" ${sort === 'high' ? 'selected' : ''}>Price: high to low</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        ${chips.length ? `<div class="active-chips">${chips.map(ch => `
+          <span class="chip">${esc(ch.label)} <button type="button" data-rm-param="${ch.key}" aria-label="Remove ${esc(ch.label)}">×</button></span>
+        `).join('')}<button type="button" class="clear-link" data-clear-all>Clear all</button></div>` : ''}
+
+        ${items.length
+          ? productGrid(items, 'product-grid shop-grid')
+          : `<div class="empty-state">
+              <h3>No products match that edit just yet.</h3>
+              <p>Try widening your price range or clearing a filter to explore our full festive collection.</p>
+              <a class="btn" href="#/shop">View all products</a>
+            </div>`}
+      </div>
+    </div>
+  </div>`;
+}
+
+function getRelatedProducts(p){
+  return products
+    .filter(x => x.id !== p.id)
+    .sort((a, b) => {
+      const scoreA = (a.category === p.category ? 2 : 0) + (a.collection === p.collection ? 1 : 0);
+      const scoreB = (b.category === p.category ? 2 : 0) + (b.collection === p.collection ? 1 : 0);
+      return scoreB - scoreA || a.popular - b.popular;
+    })
+    .slice(0, 4);
+}
+
+function productPage(id){
+  const p = products.find(x => x.id === id);
+  if (!p){
+    activeProduct = null;
+    return `
+    ${crumbs([{ label:'Shop', href:'#/shop' }, { label:'Not found' }])}
+    <div class="page-wrap">
+      <div class="empty-state">
+        <h3>We couldn’t find that product.</h3>
+        <p>The item you’re looking for may have moved or is no longer available in this seasonal edit.</p>
+        <a class="btn" href="#/shop">Back to shop</a>
+      </div>
+    </div>`;
+  }
+
+  activeProduct = p;
+  detailQty = 1;
+  detailVariant = p.variants?.[0] || '';
+  const saved = state.wishlist.includes(p.id);
+  const pct = savePct(p);
+  const maxStock = getProductMaxStock(p);
+  const qualifiesFree = p.price >= FREE_DELIVERY_THRESHOLD;
+  const gallery = p.gallery?.length ? p.gallery : [p.img];
+  const related = getRelatedProducts(p);
+
+  return `
+  ${crumbs([{ label:'Shop', href:'#/shop' }, { label:p.category, href:'#/shop?category=' + encodeURIComponent(p.category) }, { label:p.name }])}
+  <div class="page-wrap pdp-wrap">
+    <div class="detail-layout">
+      <div class="detail-gallery">
+        <div class="detail-main img-frame" id="pdpMainWrap">
+          <img id="pdpMainImg" width="700" height="875" src="${gallery[0]}" srcset="${responsiveSrcset(gallery[0])}" sizes="(max-width:680px) 100vw, (max-width:980px) 55vw, 640px" alt="${esc(p.name)}" onload="this.classList.add('loaded')" onerror="this.src='${FALLBACK_IMG}';this.classList.add('loaded')">
+          ${gallery.length > 1 ? `<span class="gallery-counter" id="pdpGalleryCounter" aria-live="polite">1 / ${gallery.length}</span>` : ''}
+        </div>
+        ${gallery.length > 1 ? `
+          <div class="thumb-row" role="group" aria-label="Product gallery thumbnails">
+            ${gallery.map((src, i) => `
+              <button type="button" class="thumb-btn img-frame ${i === 0 ? 'active' : ''}" data-thumb="${src}" data-thumb-idx="${i}" aria-label="View image ${i + 1} of ${gallery.length}" aria-current="${i === 0 ? 'true' : 'false'}">
+                <img width="120" height="150" src="${src}" srcset="${responsiveSrcset(src)}" sizes="64px" alt="${esc(p.name)} view ${i + 1}" onload="this.classList.add('loaded')" onerror="this.src='${FALLBACK_IMG}';this.classList.add('loaded')">
+              </button>`).join('')}
+          </div>` : ''}
+      </div>
+
+      <div class="detail-copy">
+        <span class="eyebrow">${esc(p.category)} · ${esc(p.type)}</span>
+        <h1>${esc(p.name)}</h1>
+        <div class="rating" style="margin-bottom:14px">${stars(p.rating)} <span>${p.rating} (${p.reviews} reviews)</span></div>
+        <div class="price-row" style="margin-bottom:14px">
+          <span class="price ${p.old ? 'on-sale' : ''}">${money(p.price)}</span>
+          ${p.old ? `<span class="old-price">${money(p.old)}</span><span class="tag sale">Save ${pct}%</span>` : ''}
+        </div>
+        <div class="pdp-badges">
+          <span class="stock-pill ${p.lowStock ? 'low' : ''}"><span class="stock-dot"></span> ${esc(p.stock)}</span>
+          ${qualifiesFree ? `<span class="delivery-pill">✦ Complimentary Nairobi delivery</span>` : ''}
+        </div>
+        <p class="lead">${esc(p.desc)}</p>
+
+        ${p.variants?.length ? `
+          <span class="option-label">Select finish / style: <strong id="selectedVariantLabel">${esc(detailVariant)}</strong></span>
+          <div class="variant-row" role="group" aria-label="Product styles">
+            ${p.variants.map((v, i) => `<button type="button" class="variant-btn ${i === 0 ? 'active' : ''}" data-variant="${esc(v)}" aria-pressed="${i === 0 ? 'true' : 'false'}">${esc(v)}</button>`).join('')}
+          </div>` : ''}
+
+        <div class="gift-addon">
+          <label class="check-row">
+            <input type="checkbox" id="pdpGiftWrap" ${state.cartGiftWrap ? 'checked' : ''}>
+            Add signature ChristnmassFrost gift wrapping &amp; wax seal (+ ${money(GIFT_WRAP_FEE)})
+          </label>
+          <p class="gift-scope-note">Order-level add-on — applied once per bag, not per item.</p>
+          <textarea id="pdpGiftNote" maxlength="200" aria-label="Optional personal gift note" placeholder="Optional personal gift note (handwritten on our linen card)…">${esc(state.cartGiftNote)}</textarea>
+          <span class="char-count" id="pdpNoteCount">${(state.cartGiftNote || '').length} / 200</span>
+        </div>
+
+        <span class="option-label">Quantity</span>
+        <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px">
+          <div class="quantity">
+            <button type="button" id="qtyMinus" aria-label="Decrease quantity" disabled>−</button>
+            <span id="qtyValue" aria-live="polite">1</span>
+            <button type="button" id="qtyPlus" aria-label="Increase quantity" ${maxStock !== null && maxStock <= 1 ? 'disabled' : ''}>+</button>
+          </div>
+          ${maxStock !== null ? `<span class="stock-limit-hint" id="qtyStockHint">Max ${maxStock} available</span>` : ''}
+        </div>
+
+        <div class="detail-actions">
+          <button class="btn" id="detailAdd" type="button">${ICONS.bag} <span>Add to bag</span></button>
+          <button class="btn outline" id="detailWish" type="button" aria-pressed="${saved}">${saved ? '♥ Saved' : '♡ Save to wishlist'}</button>
+        </div>
+
+        <div class="accordion">
+          <details open>
+            <summary>Details &amp; specifications</summary>
+            <ul>${p.specs.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
+          </details>
+          <details>
+            <summary>Delivery &amp; Christmas cutoffs</summary>
+            <p><strong>Nairobi same-day / next-day:</strong> KSh 450 (free over KSh 4,500${qualifiesFree ? ' — this item qualifies' : ''}). Order by <strong>Dec 21</strong> for guaranteed pre-Christmas arrival.</p>
+            <p><strong>Upcountry courier (Mombasa, Kisumu, Nakuru, Eldoret):</strong> 2–3 business days from KSh 650. Order by <strong>Dec 19</strong>.</p>
+          </details>
+          <details>
+            <summary>Returns &amp; gift exchanges</summary>
+            <p>Unused items in original packaging may be exchanged or returned within 14 days of delivery. Festive gift receipts are included on request without pricing.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+
+    <section style="margin-top:70px" class="reveal">
+      <div class="section-head">
+        <span class="eyebrow">A little reassurance</span>
+        <h2>Customer impressions</h2>
+        <p>Showing ${p.reviewsList.length} highlighted reviews of ${p.reviews} · Rated ${p.rating} out of 5 overall</p>
+      </div>
+      <div class="review-list">
+        ${p.reviewsList.map(r => `
+          <article class="review">
+            <strong>${esc(r.title)}</strong>
+            <div class="rating">${stars(r.rating)}</div>
+            <p>“${esc(r.text)}”</p>
+            <small>${esc(r.author)}</small>
+          </article>`).join('')}
+      </div>
+    </section>
+
+    <section style="margin-top:70px">
+      <div class="section-head reveal">
+        <span class="eyebrow">Keep discovering</span>
+        <h2>You may also love</h2>
+      </div>
+      ${productGrid(related)}
+    </section>
+  </div>
+
+  <div class="pdp-sticky-bar" id="pdpStickyBar" aria-hidden="true">
+    <div class="pdp-sticky-meta">
+      <strong>${money(p.price)}</strong>
+      <small id="pdpStickyVariant">${esc(detailVariant || p.name)}</small>
+    </div>
+    <button class="btn sm" id="pdpStickyAdd" type="button" style="min-height:44px">${ICONS.bag} Add to bag</button>
+  </div>`;
+}
+
+function giftsPage(params){
+  const validRecs = ['her','him','family','friend'];
+  const validBudgets = ['under2000','2000to5000','over5000'];
+  const rawRec = params.get('recipient') || '';
+  const rawBudget = params.get('budget') || '';
+  const rec = validRecs.includes(rawRec) ? rawRec : '';
+  const budget = validBudgets.includes(rawBudget) ? rawBudget : '';
+
+  const giftable = products.filter(p => p.recipients && p.recipients.length > 0);
+  let items = giftable
+    .filter(p => (!rec || p.recipients.includes(rec)) && matchesPrice(p, budget || 'all'))
+    .sort((a, b) => a.popular - b.popular);
+
+  const recNames = { her:'for her', him:'for him', family:'for family', friend:'for a friend' };
+  const budgetNames = { under2000:'under KSh 2,000', '2000to5000':'between KSh 2,000 – 5,000', over5000:'above KSh 5,000' };
+
+  const headingParts = [];
+  if (rec && recNames[rec]) headingParts.push(`Ideas ${recNames[rec]}`);
+  if (budget && budgetNames[budget]) headingParts.push(budgetNames[budget]);
+  const resultsTitle = headingParts.length ? headingParts.join(' · ') : 'Curated gift favourites';
+
+  const makeGiftHref = (newRec, newBudget) => {
+    const p = new URLSearchParams();
+    if (newRec) p.set('recipient', newRec);
+    if (newBudget) p.set('budget', newBudget);
+    const qs = p.toString();
+    return '#/gifts' + (qs ? '?' + qs : '');
+  };
+
+  return `
+  ${crumbs([{ label:'Gift finder' }])}
+  ${pageHero('The art of giving', 'A thoughtful gift starts here.', 'Combine who you are celebrating with your budget below—our edit updates instantly to show the best matches.')}
+  <div class="page-wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Step 01 · Who is it for?</span>
+      <h2>Choose your person</h2>
+    </div>
+    <div class="recipient-grid" role="group" aria-label="Choose a gift recipient">
+      ${[
+        ['her','For her','Thoughtful favourites','photo-1529139574466-a303027c1d8b'],
+        ['him','For him','Something memorable','photo-1507003211169-0a1dd7228f2d'],
+        ['family','For family','Made to be shared','photo-1511895426328-dc8714191300'],
+        ['friend','For a friend','Little unexpected joys','photo-1524504388940-b1c1722653e1']
+      ].map(([key, title, sub, photo], i) => {
+        const count = giftable.filter(p => p.recipients.includes(key) && matchesPrice(p, budget || 'all')).length;
+        const isSel = rec === key;
+        return `
+        <a class="choice-tile reveal ${isSel ? 'selected' : ''} ${count === 0 && !isSel ? 'is-zero' : ''}" style="--d:${i * 60}ms" data-gift-step="1" aria-current="${isSel ? 'true' : 'false'}" href="${makeGiftHref(isSel ? '' : key, budget)}">
+          <div class="tile-img img-frame"><img loading="lazy" width="600" height="420" src="https://images.unsplash.com/${photo}?auto=format&fit=crop&w=600&q=80" srcset="${responsiveSrcset(`https://images.unsplash.com/${photo}?auto=format&fit=crop&w=600&q=80`)}" sizes="(max-width:680px) 100vw, 33vw" alt="${title}" onload="this.classList.add('loaded')" onerror="this.src='${FALLBACK_IMG}';this.classList.add('loaded')"></div>
+          <div class="tile-copy">
+            <h3>${title}</h3>
+            <p>${sub}</p>
+            <span class="tile-count">${count === 0 ? '0 matches' : `${count} ${count === 1 ? 'gift' : 'gifts'}`}</span>
+          </div>
+        </a>`;
+      }).join('')}
+    </div>
+
+    <div class="section-head reveal" style="margin:62px 0 28px">
+      <span class="eyebrow">Step 02 · Your budget</span>
+      <h2>Find a gift at every price</h2>
+    </div>
+    <div class="budget-grid" role="group" aria-label="Choose a gift budget">
+      ${[
+        ['under2000','Under KSh 2,000','Little joys, Secret Santa picks and ribbon-ready gestures.', ICONS.sparkle],
+        ['2000to5000','KSh 2,000 – 5,000','Considered candles, rituals and seasonal table edits.', ICONS.gift],
+        ['over5000','Above KSh 5,000','Signature hampers and heirloom pieces for milestone gifting.', ICONS.shield]
+      ].map(([key, title, desc, icon], i) => {
+        const count = giftable.filter(p => (!rec || p.recipients.includes(rec)) && matchesPrice(p, key)).length;
+        const isSel = budget === key;
+        return `
+        <a class="choice-tile budget-tile reveal ${isSel ? 'selected' : ''} ${count === 0 && !isSel ? 'is-zero' : ''}" style="--d:${i * 60}ms" data-gift-step="2" aria-current="${isSel ? 'true' : 'false'}" href="${makeGiftHref(rec, isSel ? '' : key)}">
+          <span class="budget-icon">${icon}</span>
+          <div class="budget-body">
+            <h3 style="margin:0 0 6px;font:500 25px var(--serif)">${title}</h3>
+            <p style="margin:0;font-size:13px;color:var(--muted)">${desc}</p>
+            <span class="tile-count">${count === 0 ? '0 matches' : `${count} ${count === 1 ? 'gift' : 'gifts'}`}</span>
+          </div>
+        </a>`;
+      }).join('')}
+    </div>
+
+    <div id="giftResults" style="margin-top:60px;scroll-margin-top:110px">
+      <div class="page-title-row">
+        <div>
+          <span class="eyebrow" aria-live="polite" aria-atomic="true">Your gift edit · ${items.length} ${items.length === 1 ? 'match' : 'matches'}</span>
+          <h2>${esc(resultsTitle)}</h2>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          ${(rec || budget) ? `<a href="#/gifts" data-gift-step="reset" class="btn sm outline">Reset selection</a>` : ''}
+          <a href="#/shop" class="btn sm">Browse full shop</a>
+        </div>
+      </div>
+
+      ${items.length
+        ? productGrid(items)
+        : `<div class="empty-state">
+            <h3>No exact matches for that combination.</h3>
+            <p>Try broadening either the recipient or the budget above to see all nearby gift ideas.</p>
+            <a class="btn" data-gift-step="reset" href="#/gifts">Reset gift finder</a>
+          </div>`}
+    </div>
+  </div>`;
+}
+
+function collectionCardMarkup(c, i = 0){
+  const count = products.filter(p => p.collection === c.key).length;
+  return `
+    <a class="collection-tile reveal" style="--d:${i * 70}ms" href="#/collections/${c.id}">
+      <div class="tile-img img-frame"><img loading="lazy" width="600" height="420" src="${c.img}" srcset="${responsiveSrcset(c.img)}" sizes="(max-width:680px) 100vw, 33vw" alt="${esc(c.title)}" onload="this.classList.add('loaded')" onerror="this.src='${FALLBACK_IMG}';this.classList.add('loaded')"></div>
+      <div class="tile-copy">
+        <span class="eyebrow">${esc(c.label)} · ${count} ${count === 1 ? 'piece' : 'pieces'}</span>
+        <h3 style="margin-top:8px">${esc(c.title)}</h3>
+        <p style="margin-bottom:16px;flex:1">${esc(c.desc)}</p>
+        <span class="eyebrow" style="color:var(--forest)">Explore collection →</span>
+      </div>
+    </a>`;
+}
+
+function collectionsPage(){
+  return `
+  ${crumbs([{ label:'Collections' }])}
+  ${pageHero('Curated with care', 'Collections for the moments that matter.', 'Explore considered seasonal stories crafted for cosy rooms, candlelit tables and meaningful gifting.')}
+  <div class="page-wrap">
+    <div class="collection-grid">
+      ${collections.map((c, i) => collectionCardMarkup(c, i)).join('')}
+    </div>
+  </div>`;
+}
+
+function collectionPage(id){
+  const c = collections.find(x => x.id === id);
+  if (!c){
+    return `
+    ${crumbs([{ label:'Collections', href:'#/collections' }, { label:'Not found' }])}
+    <div class="page-wrap">
+      <div class="empty-state">
+        <h3>Collection not found.</h3>
+        <p>The seasonal collection you’re looking for doesn’t exist or may have moved.</p>
+        <a class="btn" href="#/collections">Back to collections</a>
+      </div>
+    </div>`;
+  }
+
+  const items = products
+    .filter(p => p.collection === c.key)
+    .sort((a, b) => {
+      const popA = typeof a.popular === 'number' ? a.popular : Infinity;
+      const popB = typeof b.popular === 'number' ? b.popular : Infinity;
+      return popA - popB || a.name.localeCompare(b.name);
+    });
+  const others = collections.filter(x => x.id !== c.id);
+
+  return `
+  ${crumbs([{ label:'Collections', href:'#/collections' }, { label:c.title }])}
+  <section class="hero" style="min-height:420px">
+    <div class="hero-copy hero-stagger">
+      <span class="eyebrow">${esc(c.label)}</span>
+      <h1 style="font-size:clamp(40px,4.8vw,62px)">${esc(c.title)}</h1>
+      <p>${esc(c.desc)}</p>
+      <div class="hero-buttons">
+        <a class="btn" href="#/shop">Shop all products</a>
+        <a class="btn outline" href="#/collections">All collections</a>
+      </div>
+    </div>
+    <div class="hero-image" style="min-height:420px" aria-hidden="true">
+      <div class="hero-image-bg" style="background-image:url('${c.img}')"></div>
+    </div>
+  </section>
+  <div class="page-wrap">
+    <div class="page-title-row">
+      <div><span class="eyebrow">Curated edit</span><h2>Pieces in this collection</h2></div>
+      <span class="muted">${items.length} selected ${items.length === 1 ? 'item' : 'items'}</span>
+    </div>
+    ${productGrid(items)}
+
+    <section style="margin-top:68px">
+      <div class="section-head reveal">
+        <span class="eyebrow">Keep exploring</span>
+        <h2>Explore other collections</h2>
+      </div>
+      <div class="collection-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))">
+        ${others.map((oc, i) => collectionCardMarkup(oc, i)).join('')}
+      </div>
+    </section>
+  </div>`;
+}
+
+function offersPage(){
+  const discounted = products.filter(p => p.old || p.price < 2000);
+  return `
+  ${crumbs([{ label:'Seasonal offers' }])}
+  ${pageHero('A little something extra', 'Seasonal offers & value edits.', 'Use code FROST10 at checkout for 10% off your order, or enjoy complimentary Nairobi delivery on orders above KSh 4,500.')}
+  <div class="page-wrap">
+    <div class="offer-grid">
+      <article class="offer-tile reveal" style="--d:0ms">
+        <span class="eyebrow">Code: FROST10</span>
+        <h3>10% Off Your Festive Bag</h3>
+        <p>Apply code <strong>FROST10</strong> in your shopping bag for an instant 10% seasonal reduction across all gifts and decor.</p>
+        <button class="btn outline" type="button" id="applyFrostBtn">Apply FROST10 to bag</button>
+      </article>
+      <article class="offer-tile reveal" style="--d:80ms">
+        <span class="eyebrow">The little joys edit</span>
+        <h3>Under KSh 2,000</h3>
+        <p>Ribbon-ready gifts, botanical wraps and glass baubles that show real care without stretching your budget.</p>
+        <a class="btn outline" href="#/shop?price=under2000">Explore under KSh 2,000</a>
+      </article>
+      <article class="offer-tile reveal" style="--d:160ms">
+        <span class="eyebrow">Delivery privilege</span>
+        <h3>Free Nairobi Dispatch</h3>
+        <p>Orders of KSh 4,500 and above qualify automatically for complimentary same-day or next-day Nairobi courier delivery.</p>
+        <a class="btn outline" href="#/shop?price=over5000">Shop signature gifts</a>
+      </article>
+    </div>
+
+    <div style="margin-top:64px">
+      <div class="section-head reveal">
+        <span class="eyebrow">Selected value finds</span>
+        <h2>Featured seasonal offers</h2>
+      </div>
+      ${productGrid(discounted)}
+    </div>
+  </div>`;
+}
+
+function christmasPage(){
+  const festiveItems = products.filter(p => p.collection === 'christmas' || p.collection === 'thoughtful').slice(0, 4);
+  return `
+  ${crumbs([{ label:'Christmas 2026' }])}
+  <section class="hero">
+    ${snowMarkup(16)}
+    <div class="hero-copy hero-stagger">
+      <span class="eyebrow">The Christmas destination · 2026</span>
+      <h1>Make room<br>for wonder.</h1>
+      <p>From heirloom glass ornaments to ribboned hampers, discover festive details crafted for meaningful December gatherings.</p>
+      <div class="hero-buttons">
+        <a class="btn" href="#/collections/christmas-home">Shop the Christmas edit</a>
+        <a class="btn outline" href="#/gifts">Open gift finder</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="hero-image-bg" style="background-image:url('https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=1600&q=85')"></div>
+    </div>
+  </section>
+
+  <div class="page-wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Explore the season</span>
+      <h2>Your Christmas starts here.</h2>
+    </div>
+    <div class="support-grid">
+      <article class="support-card reveal" style="--d:0ms">
+        <span class="eyebrow">01 · Gifting</span>
+        <h3>Personalised Gift Finder</h3>
+        <p>Filter by recipient and budget to uncover ribbon-ready presents in seconds.</p>
+        <a href="#/gifts">Launch gift finder →</a>
+      </article>
+      <article class="support-card reveal" style="--d:80ms">
+        <span class="eyebrow">02 · Styling</span>
+        <h3>Festive Home Collections</h3>
+        <p>Explore curated rooms, winter candles and tablescape edits for hosting.</p>
+        <a href="#/collections">Explore collections →</a>
+      </article>
+      <article class="support-card reveal" style="--d:160ms">
+        <span class="eyebrow">03 · Delivery</span>
+        <h3>Guaranteed Christmas Dispatch</h3>
+        <p>Order by Dec 21 in Nairobi or Dec 19 upcountry for arrival before Christmas Day.</p>
+        <a href="#/help#delivery">View dispatch schedule →</a>
+      </article>
+    </div>
+
+    <div style="margin-top:64px">
+      <div class="section-head reveal">
+        <span class="eyebrow">The festive favourites</span>
+        <h2>Little things, big feelings.</h2>
+      </div>
+      ${productGrid(festiveItems)}
+    </div>
+  </div>`;
+}
+
+function cartPage(){
+  const entries = Object.entries(state.cart).filter(([, item]) => item.qty > 0);
+  const t = getCartTotals();
+
+  if (!entries.length){
+    return `
+    ${crumbs([{ label:'Shopping bag' }])}
+    ${pageHero('Your shopping bag', 'A little room for something lovely.', 'Your bag is waiting for a thoughtful gift or festive favourite.')}
+    <div class="page-wrap">
+      <div class="empty-state">
+        <h3>Your shopping bag is empty.</h3>
+        <p>Discover our curated hampers, hand-poured winter candles and heirloom decor.</p>
+        <a class="btn" href="#/shop">Continue shopping</a>
+      </div>
+    </div>`;
+  }
+
+  const inCartIds = new Set(entries.map(([, item]) => item.productId));
+  const crossSell = products.filter(p => !inCartIds.has(p.id)).slice(0, 4);
+
+  return `
+  ${crumbs([{ label:'Shopping bag' }])}
+  ${pageHero('Your shopping bag', 'Your selected favourites.', 'Review your pieces, add complimentary gift notes and proceed when you’re ready.')}
+  <div class="page-wrap">
+    ${deliveryProgressMarkup(t.subtotal)}
+    <div class="cart-layout">
+      <div>
+        ${entries.map(([key, item]) => {
+          const p = products.find(x => x.id === item.productId);
+          if (!p) return '';
+          const maxStock = getProductMaxStock(p);
+          const atMax = maxStock !== null && getProductCartQty(p.id) >= maxStock;
+          return `
+          <div class="cart-item">
+            <a href="#/product/${p.id}"><img width="600" height="750" loading="lazy" src="${p.img}" srcset="${responsiveSrcset(p.img)}" sizes="80px" alt="${esc(p.name)}" onerror="this.src='${FALLBACK_IMG}'"></a>
+            <div>
+              <h3><a href="#/product/${p.id}" style="text-decoration:none">${esc(p.name)}</a></h3>
+              <p>${money(p.price)} · ${esc(item.variant || p.category)}</p>
+              <div class="quantity">
+                <button type="button" data-cart-minus="${esc(key)}" aria-label="Decrease quantity">−</button>
+                <span>${item.qty}</span>
+                <button type="button" data-cart-plus="${esc(key)}" aria-label="Increase quantity" ${atMax ? 'disabled' : ''}>+</button>
+              </div>
+            </div>
+            <div class="cart-item-total" style="text-align:right">
+              <strong>${money(p.price * item.qty)}</strong><br>
+              <button type="button" class="remove-btn" data-remove="${esc(key)}">Remove</button>
+            </div>
+          </div>`;
+        }).join('')}
+
+        <div class="gift-addon" style="margin-top:22px">
+          <label class="check-row">
+            <input type="checkbox" id="cartGiftWrap" ${state.cartGiftWrap ? 'checked' : ''}>
+            Add signature ChristnmassFrost gift wrapping &amp; wax seal (+ ${money(GIFT_WRAP_FEE)})
+          </label>
+          <p class="gift-scope-note">Order-level add-on — applied once per bag, not per item.</p>
+          <textarea id="cartGiftNote" maxlength="200" aria-label="Personal Christmas message" placeholder="Include a personal Christmas message (we’ll handwrite it on our linen card)…">${esc(state.cartGiftNote)}</textarea>
+          <span class="char-count" id="cartNoteCount">${(state.cartGiftNote || '').length} / 200</span>
+        </div>
+      </div>
+
+      <aside class="summary">
+        <h3>Order summary</h3>
+        <div class="promo-row">
+          <input id="promoInput" value="${esc(state.promo)}" placeholder="Promo code (try FROST10)" aria-label="Promo code">
+          <button class="btn sm outline" id="applyPromo" type="button">Apply</button>
+        </div>
+        <div class="summary-line"><span>Subtotal</span><strong>${money(t.subtotal)}</strong></div>
+        ${t.discount ? `<div class="summary-line" style="color:var(--burgundy)"><span>Promo (FROST10 −10%)</span><strong>− ${money(t.discount)}</strong></div>` : ''}
+        ${t.wrap ? `<div class="summary-line"><span>Signature gift wrap</span><strong>${money(t.wrap)}</strong></div>` : ''}
+        <div class="summary-line"><span>Nairobi delivery</span><strong>${t.delivery === 0 ? 'Complimentary' : money(t.delivery)}</strong></div>
+        <div class="summary-line total"><strong>Estimated Total</strong><strong>${money(t.total)}</strong></div>
+        <a class="btn" id="openCheckout" href="#/checkout">Continue to checkout</a>
+        <a class="btn outline" href="#/shop">Continue shopping</a>
+      </aside>
+    </div>
+
+    ${crossSell.length ? `
+      <section style="margin-top:68px">
+        <div class="section-head reveal">
+          <span class="eyebrow">Complete the gesture</span>
+          <h2>Pair with a finishing touch</h2>
+        </div>
+        ${productGrid(crossSell)}
+      </section>` : ''}
+  </div>`;
+}
+
+function checkoutPage(){
+  const entries = Object.entries(state.cart).filter(([, item]) => item.qty > 0);
+  if (!entries.length){
+    return `
+    ${crumbs([{ label:'Shopping bag', href:'#/cart' }, { label:'Checkout' }])}
+    <div class="page-wrap">
+      <div class="empty-state">
+        <h3>Your bag is empty.</h3>
+        <p>Add a festive gift or home piece before proceeding to checkout.</p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <a class="btn" href="#/shop">Return to shop</a>
+          <a class="btn outline" href="#/cart">Back to bag</a>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  const zoneId = state.deliveryZone || 'nairobi';
+  const t = calculateOrderTotals(state.cart, state.promo, state.cartGiftWrap, zoneId);
+  const count = getCartCount();
+
+  return `
+  ${crumbs([{ label:'Shopping bag', href:'#/cart' }, { label:'Checkout' }])}
+  <div class="page-wrap" style="padding-top:20px">
+    <div class="page-title-row" style="margin-bottom:20px">
+      <div>
+        <span class="eyebrow">Interactive checkout preview · POC Simulation</span>
+        <h2>Complete your festive order</h2>
+      </div>
+      <a class="btn sm outline" href="#/cart">← Back to bag</a>
+    </div>
+
+    <p class="muted" style="font-size:13px;margin:0 0 20px">POC preview — submitting records a simulated order in your Account history. <strong>No real payment is processed.</strong></p>
+
+    <details class="checkout-summary-details" open>
+      <summary>
+        <span>Order summary (${count} ${count === 1 ? 'item' : 'items'})</span>
+        <strong id="chkSummaryHeadTotal">${money(t.total)}</strong>
+      </summary>
+      <div id="chkSummaryBody" style="margin-top:12px;border-top:1px solid var(--line);padding-top:12px">
+        ${renderCheckoutSummaryLines(entries, t)}
+      </div>
+    </details>
+
+    <form id="checkoutForm" novalidate style="background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px">
+      <h3 style="font:500 24px var(--serif);color:var(--forest);margin:0 0 16px">1. Contact &amp; delivery details</h3>
+      <div class="form-grid" style="margin-bottom:16px">
+        <div class="form-field">
+          <label for="chkName">Recipient full name</label>
+          <input id="chkName" name="name" required autocomplete="name" aria-invalid="false" aria-describedby="errName" value="${esc((state.profile.first + ' ' + state.profile.last).trim())}" placeholder="Full name">
+          <span class="field-error" id="errName" role="alert"></span>
+        </div>
+        <div class="form-field">
+          <label for="chkPhone">Phone (M-Pesa / Kenyan mobile)</label>
+          <input id="chkPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-invalid="false" aria-describedby="errPhone" value="${esc(state.profile.phone)}" placeholder="+254 7XX XXX XXX">
+          <span class="field-error" id="errPhone" role="alert"></span>
+        </div>
+        <div class="form-field">
+          <label for="chkZone">Delivery zone</label>
+          <select id="chkZone" name="zone">
+            ${Object.values(DELIVERY_ZONES).map(z => {
+              const feeLbl = z.freeEligible && t.discountedSubtotal >= FREE_DELIVERY_THRESHOLD ? 'Complimentary' : money(z.fee);
+              return `<option value="${z.id}" ${z.id === zoneId ? 'selected' : ''}>${esc(z.label)} (${feeLbl} · ${z.eta})</option>`;
+            }).join('')}
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="chkAddr">Estate, street &amp; landmark</label>
+          <input id="chkAddr" name="addr" required autocomplete="street-address" aria-invalid="false" aria-describedby="errAddr" placeholder="e.g., Westlands, Muthithi Rd near Sarit">
+          <span class="field-error" id="errAddr" role="alert"></span>
+        </div>
+      </div>
+
+      <span class="option-label" style="margin-top:10px">2. Payment method (POC Simulation — No real charge)</span>
+      <div class="pay-options" role="group" aria-label="Simulated payment method">
+        ${['M-Pesa Express','Visa / Mastercard','Airtel Money'].map((m, i) => `
+          <button type="button" class="pay-opt ${i === 0 ? 'active' : ''}" data-pay="${m}" aria-pressed="${i === 0 ? 'true' : 'false'}">${m}</button>`).join('')}
+      </div>
+
+      <button class="btn" id="chkSubmitBtn" style="width:100%;min-height:48px" type="submit">Confirm preview order · ${money(t.total)}</button>
+    </form>
+  </div>`;
+}
+
+function renderCheckoutSummaryLines(entries, t){
+  return `
+    ${entries.map(([, item]) => {
+      const p = products.find(x => x.id === item.productId);
+      if (!p) return '';
+      return `<div class="summary-line"><span>${esc(p.name)}${item.variant ? ` (${esc(item.variant)})` : ''} × ${item.qty}</span><strong>${money(p.price * item.qty)}</strong></div>`;
+    }).join('')}
+    <div class="summary-line"><span>Subtotal</span><strong>${money(t.subtotal)}</strong></div>
+    ${t.discount ? `<div class="summary-line" style="color:var(--burgundy)"><span>Promo (FROST10 −10%)</span><strong>− ${money(t.discount)}</strong></div>` : ''}
+    ${t.wrap ? `<div class="summary-line"><span>Signature gift wrap (order-level)</span><strong>${money(t.wrap)}</strong></div>` : ''}
+    <div class="summary-line"><span>Delivery (${esc(t.zone.label)})</span><strong>${t.delivery === 0 ? 'Complimentary' : money(t.delivery)}</strong></div>
+    <div class="summary-line total"><strong>Total payable (Simulated)</strong><strong>${money(t.total)}</strong></div>`;
+}
+
+function accountPage(params){
+  const tab = params.get('tab') || accountTab;
+  accountTab = tab;
+  const labels = { overview:'Overview', orders:'Orders', wishlist:'Wishlist', profile:'Profile & details', addresses:'Delivery addresses' };
+  let content = '';
+
+  if (tab === 'wishlist'){
+    const list = products.filter(p => state.wishlist.includes(p.id));
+    content = `<h2>Your wishlist (${list.length})</h2>${
+      list.length
+        ? productGrid(list, 'product-grid shop-grid')
+        : '<div class="empty-state"><h3>Your wishlist is currently empty.</h3><p>Tap the heart on any item to save your Christmas favourites here.</p><a class="btn" href="#/shop">Discover products</a></div>'
+    }`;
+  } else if (tab === 'orders'){
+    content = `<h2>Your orders</h2>${
+      state.orders.length
+        ? state.orders.map(o => `
+            <div class="support-card" style="margin-bottom:14px">
+              <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
+                <strong>Order #${esc(o.ref)}</strong>
+                <span class="tag">${esc(o.method)} · Preview</span>
+              </div>
+              <p style="margin:8px 0 0">${o.items} item(s) · Total <strong>${money(o.total)}</strong> · ${esc(o.zone)}</p>
+            </div>`).join('')
+        : '<div class="empty-state"><h3>No orders placed yet.</h3><p>Orders placed through checkout will appear here with dispatch updates.</p><a class="btn" href="#/shop">Start exploring</a></div>'
+    }`;
+  } else if (tab === 'profile'){
+    content = `
+      <h2>Profile &amp; details</h2>
+      <p class="muted" style="margin-bottom:20px">Saved locally in your browser for faster preview checkout.</p>
+      <form id="profileForm">
+        <div class="form-grid">
+          <div class="form-field"><label for="profileFirst">First name</label><input id="profileFirst" name="first" autocomplete="given-name" value="${esc(state.profile.first)}" placeholder="Your first name"></div>
+          <div class="form-field"><label for="profileLast">Last name</label><input id="profileLast" name="last" autocomplete="family-name" value="${esc(state.profile.last)}" placeholder="Your last name"></div>
+          <div class="form-field"><label for="profileEmail">Email address</label><input id="profileEmail" name="email" type="email" autocomplete="email" value="${esc(state.profile.email)}" placeholder="you@example.com"></div>
+          <div class="form-field"><label for="profilePhone">M-Pesa / Phone number</label><input id="profilePhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" value="${esc(state.profile.phone)}" placeholder="+254 7XX XXX XXX"></div>
+        </div>
+        <button class="btn" style="margin-top:20px" type="submit">Save details</button>
+      </form>`;
+  } else if (tab === 'addresses'){
+    content = `
+      <h2>Delivery addresses</h2>
+      <div class="support-card" style="margin-bottom:16px">
+        <span class="eyebrow">Default Nairobi Zone</span>
+        <h3>Westlands / Kilimani / Karen</h3>
+        <p>Same-day rider dispatch available for orders confirmed before 2:00 PM EAT.</p>
+      </div>
+      <button class="btn outline" id="addAddress" type="button">Add another delivery address</button>`;
+  } else {
+    content = `
+      <h2>Welcome${state.profile.first ? ', ' + esc(state.profile.first) : ''}.</h2>
+      <p class="muted" style="margin-bottom:22px">Keep your saved favourites, shopping bag and festive orders close at hand.</p>
+      <div class="support-grid">
+        <article class="support-card"><h3>${getCartCount()} bag items</h3><p>Pick up right where you left off.</p><a href="#/cart">View bag →</a></article>
+        <article class="support-card"><h3>${state.wishlist.length} saved pieces</h3><p>Your curated Christmas shortlist.</p><a href="#/account?tab=wishlist">View wishlist →</a></article>
+        <article class="support-card"><h3>${state.orders.length} order(s)</h3><p>Track recent preview orders.</p><a href="#/account?tab=orders">View orders →</a></article>
+      </div>`;
+  }
+
+  return `
+  ${crumbs([{ label:'My account' }])}
+  ${pageHero('Your ChristnmassFrost', 'Your space, your favourites.', 'Manage your saved wishlist, delivery details and festive orders.')}
+  <div class="page-wrap">
+    <div class="account-layout">
+      <nav class="account-nav" aria-label="Account sections">
+        ${Object.entries(labels).map(([k, v]) => `<a href="#/account?tab=${k}" ${tab === k ? 'aria-current="page"' : ''}>${v}</a>`).join('')}
+      </nav>
+      <section class="account-panel">${content}</section>
+    </div>
+  </div>`;
+}
+
+function helpPage(){
+  return `
+  ${crumbs([{ label:'Customer care & delivery' }])}
+  ${pageHero('Customer care', 'How can we help this season?', 'Clear Kenya-wide delivery timelines, easy gift exchanges and responsive support throughout December.')}
+  <div class="page-wrap">
+    <div class="support-grid" id="delivery">
+      <article class="support-card">
+        <span class="eyebrow">Nairobi Dispatch</span>
+        <h3>Same-Day &amp; Next-Day</h3>
+        <p>Orders placed before 2:00 PM arrive the same day across Nairobi. KSh 450 flat fee, or complimentary over KSh 4,500.</p>
+      </article>
+      <article class="support-card" id="returns">
+        <span class="eyebrow">Peace of mind</span>
+        <h3>14-Day Gift Exchanges</h3>
+        <p>Recipients can exchange unused items in original packaging within 14 days—just ask for a price-free gift receipt.</p>
+      </article>
+      <article class="support-card">
+        <span class="eyebrow">Reach our team</span>
+        <h3>Concierge Support</h3>
+        <p>Mon–Sat, 8:30 AM – 6:30 PM EAT.<br>Email: <strong>care@christnmassfrost.co.ke</strong><br>WhatsApp: <strong>+254 700 123 456</strong></p>
+      </article>
+    </div>
+
+    <section style="margin-top:46px">
+      <h2 style="font:400 34px var(--serif);color:var(--forest);margin:0 0 8px">Christmas 2026 Delivery Schedule</h2>
+      <p class="muted" style="margin:0 0 12px">Estimated delivery rates and final order cutoffs for pre-Christmas arrival.</p>
+      <table class="delivery-table">
+        <thead><tr><th>Zone</th><th>Timeframe</th><th>Rate</th><th>Christmas Cutoff</th></tr></thead>
+        <tbody>
+          <tr><td>Nairobi CBD &amp; Suburbs</td><td>Same-day / Next-day</td><td>KSh 450 (Free KSh 4,500+)</td><td>Dec 21, 2:00 PM</td></tr>
+          <tr><td>Kiambu, Ruaka, Ngong, Syokimau</td><td>Next business day</td><td>KSh 550 (Free KSh 4,500+)</td><td>Dec 20, 4:00 PM</td></tr>
+          <tr><td>Mombasa, Kisumu, Nakuru, Eldoret</td><td>2–3 business days</td><td>KSh 650</td><td>Dec 19, 12:00 PM</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section style="margin-top:52px" id="faqs">
+      <h2 style="font:400 34px var(--serif);color:var(--forest);margin:0 0 14px">Frequently asked questions</h2>
+      <div class="accordion">
+        <details open>
+          <summary>Can I pay with M-Pesa on checkout?</summary>
+          <p>Yes—we accept M-Pesa Express (STK push), Visa, Mastercard, and Airtel Money.</p>
+        </details>
+        <details>
+          <summary>Can you deliver directly to my gift recipient without showing prices?</summary>
+          <p>Absolutely. Tick the gift wrapping option or enter a personal note in your bag and we will omit pricing from the packing slip and handwrite your message on our linen card.</p>
+        </details>
+        <details>
+          <summary>Do you offer corporate or bulk Christmas hampers?</summary>
+          <p>Yes—orders of 10 or more gift boxes or hampers qualify for tailored ribbon colours and corporate delivery scheduling. Reach our concierge team above.</p>
+        </details>
+      </div>
+    </section>
+  </div>`;
+}
+
+function aboutOrPolicyPage(isAbout){
+  return `
+  ${crumbs([{ label: isAbout ? 'Our story' : 'Privacy & terms' }])}
+  ${pageHero(
+    isAbout ? 'Our story' : 'Trust & transparency',
+    isAbout ? 'Thoughtful gifting, crafted for December.' : 'Policies & customer terms',
+    isAbout
+      ? 'ChristnmassFrost was founded to take the rush out of holiday gifting—pairing artisanal Kenyan finds with heirloom seasonal styling.'
+      : 'Clear, straightforward commitments around your personal data, order security and returns.'
+  )}
+  <div class="page-wrap">
+    <div class="support-grid">
+      ${(isAbout ? [
+        ['Our Curation','Every candle, hamper and linen piece is selected in small seasonal runs so your gifts feel genuinely considered—never mass-produced.'],
+        ['Presentation Matters','From uncoated archival wrap to handwritten gift notes, we believe opening a present should feel just as memorable as using it.'],
+        ['Made for Gathering','Based in Nairobi, we design our Christmas edits around warm evenings, generous tables and thoughtful local craftsmanship.']
+      ] : [
+        ['Privacy & Data Protection','We collect only the contact and delivery details needed to fulfil your order and send updates, aligned with the Kenya Data Protection Act.'],
+        ['Order & Pricing Terms','All prices are displayed in Kenyan Shillings (KSh) inclusive of applicable taxes. Delivery charges are confirmed before payment.'],
+        ['Returns & Damaged Items','If an ornament or candle arrives damaged in transit, share a photo within 48 hours for an immediate complimentary replacement.']
+      ]).map(([t, d]) => `<article class="support-card"><h3>${t}</h3><p>${d}</p></article>`).join('')}
+    </div>
+  </div>`;
+}
+
+/* ---------------- MINI-CART DRAWER & MODALS ---------------- */
+const bagDrawer = document.getElementById('bagDrawer');
+const mobileDrawer = document.getElementById('mobileDrawer');
+const filterDrawer = document.getElementById('filterDrawer');
+const modalBackdrop = document.getElementById('modalBackdrop');
+const modalContent = document.getElementById('modalContent');
+
+const OverlayManager = (() => {
+  const stack = [];
+  const landmarks = () => [
+    document.getElementById('siteHeader'),
+    document.getElementById('app'),
+    document.querySelector('footer.footer'),
+    document.getElementById('bottomNav')
+  ].filter(Boolean);
+
+  function setLandmarksInert(isInert){
+    landmarks().forEach(el => {
+      if (isInert) el.setAttribute('inert', '');
+      else if (!(el.id === 'bottomNav' && (document.body.classList.contains('hide-bottom-nav') || document.body.classList.contains('pdp-sticky-active')))){
+        el.removeAttribute('inert');
+      }
+    });
+  }
+
+  function open(el, triggerEl, onClose){
+    if (!el) return;
+    if (stack.length > 0){
+      const prev = stack[stack.length - 1];
+      prev.el.setAttribute('inert', '');
+      prev.el.setAttribute('aria-hidden', 'true');
+    } else {
+      document.body.classList.add('no-scroll');
+      setLandmarksInert(true);
+    }
+    el.removeAttribute('inert');
+    el.classList.add('show');
+    el.setAttribute('aria-hidden', 'false');
+    stack.push({ el, triggerEl: triggerEl || document.activeElement, onClose });
+    const firstFocus = el.querySelector('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+    if (firstFocus) firstFocus.focus();
+  }
+
+  function close(el){
+    const idx = el ? stack.findIndex(x => x.el === el) : stack.length - 1;
+    if (idx === -1) return;
+    const [frame] = stack.splice(idx, 1);
+    frame.el.classList.remove('show');
+    frame.el.setAttribute('aria-hidden', 'true');
+    frame.el.setAttribute('inert', '');
+    if (frame.onClose) frame.onClose();
+    if (stack.length > 0){
+      const top = stack[stack.length - 1];
+      top.el.removeAttribute('inert');
+      top.el.setAttribute('aria-hidden', 'false');
+    } else {
+      document.body.classList.remove('no-scroll');
+      setLandmarksInert(false);
+    }
+    if (frame.triggerEl && typeof frame.triggerEl.focus === 'function'){
+      frame.triggerEl.focus();
+    }
+  }
+
+  function closeAll(){
+    while (stack.length > 0){
+      const frame = stack.pop();
+      frame.el.classList.remove('show');
+      frame.el.setAttribute('aria-hidden', 'true');
+      frame.el.setAttribute('inert', '');
+      if (frame.onClose) frame.onClose();
+    }
+    document.body.classList.remove('no-scroll');
+    setLandmarksInert(false);
+  }
+
+  document.addEventListener('keydown', e => {
+    if (!stack.length) return;
+    const top = stack[stack.length - 1];
+    if (e.key === 'Escape'){ close(top.el); return; }
+    if (e.key === 'Tab'){
+      const focusables = [...top.el.querySelectorAll('button:not(:disabled), [href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])')];
+      if (!focusables.length) return;
+      const first = focusables[0], last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    }
+  });
+
+  return { open, close, closeAll, isOpen: () => stack.length > 0 };
+})();
+
+function renderFilterDrawer(){
+  const { params } = route();
+  const cat = params.get('category') || '';
+  const price = params.get('price') || 'all';
+  const q = (params.get('q') || '').trim();
+  const count = products.filter(p =>
+    (!cat || p.category.toLowerCase() === cat.toLowerCase()) &&
+    matchesSearch(p, q) &&
+    matchesPrice(p, price)
+  ).length;
+  const hasFilters = Boolean(cat || price !== 'all' || q);
+
+  const body = document.getElementById('filterDrawerBody');
+  const foot = document.getElementById('filterDrawerFoot');
+  body.innerHTML = renderFilterGroupsMarkup(cat, price, q, 'drawer_');
+  foot.innerHTML = `
+    <button class="btn" style="width:100%" id="filterApplyBtn" type="button">Show ${count} ${count === 1 ? 'product' : 'products'}</button>
+    ${hasFilters ? `<button class="btn outline" style="width:100%;margin-top:8px" id="filterDrawerClear" type="button">Clear all filters</button>` : ''}`;
+
+  body.querySelectorAll('[data-filter-cat]').forEach(inp => {
+    inp.onchange = () => updateShopParams(p => {
+      if (inp.value === 'All') p.delete('category');
+      else p.set('category', inp.value);
+    });
+  });
+  body.querySelectorAll('[data-filter-price]').forEach(inp => {
+    inp.onchange = () => updateShopParams(p => {
+      if (inp.value === 'all') p.delete('price');
+      else p.set('price', inp.value);
+    });
+  });
+  document.getElementById('filterApplyBtn').onclick = closeFilterDrawer;
+  const clr = document.getElementById('filterDrawerClear');
+  if (clr) clr.onclick = () => { shopInPlaceUpdate = true; go('/shop'); };
+}
+function openFilterDrawer(){
+  renderFilterDrawer();
+  const trigger = document.getElementById('filterOpen');
+  if (trigger) trigger.setAttribute('aria-expanded', 'true');
+  OverlayManager.open(filterDrawer, trigger, () => {
+    const t = document.getElementById('filterOpen');
+    if (t) t.setAttribute('aria-expanded', 'false');
+  });
+}
+function closeFilterDrawer(){
+  OverlayManager.close(filterDrawer);
+}
+
+function openBagDrawer(){
+  renderBagDrawer();
+  const trigger = document.getElementById('bagOpen');
+  if (trigger) trigger.setAttribute('aria-expanded', 'true');
+  OverlayManager.open(bagDrawer, trigger, () => {
+    if (trigger) trigger.setAttribute('aria-expanded', 'false');
+  });
+}
+function closeBagDrawer(){
+  OverlayManager.close(bagDrawer);
+}
+
+function renderBagDrawer(){
+  const body = document.getElementById('bagDrawerBody');
+  const foot = document.getElementById('bagDrawerFoot');
+  const entries = Object.entries(state.cart).filter(([, i]) => i.qty > 0);
+  const t = getCartTotals();
+
+  if (!entries.length){
+    body.innerHTML = `<div class="empty-state" style="margin-top:20px"><h3>Your bag is empty</h3><p>Add a thoughtful gift or candle to begin.</p><a class="btn sm" href="#/shop" id="drawerShopLink">Explore shop</a></div>`;
+    foot.innerHTML = '';
+    const link = document.getElementById('drawerShopLink');
+    if (link) link.onclick = closeBagDrawer;
+    return;
+  }
+
+  body.innerHTML = `
+    ${deliveryProgressMarkup(t.subtotal)}
+    ${entries.map(([key, item]) => {
+      const p = products.find(x => x.id === item.productId);
+      if (!p) return '';
+      const maxStock = getProductMaxStock(p);
+      const atMax = maxStock !== null && getProductCartQty(p.id) >= maxStock;
+      return `
+      <div class="mini-item">
+        <img width="600" height="750" loading="lazy" src="${p.img}" srcset="${responsiveSrcset(p.img)}" sizes="(max-width:680px) 50vw, 140px" alt="${esc(p.name)}" onerror="this.src='${FALLBACK_IMG}'">
+        <div>
+          <h4><a href="#/product/${p.id}" style="text-decoration:none" data-close-bag>${esc(p.name)}</a></h4>
+          <small>${esc(item.variant || p.category)} · ${money(p.price)}</small>
+          <div class="quantity">
+            <button type="button" data-mini-minus="${esc(key)}" aria-label="Decrease">−</button>
+            <span>${item.qty}</span>
+            <button type="button" data-mini-plus="${esc(key)}" aria-label="Increase" ${atMax ? 'disabled' : ''}>+</button>
+          </div>
+        </div>
+        <div style="text-align:right">
+          <strong style="font-size:13px">${money(p.price * item.qty)}</strong><br>
+          <button type="button" class="remove-btn" data-mini-rm="${esc(key)}">Remove</button>
+        </div>
+      </div>`;
+    }).join('')}`;
+
+  foot.innerHTML = `
+    <div style="display:flex;justify-content:space-between;font-size:15px;margin-bottom:14px">
+      <span>Subtotal</span><strong style="color:var(--forest)">${money(t.subtotal)}</strong>
+    </div>
+    <button class="btn" style="width:100%;margin-bottom:8px" id="drawerCheckout" type="button">Proceed to checkout</button>
+    <a class="btn outline" style="width:100%" href="#/cart" data-close-bag>View full bag &amp; gift notes</a>`;
+
+  body.querySelectorAll('[data-mini-plus]').forEach(b => b.onclick = () => changeCartQty(b.dataset.miniPlus, 1));
+  body.querySelectorAll('[data-mini-minus]').forEach(b => b.onclick = () => changeCartQty(b.dataset.miniMinus, -1));
+  body.querySelectorAll('[data-mini-rm]').forEach(b => b.onclick = () => removeCartItem(b.dataset.miniRm));
+  bagDrawer.querySelectorAll('[data-close-bag]').forEach(a => a.onclick = closeBagDrawer);
+  const chk = document.getElementById('drawerCheckout');
+  if (chk) chk.onclick = () => { OverlayManager.closeAll(); go('/checkout'); };
+}
+
+function changeCartQty(key, delta){
+  const item = state.cart[key];
+  if (!item) return;
+  if (delta > 0){
+    const p = products.find(x => x.id === item.productId);
+    const maxStock = getProductMaxStock(p);
+    if (maxStock !== null && getProductCartQty(item.productId) + delta > maxStock){
+      notify(`Only ${maxStock} left in stock for ${p.name}`);
+      return;
+    }
+  }
+  item.qty = Math.max(0, item.qty + delta);
+  if (item.qty === 0) delete state.cart[key];
+  persist();
+  updateHeaderCounts();
+  renderBagDrawer();
+  if (route().path === '/cart') render({ keepScroll: true, animate: false });
+}
+function removeCartItem(key){
+  delete state.cart[key];
+  persist();
+  updateHeaderCounts();
+  renderBagDrawer();
+  notify('Removed from bag');
+  if (route().path === '/cart') render({ keepScroll: true, animate: false });
+}
+
+function openModal(html){
+  modalContent.innerHTML = `<button class="close" id="modalCloseBtn" aria-label="Close modal">${ICONS.close}</button>${html}`;
+  OverlayManager.open(modalBackdrop, document.activeElement);
+  document.getElementById('modalCloseBtn').onclick = closeModal;
+}
+function closeModal(){
+  OverlayManager.close(modalBackdrop);
+}
+
+function openQuickView(id){
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  let chosen = p.variants?.[0] || '';
+  openModal(`
+    <div class="qv-grid">
+      <img width="600" height="750" loading="lazy" src="${p.img}" srcset="${responsiveSrcset(p.img)}" sizes="(max-width:680px) 100px, 160px" alt="${esc(p.name)}" onerror="this.src='${FALLBACK_IMG}'">
+      <div>
+        <span class="eyebrow">${esc(p.category)}</span>
+        <h2>${esc(p.name)}</h2>
+        <div class="rating" style="margin-bottom:10px">${stars(p.rating)} <span>(${p.reviews} reviews)</span></div>
+        <div class="price-row" style="margin-bottom:12px">
+          <span class="price ${p.old ? 'on-sale' : ''}" style="font-size:19px">${money(p.price)}</span>
+          ${p.old ? `<span class="old-price">${money(p.old)}</span>` : ''}
+        </div>
+        <p style="font-size:14px;color:var(--ink-soft);line-height:1.7">${esc(p.desc)}</p>
+        ${p.variants?.length ? `
+          <span class="option-label">Style</span>
+          <div class="variant-row" style="margin-bottom:18px">
+            ${p.variants.map((v, i) => `<button type="button" class="variant-btn ${i === 0 ? 'active' : ''}" data-qv-var="${esc(v)}">${esc(v)}</button>`).join('')}
+          </div>` : ''}
+        <button class="btn" style="width:100%;margin-bottom:10px" id="qvAdd" type="button">${ICONS.bag} Add to bag</button>
+        <a class="btn outline" style="width:100%" href="#/product/${p.id}" id="qvDetails">View full details</a>
+      </div>
+    </div>`);
+
+  modalContent.querySelectorAll('[data-qv-var]').forEach(b => b.onclick = () => {
+    chosen = b.dataset.qvVar;
+    modalContent.querySelectorAll('[data-qv-var]').forEach(x => x.classList.toggle('active', x === b));
+  });
+  document.getElementById('qvAdd').onclick = () => { closeModal(); addToCart(p.id, 1, chosen, true); };
+  document.getElementById('qvDetails').onclick = closeModal;
+}
+
+function openCheckoutModal(){
+  const t = getCartTotals();
+  if (t.subtotal === 0){ notify('Your bag is empty'); return; }
+  let payMethod = 'M-Pesa Express';
+  openModal(`
+    <span class="eyebrow">Interactive checkout preview</span>
+    <h2>Complete your festive order</h2>
+    <p class="muted" style="font-size:13px;margin:0 0 18px">POC preview — submitting places a simulated order in your Account history with no real payment charged.</p>
+    <form id="checkoutForm">
+      <div class="form-grid" style="margin-bottom:16px">
+        <div class="form-field"><label for="checkoutRecipient">Recipient name</label><input id="checkoutRecipient" name="name" required autocomplete="name" value="${esc((state.profile.first + ' ' + state.profile.last).trim())}" placeholder="Full name"></div>
+        <div class="form-field"><label for="checkoutPhone">Phone (M-Pesa)</label><input id="checkoutPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required value="${esc(state.profile.phone)}" placeholder="+254 7XX XXX XXX"></div>
+        <div class="form-field"><label for="checkoutZone">Delivery zone</label>
+          <select id="checkoutZone" name="zone">
+            <option value="Nairobi CBD & Suburbs">Nairobi CBD &amp; Suburbs (${t.delivery === 0 ? 'Free' : 'KSh 450'})</option>
+            <option value="Kiambu / Ruaka / Ngong">Kiambu / Ruaka / Ngong</option>
+            <option value="Upcountry Courier">Mombasa / Kisumu / Nakuru / Eldoret</option>
+          </select>
+        </div>
+        <div class="form-field"><label for="checkoutAddr">Estate / Street</label><input id="checkoutAddr" name="addr" required autocomplete="street-address" placeholder="e.g., Westlands, Muthithi Rd"></div>
+      </div>
+
+      <span class="option-label" style="margin-top:6px">Payment method</span>
+      <div class="pay-options">
+        ${['M-Pesa Express','Visa / Mastercard','Airtel Money'].map((m, i) => `
+          <button type="button" class="pay-opt ${i === 0 ? 'active' : ''}" data-pay="${m}">${m}</button>`).join('')}
+      </div>
+
+      <div style="background:var(--ivory);padding:14px 16px;border-radius:var(--radius);display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+        <span style="font-size:13px">Order Total (${getCartCount()} item${getCartCount() > 1 ? 's' : ''})</span>
+        <strong style="font-size:18px;color:var(--forest)">${money(t.total)}</strong>
+      </div>
+      <button class="btn" style="width:100%" type="submit">Confirm preview order</button>
+    </form>`);
+
+  modalContent.querySelectorAll('[data-pay]').forEach(b => b.onclick = () => {
+    payMethod = b.dataset.pay;
+    modalContent.querySelectorAll('[data-pay]').forEach(x => x.classList.toggle('active', x === b));
+  });
+
+  document.getElementById('checkoutForm').onsubmit = e => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const ref = 'CF-' + Math.floor(100000 + Math.random() * 900000);
+    state.orders.unshift({ ref, items: getCartCount(), total: t.total, method: payMethod, zone: fd.get('zone') });
+    state.cart = {};
+    state.promo = '';
+    state.cartGiftWrap = false;
+    state.cartGiftNote = '';
+    persist();
+    updateHeaderCounts();
+    renderBagDrawer();
+    openModal(`
+      <div style="text-align:center;padding:14px 6px">
+        <span class="eyebrow" style="color:var(--gold)">Order preview confirmed</span>
+        <h2>Thank you, ${esc(fd.get('name'))}!</h2>
+        <p style="color:var(--ink-soft);max-width:440px;margin:0 auto 20px">Your simulated festive order <strong>#${ref}</strong> via <strong>${esc(payMethod)}</strong> has been logged in your account history. No real charge was made.</p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <a class="btn" href="#/account?tab=orders" id="goOrders">View order history</a>
+          <a class="btn outline" href="#/" id="goHome">Return home</a>
+        </div>
+      </div>`);
+    document.getElementById('goOrders').onclick = closeModal;
+    document.getElementById('goHome').onclick = closeModal;
+    if (route().path === '/cart') render({ keepScroll: true, animate: false });
+  };
+}
+
+/* ---------------- SCROLL REVEAL & ROUTER ---------------- */
+function initReveals(){
+  if (revealObserver) revealObserver.disconnect();
+  const els = app.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    els.forEach(el => el.classList.add('is-visible'));
+    return;
+  }
+  revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting){
+        entry.target.classList.add('is-visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+  els.forEach(el => revealObserver.observe(el));
+}
+
+function setDocumentTitle(path){
+  const titles = {
+    '/':'ChristnmassFrost — Christmas, beautifully discovered',
+    '/shop':'Shop All — ChristnmassFrost',
+    '/search':'Search — ChristnmassFrost',
+    '/gifts':'Gift Finder — ChristnmassFrost',
+    '/collections':'Collections — ChristnmassFrost',
+    '/christmas':'Christmas 2026 — ChristnmassFrost',
+    '/offers':'Seasonal Offers — ChristnmassFrost',
+    '/cart':'Shopping Bag — ChristnmassFrost',
+    '/checkout':'Checkout — ChristnmassFrost',
+    '/account':'My Account — ChristnmassFrost',
+    '/help':'Delivery & Support — ChristnmassFrost',
+    '/about':'Our Story — ChristnmassFrost',
+    '/policy':'Privacy & Terms — ChristnmassFrost'
+  };
+  if (path.startsWith('/product/')){
+    const p = products.find(x => x.id === path.split('/')[2]);
+    document.title = p ? `${p.name} — ChristnmassFrost` : 'Product — ChristnmassFrost';
+  } else if (path.startsWith('/collections/')){
+    const c = collections.find(x => x.id === path.split('/')[2]);
+    document.title = c ? `${c.title} — ChristnmassFrost` : 'Collection Not Found — ChristnmassFrost';
+  } else {
+    document.title = titles[path] || 'ChristnmassFrost';
+  }
+}
+
+let giftInPlaceUpdate = false;
+let giftScrollToResults = false;
+let shopInPlaceUpdate = false;
+
+function render(opts = {}){
+  const inPlaceShop = shopInPlaceUpdate;
+  const inPlaceGift = giftInPlaceUpdate;
+  const scrollGift = giftScrollToResults;
+  shopInPlaceUpdate = false;
+  giftInPlaceUpdate = false;
+  giftScrollToResults = false;
+  const inPlace = inPlaceShop || inPlaceGift;
+  const { keepScroll = inPlace && !scrollGift, animate = !inPlace } = opts;
+  const { path, params } = route();
+  let html = '';
+
+  if (path === '/') html = homePage();
+  else if (path === '/shop' || path === '/search') html = shopPage(params);
+  else if (path.startsWith('/product/')) html = productPage(path.split('/')[2]);
+  else if (path === '/gifts') html = giftsPage(params);
+  else if (path === '/collections') html = collectionsPage();
+  else if (path.startsWith('/collections/')) html = collectionPage(path.split('/')[2]);
+  else if (path === '/offers') html = offersPage();
+  else if (path === '/christmas') html = christmasPage();
+  else if (path === '/cart') html = cartPage();
+  else if (path === '/checkout') html = checkoutPage();
+  else if (path === '/account') html = accountPage(params);
+  else if (path === '/help') html = helpPage();
+  else if (path === '/about') html = aboutOrPolicyPage(true);
+  else if (path === '/policy') html = aboutOrPolicyPage(false);
+  else html = `<div class="page-wrap"><div class="empty-state"><h3>We couldn’t find that page.</h3><p>Let’s guide you back to our seasonal collection.</p><a class="btn" href="#/">Return home</a></div></div>`;
+
+  const scrollY = window.scrollY;
+  app.innerHTML = html;
+
+  if (lastPath !== null && lastPath !== path){
+    const heading = app.querySelector('h1');
+    if (heading){
+      heading.setAttribute('tabindex', '-1');
+      heading.focus({ preventScroll: true });
+    } else {
+      app.focus({ preventScroll: true });
+    }
+  }
+
+  if (animate){
+    app.classList.remove('page-enter');
+    void app.offsetWidth;
+    app.classList.add('page-enter');
+  }
+
+  // Sync active nav underline & Bottom Navigation state
+  document.body.classList.remove('pdp-sticky-active');
+  const hideBottom = path === '/checkout';
+  document.body.classList.toggle('hide-bottom-nav', hideBottom);
+  const bn = document.getElementById('bottomNav');
+  if (bn){
+    bn.setAttribute('aria-hidden', String(hideBottom));
+    if (hideBottom) bn.setAttribute('inert', '');
+    else if (!OverlayManager.isOpen()) bn.removeAttribute('inert');
+    const activeTab = path === '/' ? 'home'
+      : (path === '/shop' || path === '/search' || path.startsWith('/collections') || path.startsWith('/product')) ? 'shop'
+      : path === '/gifts' ? 'gifts'
+      : (path === '/account' && (params.get('tab') || accountTab) === 'wishlist') ? 'saved'
+      : path === '/account' ? 'account' : '';
+    bn.querySelectorAll('[data-bn]').forEach(a => {
+      if (a.dataset.bn === activeTab) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+  }
+
+  document.querySelectorAll('.nav-link').forEach(a => {
+    const nav = a.dataset.nav;
+    const isActive = nav === path
+      || (path.startsWith('/collections') && nav === '/collections')
+      || ((path.startsWith('/product') || path === '/search') && nav === '/shop');
+    a.classList.toggle('active', isActive);
+  });
+
+  setDocumentTitle(path);
+  updateHeaderCounts();
+
+  // Keep search input synced on search/shop
+  const si = document.getElementById('searchInput');
+  if (path === '/shop' || path === '/search') si.value = params.get('q') || '';
+  else si.value = '';
+
+  // Smart scroll handling (never yank to top on in-page Gift Finder or Cart updates)
+  if (keepScroll){
+    window.scrollTo(0, scrollY);
+  } else if (scrollGift && path === '/gifts'){
+    const target = document.getElementById('giftResults');
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else if (path === lastPath && path === '/shop'){
+    const el = document.querySelector('.shop-layout');
+    if (el && scrollY > el.offsetTop) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else {
+    window.scrollTo(0, 0);
+  }
+  lastPath = path;
+
+  // Ensure already-cached images show immediately
+  app.querySelectorAll('img').forEach(img => { if (img.complete) img.classList.add('loaded'); });
+
+  bindPage();
+  if (inPlace){
+    app.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
+    if (inPlaceShop && filterDrawer.classList.contains('show')) renderFilterDrawer();
+  } else {
+    initReveals();
+  }
+}
+
+/* ---------------- PAGE EVENT BINDINGS ---------------- */
+function updateShopParams(mutator){
+  shopInPlaceUpdate = true;
+  const { params } = route();
+  mutator(params);
+  const qs = params.toString();
+  go('/shop' + (qs ? '?' + qs : ''));
+}
+
+function bindPage(){
+  // Product cards: Add to bag with morph feedback
+  app.querySelectorAll('[data-add]').forEach(btn => {
+    btn.onclick = () => {
+      addToCart(btn.dataset.add, 1, '', false);
+      btn.classList.add('added');
+      btn.innerHTML = `${ICONS.check} <span>Added</span>`;
+      setTimeout(() => {
+        btn.classList.remove('added');
+        btn.innerHTML = `${ICONS.bag} <span>Add to bag</span>`;
+      }, 1200);
+    };
+  });
+
+  // Wishlist heart buttons
+  app.querySelectorAll('[data-wish]').forEach(btn => {
+    btn.onclick = () => toggleWishlist(btn.dataset.wish, btn);
+  });
+
+  // Quick View buttons
+  app.querySelectorAll('[data-qv]').forEach(btn => {
+    btn.onclick = () => openQuickView(btn.dataset.qv);
+  });
+
+  // Shop filters (MERGE params instead of overwriting!)
+  app.querySelectorAll('[data-filter-cat]').forEach(inp => {
+    inp.onchange = () => updateShopParams(p => {
+      if (inp.value === 'All') p.delete('category');
+      else p.set('category', inp.value);
+    });
+  });
+  app.querySelectorAll('[data-filter-price]').forEach(inp => {
+    inp.onchange = () => updateShopParams(p => {
+      if (inp.value === 'all') p.delete('price');
+      else p.set('price', inp.value);
+    });
+  });
+  app.querySelectorAll('[data-rm-param]').forEach(btn => {
+    btn.onclick = () => updateShopParams(p => p.delete(btn.dataset.rmParam));
+  });
+  const clear = document.getElementById('clearFilters');
+  if (clear) clear.onclick = () => { shopInPlaceUpdate = true; go('/shop'); };
+  app.querySelectorAll('[data-clear-all]').forEach(btn => {
+    btn.onclick = () => { shopInPlaceUpdate = true; go('/shop'); };
+  });
+  const filterOpen = document.getElementById('filterOpen');
+  if (filterOpen) filterOpen.onclick = openFilterDrawer;
+  const sort = document.getElementById('shopSort');
+  if (sort) sort.onchange = () => updateShopParams(p => p.set('sort', sort.value));
+
+  // Gift Finder in-place update (Step 1 stays in place; Step 2 scrolls to results)
+  app.querySelectorAll('[data-gift-step]').forEach(a => {
+    a.addEventListener('click', () => {
+      giftInPlaceUpdate = true;
+      giftScrollToResults = a.dataset.giftStep === '2';
+    });
+  });
+
+  // PDP gallery, swipe, variants, quantity, gift wrap & sticky CTA
+  if (pdpStickyObserver){ pdpStickyObserver.disconnect(); pdpStickyObserver = null; }
+  const thumbs = [...app.querySelectorAll('[data-thumb]')];
+  let activeThumbIdx = 0;
+  function selectGalleryIndex(idx){
+    if (!thumbs.length) return;
+    activeThumbIdx = (idx + thumbs.length) % thumbs.length;
+    const btn = thumbs[activeThumbIdx];
+    const main = document.getElementById('pdpMainImg');
+    if (main){ main.src = btn.dataset.thumb; main.classList.add('loaded'); }
+    thumbs.forEach((x, i) => {
+      x.classList.toggle('active', i === activeThumbIdx);
+      x.setAttribute('aria-current', String(i === activeThumbIdx));
+    });
+    const counter = document.getElementById('pdpGalleryCounter');
+    if (counter) counter.textContent = `${activeThumbIdx + 1} / ${thumbs.length}`;
+  }
+  thumbs.forEach((btn, i) => { btn.onclick = () => selectGalleryIndex(i); });
+
+  const mainWrap = document.getElementById('pdpMainWrap');
+  if (mainWrap && thumbs.length > 1){
+    let touchStartX = 0;
+    mainWrap.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+    mainWrap.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 40) selectGalleryIndex(activeThumbIdx + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+  }
+
+  app.querySelectorAll('[data-variant]').forEach(btn => {
+    btn.onclick = () => {
+      detailVariant = btn.dataset.variant;
+      app.querySelectorAll('[data-variant]').forEach(x => {
+        const isAct = x === btn;
+        x.classList.toggle('active', isAct);
+        x.setAttribute('aria-pressed', String(isAct));
+      });
+      const lbl = document.getElementById('selectedVariantLabel');
+      if (lbl) lbl.textContent = detailVariant;
+      const stickyVar = document.getElementById('pdpStickyVariant');
+      if (stickyVar) stickyVar.textContent = detailVariant;
+    };
+  });
+
+  const minus = document.getElementById('qtyMinus'), plus = document.getElementById('qtyPlus');
+  const maxStock = activeProduct ? getProductMaxStock(activeProduct) : null;
+  function syncQtyControls(){
+    const val = document.getElementById('qtyValue');
+    if (val) val.textContent = detailQty;
+    if (minus) minus.disabled = detailQty <= 1;
+    if (plus) plus.disabled = maxStock !== null && detailQty >= maxStock;
+  }
+  if (minus) minus.onclick = () => { detailQty = Math.max(1, detailQty - 1); syncQtyControls(); };
+  if (plus) plus.onclick = () => {
+    if (maxStock !== null && detailQty >= maxStock){
+      notify(`Only ${maxStock} left in stock`);
+      return;
+    }
+    detailQty++;
+    syncQtyControls();
+  };
+
+  const pdpWrap = document.getElementById('pdpGiftWrap');
+  if (pdpWrap) pdpWrap.onchange = () => { state.cartGiftWrap = pdpWrap.checked; persist(); };
+  const pdpNote = document.getElementById('pdpGiftNote');
+  const pdpNoteCount = document.getElementById('pdpNoteCount');
+  if (pdpNote) pdpNote.oninput = () => {
+    state.cartGiftNote = pdpNote.value;
+    if (pdpNoteCount) pdpNoteCount.textContent = `${pdpNote.value.length} / 200`;
+    persist();
+  };
+
+  const da = document.getElementById('detailAdd');
+  function triggerDetailAdd(btnEl){
+    if (!activeProduct) return;
+    const ok = addToCart(activeProduct.id, detailQty, detailVariant, true);
+    if (ok && btnEl){
+      btnEl.classList.add('added');
+      const sp = btnEl.querySelector('span');
+      if (sp) sp.textContent = 'Added';
+      setTimeout(() => {
+        btnEl.classList.remove('added');
+        if (sp) sp.textContent = 'Add to bag';
+      }, 1200);
+    }
+  }
+  if (da) da.onclick = () => triggerDetailAdd(da);
+  const stickyAdd = document.getElementById('pdpStickyAdd');
+  if (stickyAdd) stickyAdd.onclick = () => triggerDetailAdd(da);
+
+  const stickyBar = document.getElementById('pdpStickyBar');
+  if (da && stickyBar && 'IntersectionObserver' in window){
+    stickyBar.setAttribute('inert', '');
+    pdpStickyObserver = new IntersectionObserver(entries => {
+      const show = !entries[0].isIntersecting;
+      stickyBar.classList.toggle('visible', show);
+      stickyBar.setAttribute('aria-hidden', String(!show));
+      if (show) stickyBar.removeAttribute('inert');
+      else stickyBar.setAttribute('inert', '');
+      document.body.classList.toggle('pdp-sticky-active', show);
+      const bn = document.getElementById('bottomNav');
+      if (bn){
+        bn.setAttribute('aria-hidden', String(show));
+        if (show) bn.setAttribute('inert', '');
+        else if (!OverlayManager.isOpen()) bn.removeAttribute('inert');
+      }
+    }, { threshold: 0.1 });
+    pdpStickyObserver.observe(da);
+  }
+
+  const dw = document.getElementById('detailWish');
+  if (dw) dw.onclick = () => {
+    toggleWishlist(activeProduct.id, dw);
+    const saved = state.wishlist.includes(activeProduct.id);
+    dw.textContent = saved ? '♥ Saved' : '♡ Save to wishlist';
+    dw.setAttribute('aria-pressed', String(saved));
+  };
+
+  // Cart page actions (no scroll jump!)
+  app.querySelectorAll('[data-cart-plus]').forEach(b => b.onclick = () => changeCartQty(b.dataset.cartPlus, 1));
+  app.querySelectorAll('[data-cart-minus]').forEach(b => b.onclick = () => changeCartQty(b.dataset.cartMinus, -1));
+  app.querySelectorAll('[data-remove]').forEach(b => b.onclick = () => removeCartItem(b.dataset.remove));
+
+  const cWrap = document.getElementById('cartGiftWrap');
+  if (cWrap) cWrap.onchange = () => { state.cartGiftWrap = cWrap.checked; persist(); render({ keepScroll: true, animate: false }); };
+  const cNote = document.getElementById('cartGiftNote');
+  const cNoteCount = document.getElementById('cartNoteCount');
+  if (cNote) cNote.oninput = () => {
+    state.cartGiftNote = cNote.value;
+    if (cNoteCount) cNoteCount.textContent = `${cNote.value.length} / 200`;
+    persist();
+  };
+
+  const applyPromo = document.getElementById('applyPromo');
+  if (applyPromo) applyPromo.onclick = () => {
+    const code = (document.getElementById('promoInput').value || '').trim().toUpperCase();
+    if (code === 'FROST10'){
+      state.promo = 'FROST10';
+      persist();
+      notify('FROST10 applied — 10% off your bag!');
+      render({ keepScroll: true, animate: false });
+    } else if (!code){
+      state.promo = '';
+      persist();
+      notify('Promo code cleared');
+      render({ keepScroll: true, animate: false });
+    } else {
+      notify('Try seasonal code FROST10 for 10% off');
+    }
+  };
+  // Dedicated Checkout page bindings
+  const chkForm = document.getElementById('checkoutForm');
+  if (chkForm){
+    let payMethod = 'M-Pesa Express';
+    chkForm.querySelectorAll('[data-pay]').forEach(b => b.onclick = () => {
+      payMethod = b.dataset.pay;
+      chkForm.querySelectorAll('[data-pay]').forEach(x => {
+        const isAct = x === b;
+        x.classList.toggle('active', isAct);
+        x.setAttribute('aria-pressed', String(isAct));
+      });
+    });
+    const zoneSel = document.getElementById('chkZone');
+    if (zoneSel) zoneSel.onchange = () => {
+      state.deliveryZone = zoneSel.value;
+      persist();
+      const entries = Object.entries(state.cart).filter(([, item]) => item.qty > 0);
+      const t = calculateOrderTotals(state.cart, state.promo, state.cartGiftWrap, state.deliveryZone);
+      const headTot = document.getElementById('chkSummaryHeadTotal');
+      const bodyEl = document.getElementById('chkSummaryBody');
+      const subBtn = document.getElementById('chkSubmitBtn');
+      if (headTot) headTot.textContent = money(t.total);
+      if (bodyEl) bodyEl.innerHTML = renderCheckoutSummaryLines(entries, t);
+      if (subBtn) subBtn.textContent = `Confirm preview order · ${money(t.total)}`;
+    };
+    chkForm.onsubmit = e => {
+      e.preventDefault();
+      const entries = Object.entries(state.cart).filter(([, item]) => item.qty > 0);
+      if (!entries.length){ render(); return; }
+      const nameEl = document.getElementById('chkName');
+      const phoneEl = document.getElementById('chkPhone');
+      const addrEl = document.getElementById('chkAddr');
+      const nameVal = (nameEl.value || '').trim();
+      const phoneVal = (phoneEl.value || '').replace(/\s+/g, '');
+      const addrVal = (addrEl.value || '').trim();
+      const kePhoneOk = /^(?:\+?254|0)(7\d{8}|1\d{8})$/.test(phoneVal);
+
+      const nameError = nameVal.length < 2 ? 'Please enter the recipient’s full name.' : '';
+      const phoneError = !kePhoneOk ? 'Enter a valid Kenyan mobile number (e.g. 0712 345 678 or +254 712 345 678).' : '';
+      const addrError = addrVal.length < 3 ? 'Please enter an estate, street or landmark.' : '';
+      document.getElementById('errName').textContent = nameError;
+      document.getElementById('errPhone').textContent = phoneError;
+      document.getElementById('errAddr').textContent = addrError;
+      nameEl.setAttribute('aria-invalid', String(Boolean(nameError)));
+      phoneEl.setAttribute('aria-invalid', String(Boolean(phoneError)));
+      addrEl.setAttribute('aria-invalid', String(Boolean(addrError)));
+      if (nameError || phoneError || addrError){
+        (nameError ? nameEl : phoneError ? phoneEl : addrEl).focus();
+        return;
+      }
+
+      const t = calculateOrderTotals(state.cart, state.promo, state.cartGiftWrap, zoneSel.value);
+      const ref = 'CF-' + Math.floor(100000 + Math.random() * 900000);
+      const orderRecord = { ref, items: getCartCount(), total: t.total, method: payMethod, zone: t.zone.label };
+      state.orders.unshift(orderRecord);
+      state.cart = {};
+      state.promo = '';
+      state.cartGiftWrap = false;
+      state.cartGiftNote = '';
+      persist();
+      updateHeaderCounts();
+      renderBagDrawer();
+      app.innerHTML = `
+        ${crumbs([{ label:'Order confirmation' }])}
+        <div class="page-wrap">
+          <div class="empty-state" style="text-align:left;max-width:620px;margin:0 auto">
+            <span class="eyebrow" style="color:var(--gold-text)">POC Simulation · No real payment was processed</span>
+            <h3 style="margin-top:8px">Thank you, ${esc(nameVal)}!</h3>
+            <p style="margin:0 0 18px;max-width:none">Your simulated festive order <strong>#${ref}</strong> via <strong>${esc(payMethod)}</strong> (${esc(t.zone.label)} · ${esc(t.zone.eta)}) has been logged in your Account history.</p>
+            <div style="background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:20px">
+              ${renderCheckoutSummaryLines(entries, t)}
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <a class="btn" href="#/account?tab=orders">View order history</a>
+              <a class="btn outline" href="#/shop">Continue shopping</a>
+            </div>
+          </div>
+        </div>`;
+      window.scrollTo(0, 0);
+    };
+  }
+
+  // Offers quick-apply promo
+  const frostBtn = document.getElementById('applyFrostBtn');
+  if (frostBtn) frostBtn.onclick = () => {
+    state.promo = 'FROST10';
+    persist();
+    notify('FROST10 saved — it will apply in your bag');
+  };
+
+  // Account tabs & forms
+  app.querySelectorAll('[data-account]').forEach(b => b.onclick = () => go('/account?tab=' + b.dataset.account));
+  const pf = document.getElementById('profileForm');
+  if (pf) pf.onsubmit = e => {
+    e.preventDefault();
+    const fd = new FormData(pf);
+    state.profile = { first: fd.get('first'), last: fd.get('last'), email: fd.get('email'), phone: fd.get('phone') };
+    persist();
+    notify('Profile details saved');
+  };
+  const addrBtn = document.getElementById('addAddress');
+  if (addrBtn) addrBtn.onclick = () => notify('You can enter any custom delivery address at checkout.');
+
+  // Newsletter
+  const sub = document.getElementById('subscribeForm');
+  if (sub) sub.onsubmit = e => {
+    e.preventDefault();
+    notify('Welcome to the list — enjoy code FROST10 for 10% off.');
+    sub.reset();
+  };
+}
+
+/* ---------------- GLOBAL INTERACTIONS ---------------- */
+// Sticky header scroll elevation
+window.addEventListener('scroll', () => {
+  document.getElementById('siteHeader').classList.toggle('scrolled', window.scrollY > 14);
+}, { passive: true });
+
+// Close mega-menu cleanly after clicking a link inside it
+document.querySelectorAll('.mega a').forEach(a => {
+  a.addEventListener('click', () => {
+    const item = a.closest('.nav-item');
+    if (item){
+      item.classList.add('closing');
+      setTimeout(() => item.classList.remove('closing'), 320);
+    }
+  });
+});
+
+// Search submit + Live Instant Autocomplete
+const searchForm = document.getElementById('searchForm');
+const searchInput = document.getElementById('searchInput');
+const searchDropdown = document.getElementById('searchDropdown');
+
+searchForm.addEventListener('submit', e => {
+  e.preventDefault();
+  const q = searchInput.value.trim();
+  searchDropdown.classList.remove('open');
+  go(q ? '/search?q=' + encodeURIComponent(q) : '/shop');
+});
+
+searchInput.addEventListener('input', () => {
+  const q = searchInput.value.trim().toLowerCase();
+  if (q.length < 2){ searchDropdown.classList.remove('open'); return; }
+  const hits = products.filter(p => matchesSearch(p, q)).slice(0, 4);
+  if (!hits.length){
+    searchDropdown.innerHTML = `<div style="padding:14px;font-size:13px;color:var(--muted)">No instant matches for “${esc(searchInput.value.trim())}”</div>`;
+  } else {
+    searchDropdown.innerHTML = hits.map(p => `
+      <a class="search-hit" href="#/product/${p.id}">
+        <img width="64" height="64" loading="lazy" src="${p.img}" srcset="${responsiveSrcset(p.img)}" sizes="44px" alt="" onerror="this.src='${FALLBACK_IMG}'">
+        <div><strong>${esc(p.name)}</strong><span>${esc(p.category)}</span></div>
+        <span class="hit-price">${money(p.price)}</span>
+      </a>`).join('') + `<a class="search-all-link" href="#/search?q=${encodeURIComponent(searchInput.value.trim())}">See all results →</a>`;
+  }
+  searchDropdown.classList.add('open');
+});
+
+document.addEventListener('click', e => {
+  if (!document.getElementById('searchWrap').contains(e.target)) searchDropdown.classList.remove('open');
+});
+searchDropdown.addEventListener('click', e => {
+  if (e.target.closest('a')) searchDropdown.classList.remove('open');
+});
+
+// Header buttons & Drawers
+document.querySelectorAll('[data-route]').forEach(b => b.onclick = () => go(b.dataset.route));
+document.getElementById('bagOpen').onclick = openBagDrawer;
+document.getElementById('bagClose').onclick = closeBagDrawer;
+bagDrawer.addEventListener('click', e => { if (e.target === bagDrawer) closeBagDrawer(); });
+
+const openMobile = () => {
+  const trigger = document.getElementById('menuOpen');
+  if (trigger) trigger.setAttribute('aria-expanded', 'true');
+  OverlayManager.open(mobileDrawer, trigger, () => {
+    if (trigger) trigger.setAttribute('aria-expanded', 'false');
+  });
+};
+const closeMobile = () => {
+  OverlayManager.close(mobileDrawer);
+};
+document.getElementById('menuOpen').onclick = openMobile;
+document.getElementById('menuClose').onclick = closeMobile;
+mobileDrawer.addEventListener('click', e => { if (e.target === mobileDrawer || e.target.closest('a')) closeMobile(); });
+
+document.getElementById('filterClose').onclick = closeFilterDrawer;
+filterDrawer.addEventListener('click', e => { if (e.target === filterDrawer) closeFilterDrawer(); });
+
+modalBackdrop.addEventListener('click', e => { if (e.target === modalBackdrop) closeModal(); });
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape'){
+    closeMobile();
+    closeBagDrawer();
+    closeFilterDrawer();
+    closeModal();
+    searchDropdown.classList.remove('open');
+  }
+});
+
+let imageStatusTimer;
+document.addEventListener('error', e => {
+  if (!(e.target instanceof HTMLImageElement) || e.target.dataset.fallbackHandled) return;
+  e.target.dataset.fallbackHandled = 'true';
+  const status = document.getElementById('imageStatus');
+  if (status){
+    status.textContent = 'One or more images could not load. A branded fallback is shown.';
+    status.hidden = false;
+    clearTimeout(imageStatusTimer);
+    imageStatusTimer = setTimeout(() => { status.hidden = true; }, 5000);
+  }
+}, true);
+
+window.addEventListener('hashchange', () => {
+  app.innerHTML = `<div class="route-skeleton" aria-label="Loading page" role="status"><div class="skeleton-grid"><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div></div></div>`;
+  requestAnimationFrame(() => render());
+});
+render({ animate: false });
+</script>
+</body>
+</html>

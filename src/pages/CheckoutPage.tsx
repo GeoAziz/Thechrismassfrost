@@ -135,17 +135,17 @@ export function CheckoutPage() {
   if (placedOrder) {
     return (
       <div className="max-w-3xl mx-auto px-4 sm:px-8 py-12 space-y-6">
-        <div className="p-6 sm:p-8 bg-white border border-[#e9e6df] rounded-[10px] space-y-5">
+        <div className="p-6 sm:p-8 bg-white border border-[#e5dfd2] rounded-[10px] space-y-5">
           <div className="flex items-start gap-3">
             <CheckCircle2 className="w-7 h-7 text-[#526b55] shrink-0 mt-0.5" aria-hidden="true" />
             <div className="space-y-1.5">
-              <p className="text-xs font-semibold uppercase tracking-[0.06em] text-[#77736d]">
+              <p className="text-xs font-semibold uppercase tracking-[0.06em] text-[#677068]">
                 Simulated Demo Confirmation · Payment Not Auto-Paid
               </p>
-              <h1 className="text-2xl sm:text-3xl font-bold text-[#24221f]">
+              <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#173f35]">
                 Order <span className="font-mono">{placedOrder.orderNumber}</span> recorded
               </h1>
-              <p className="text-sm text-[#4f4b45] leading-relaxed">
+              <p className="text-sm text-[#4a554e] leading-relaxed">
                 {placedOrder.paymentMethod === 'mpesa_manual'
                   ? 'Payment Status: Pending Manual Verification. In this demo, M-Pesa orders remain unpaid until manually verified in the Staff Desk (/staff/orders).'
                   : 'Payment Status: Cash on Delivery (Awaiting Delivery). Staff mark COD collected once delivered.'}
@@ -155,20 +155,20 @@ export function CheckoutPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-[#f0ede6] text-sm">
             <div>
-              <span className="block text-xs text-[#77736d]">Customer</span>
-              <span className="font-semibold text-[#24221f]">
+              <span className="block text-xs text-[#677068]">Customer</span>
+              <span className="font-semibold text-[#173f35]">
                 {placedOrder.customerName} ({placedOrder.isGuest ? 'Guest' : 'Account'})
               </span>
             </div>
             <div>
-              <span className="block text-xs text-[#77736d]">Zone &amp; Destination</span>
-              <span className="font-semibold text-[#24221f]">
+              <span className="block text-xs text-[#677068]">Zone &amp; Destination</span>
+              <span className="font-semibold text-[#173f35]">
                 {placedOrder.deliveryZone} · {placedOrder.shippingAddress.area}
               </span>
             </div>
             <div>
-              <span className="block text-xs text-[#77736d]">Order Total</span>
-              <span className="font-bold text-[#24221f] tabular-nums">
+              <span className="block text-xs text-[#677068]">Order Total</span>
+              <span className="font-bold text-[#173f35] tabular-nums">
                 {formatKes(placedOrder.totalKes)}
               </span>
             </div>
@@ -177,13 +177,13 @@ export function CheckoutPage() {
           <div className="pt-4 flex flex-wrap items-center gap-3">
             <Link
               to={`/track/${placedOrder.orderNumber}`}
-              className="px-5 py-2.5 bg-[#24221f] text-white text-sm font-semibold rounded-[6px] hover:bg-[#3a3631]"
+              className="px-5 py-2.5 bg-[#173f35] text-white text-sm font-semibold rounded-[6px] hover:bg-[#3a3631]"
             >
               Track Order {placedOrder.orderNumber}
             </Link>
             <Link
               to="/shop"
-              className="px-4 py-2.5 text-sm font-semibold border border-[#dedad2] bg-white rounded-[6px] hover:bg-[#f5f2eb]"
+              className="px-4 py-2.5 text-sm font-semibold border border-[#dedad2] bg-white rounded-[6px] hover:bg-[#f5f1e8]"
             >
               Continue Shopping
             </Link>
@@ -195,43 +195,43 @@ export function CheckoutPage() {
 
   return (
     <div className="max-w-[1200px] mx-auto px-4 sm:px-8 py-8 space-y-6">
-      <div className="border-b border-[#e9e6df] pb-5 space-y-2">
+      <div className="border-b border-[#e5dfd2] pb-5 space-y-2">
         <Link
           to="/cart"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#24221f] hover:text-[#b18b58]"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#173f35] hover:text-[#b89555]"
         >
           <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
           <span>Back to Shopping Cart</span>
         </Link>
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#24221f]">
+        <h1 className="font-serif text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#173f35]">
           TheChrismassFrost Demo Checkout
         </h1>
-        <p className="text-xs text-[#77736d]">
+        <p className="text-xs text-[#677068]">
           Simulated checkout only · No live M-Pesa STK push or automated payment capture
         </p>
 
         {/* Visual Step Strip */}
         <div className="grid grid-cols-3 gap-2 pt-2 text-[11px] font-semibold">
-          <div className="px-3 py-2 rounded-[6px] bg-[#24221f] text-white text-center">
+          <div className="px-3 py-2 rounded-[6px] bg-[#173f35] text-white text-center">
             1. Details
           </div>
-          <div className="px-3 py-2 rounded-[6px] bg-[#f5f2eb] text-[#24221f] border border-[#e9e6df] text-center">
+          <div className="px-3 py-2 rounded-[6px] bg-[#f5f1e8] text-[#173f35] border border-[#e5dfd2] text-center">
             2. Delivery Zone
           </div>
-          <div className="px-3 py-2 rounded-[6px] bg-[#f5f2eb] text-[#24221f] border border-[#e9e6df] text-center">
+          <div className="px-3 py-2 rounded-[6px] bg-[#f5f1e8] text-[#173f35] border border-[#e5dfd2] text-center">
             3. Payment (Demo)
           </div>
         </div>
       </div>
 
       {totals.items.length === 0 ? (
-        <div className="p-10 bg-white border border-[#e9e6df] rounded-[9px] text-center space-y-4">
-          <p className="text-base font-semibold text-[#24221f]">
+        <div className="p-10 bg-white border border-[#e5dfd2] rounded-[9px] text-center space-y-4">
+          <p className="text-base font-semibold text-[#173f35]">
             Your shopping cart is empty. Add items before checking out.
           </p>
           <Link
             to="/shop"
-            className="inline-block px-5 py-2.5 bg-[#24221f] text-white text-sm font-semibold rounded-[6px]"
+            className="inline-block px-5 py-2.5 bg-[#173f35] text-white text-sm font-semibold rounded-[6px]"
           >
             Browse Catalog
           </Link>
@@ -240,17 +240,17 @@ export function CheckoutPage() {
         <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-7 space-y-6">
             {/* Step 1: Checkout Identity */}
-            <div className="p-5 bg-white border border-[#e9e6df] rounded-[9px] space-y-3">
+            <div className="p-5 bg-white border border-[#e5dfd2] rounded-[9px] space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-sm font-bold text-[#24221f]">1. Checkout Identity</span>
-                <div className="inline-flex p-1 bg-[#f5f2eb] rounded-[6px]">
+                <span className="text-sm font-bold text-[#173f35]">1. Checkout Identity</span>
+                <div className="inline-flex p-1 bg-[#f5f1e8] rounded-[6px]">
                   <button
                     type="button"
                     onClick={() => setCheckoutMode('guest')}
                     className={`px-3 py-1.5 text-xs font-semibold rounded-[4px] cursor-pointer ${
                       checkoutMode === 'guest'
-                        ? 'bg-white text-[#24221f] shadow-sm'
-                        : 'text-[#77736d]'
+                        ? 'bg-white text-[#173f35] shadow-sm'
+                        : 'text-[#677068]'
                     }`}
                   >
                     Guest Checkout
@@ -260,8 +260,8 @@ export function CheckoutPage() {
                     onClick={() => setCheckoutMode('account')}
                     className={`px-3 py-1.5 text-xs font-semibold rounded-[4px] cursor-pointer ${
                       checkoutMode === 'account'
-                        ? 'bg-white text-[#24221f] shadow-sm'
-                        : 'text-[#77736d]'
+                        ? 'bg-white text-[#173f35] shadow-sm'
+                        : 'text-[#677068]'
                     }`}
                   >
                     Demo Account
@@ -270,8 +270,8 @@ export function CheckoutPage() {
               </div>
 
               {checkoutMode === 'account' && !activeCustomer && (
-                <div className="p-3.5 bg-[#f5f2eb] border border-[#e9e6df] rounded-[6px] space-y-2.5">
-                  <p className="text-xs text-[#4f4b45]">
+                <div className="p-3.5 bg-[#f5f1e8] border border-[#e5dfd2] rounded-[6px] space-y-2.5">
+                  <p className="text-xs text-[#4a554e]">
                     Simulated sign-in (local demo only). Pre-seeded:{' '}
                     <span className="font-mono">amina.demo@thechrismassfrost.example</span> /{' '}
                     <span className="font-mono">demo-password</span>
@@ -294,11 +294,11 @@ export function CheckoutPage() {
                       className="px-3 py-2 text-xs bg-white border border-[#dedad2] rounded-[6px]"
                     />
                   </div>
-                  {loginError && <p className="text-xs text-[#b94b42]">{loginError}</p>}
+                  {loginError && <p className="text-xs text-[#762d3d]">{loginError}</p>}
                   <button
                     type="button"
                     onClick={async () => setLoginError(await signIn(loginEmail, loginPassword))}
-                    className="px-3.5 py-1.5 text-xs font-semibold bg-[#24221f] text-white rounded-[6px] cursor-pointer"
+                    className="px-3.5 py-1.5 text-xs font-semibold bg-[#173f35] text-white rounded-[6px] cursor-pointer"
                   >
                     Sign In
                   </button>
@@ -306,7 +306,7 @@ export function CheckoutPage() {
               )}
 
               {checkoutMode === 'account' && activeCustomer && (
-                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#4f4b45]">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#4a554e]">
                   <span>
                     Signed in as <strong>{activeCustomer.name}</strong> ({activeCustomer.email})
                   </span>
@@ -316,7 +316,7 @@ export function CheckoutPage() {
                       signOut();
                       setCheckoutMode('guest');
                     }}
-                    className="text-[#24221f] font-semibold underline cursor-pointer"
+                    className="text-[#173f35] font-semibold underline cursor-pointer"
                   >
                     Sign out / switch to guest
                   </button>
@@ -327,7 +327,7 @@ export function CheckoutPage() {
                 activeCustomer &&
                 activeCustomer.addresses.length > 0 && (
                   <div className="pt-2 space-y-1.5">
-                    <span className="block text-xs text-[#77736d]">
+                    <span className="block text-xs text-[#677068]">
                       Use a saved demo address:
                     </span>
                     <div className="flex flex-wrap gap-2">
@@ -336,7 +336,7 @@ export function CheckoutPage() {
                           key={addr.id}
                           type="button"
                           onClick={() => handleSelectSavedAddress(addr.id)}
-                          className="px-3 py-1.5 text-xs border border-[#dedad2] bg-[#f5f2eb] rounded-[6px] hover:bg-[#eee9df] cursor-pointer"
+                          className="px-3 py-1.5 text-xs border border-[#dedad2] bg-[#f5f1e8] rounded-[6px] hover:bg-[#eee9df] cursor-pointer"
                         >
                           {addr.label} ({addr.county})
                         </button>
@@ -347,16 +347,16 @@ export function CheckoutPage() {
             </div>
 
             {/* Step 2: Kenyan Delivery Zone & Address */}
-            <div className="p-5 bg-white border border-[#e9e6df] rounded-[9px] space-y-4">
+            <div className="p-5 bg-white border border-[#e5dfd2] rounded-[9px] space-y-4">
               <div>
-                <h2 className="text-base font-bold text-[#24221f]">2. Kenyan Delivery Details</h2>
-                <p className="mt-1 text-xs text-[#77736d]">
+                <h2 className="text-base font-bold text-[#173f35]">2. Kenyan Delivery Details</h2>
+                <p className="mt-1 text-xs text-[#677068]">
                   Zone fees and delivery timings are demo estimates, not verified promises.
                 </p>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label htmlFor="chk-name" className="block text-xs text-[#4f4b45] mb-1">
+                  <label htmlFor="chk-name" className="block text-xs text-[#4a554e] mb-1">
                     Full Name
                   </label>
                   <input
@@ -370,7 +370,7 @@ export function CheckoutPage() {
                   />
                 </div>
                 <div>
-                  <label htmlFor="chk-email" className="block text-xs text-[#4f4b45] mb-1">
+                  <label htmlFor="chk-email" className="block text-xs text-[#4a554e] mb-1">
                     Email (for tracking lookup)
                   </label>
                   <input
@@ -384,7 +384,7 @@ export function CheckoutPage() {
                   />
                 </div>
                 <div>
-                  <label htmlFor="chk-phone" className="block text-xs text-[#4f4b45] mb-1">
+                  <label htmlFor="chk-phone" className="block text-xs text-[#4a554e] mb-1">
                     Kenyan Phone (+254 / 07XX)
                   </label>
                   <input
@@ -398,7 +398,7 @@ export function CheckoutPage() {
                   />
                 </div>
                 <div>
-                  <label htmlFor="chk-county" className="block text-xs text-[#4f4b45] mb-1">
+                  <label htmlFor="chk-county" className="block text-xs text-[#4a554e] mb-1">
                     County
                   </label>
                   <select
@@ -417,7 +417,7 @@ export function CheckoutPage() {
               </div>
 
               <div>
-                <label htmlFor="chk-zone" className="block text-xs text-[#4f4b45] mb-1">
+                <label htmlFor="chk-zone" className="block text-xs text-[#4a554e] mb-1">
                   Demo Delivery Zone / Pickup Option
                 </label>
                 <select
@@ -436,7 +436,7 @@ export function CheckoutPage() {
               </div>
 
               <div>
-                <label htmlFor="chk-area" className="block text-xs text-[#4f4b45] mb-1">
+                <label htmlFor="chk-area" className="block text-xs text-[#4a554e] mb-1">
                   Estate / Town / Road
                 </label>
                 <input
@@ -451,7 +451,7 @@ export function CheckoutPage() {
               </div>
 
               <div>
-                <label htmlFor="chk-landmark" className="block text-xs text-[#4f4b45] mb-1">
+                <label htmlFor="chk-landmark" className="block text-xs text-[#4a554e] mb-1">
                   Building / Gate / Nearest Landmark
                 </label>
                 <input
@@ -466,7 +466,7 @@ export function CheckoutPage() {
               </div>
 
               <div>
-                <label htmlFor="chk-notes" className="block text-xs text-[#4f4b45] mb-1">
+                <label htmlFor="chk-notes" className="block text-xs text-[#4a554e] mb-1">
                   Delivery Notes (Optional)
                 </label>
                 <input
@@ -481,12 +481,12 @@ export function CheckoutPage() {
 
               {checkoutMode === 'account' && activeCustomer && (
                 <div className="pt-1 space-y-2">
-                  <label className="inline-flex items-center gap-2 text-xs text-[#24221f] cursor-pointer">
+                  <label className="inline-flex items-center gap-2 text-xs text-[#173f35] cursor-pointer">
                     <input
                       type="checkbox"
                       checked={saveAddress}
                       onChange={(e) => setSaveAddress(e.target.checked)}
-                      className="accent-[#24221f]"
+                      className="accent-[#173f35]"
                     />
                     <span>Save this address to my demo account</span>
                   </label>
@@ -504,12 +504,12 @@ export function CheckoutPage() {
             </div>
 
             {/* Step 3: Demo-Only Payment */}
-            <div className="p-5 bg-white border border-[#e9e6df] rounded-[9px] space-y-4">
+            <div className="p-5 bg-white border border-[#e5dfd2] rounded-[9px] space-y-4">
               <div>
-                <h2 className="text-base font-bold text-[#24221f]">
+                <h2 className="text-base font-bold text-[#173f35]">
                   3. Demo Payment Method (Simulated)
                 </h2>
-                <p className="text-xs text-[#77736d] mt-0.5">
+                <p className="text-xs text-[#677068] mt-0.5">
                   Orders remain unpaid until manually verified in the Staff Desk (/staff/orders).
                 </p>
               </div>
@@ -518,7 +518,7 @@ export function CheckoutPage() {
                 <label
                   className={`p-3.5 rounded-[7px] border cursor-pointer space-y-1 ${
                     paymentMethod === 'mpesa_manual'
-                      ? 'border-[#24221f] bg-[#f5f2eb]'
+                      ? 'border-[#173f35] bg-[#f5f1e8]'
                       : 'border-[#dedad2]'
                   }`}
                 >
@@ -528,13 +528,13 @@ export function CheckoutPage() {
                       name="paymentMethod"
                       checked={paymentMethod === 'mpesa_manual'}
                       onChange={() => setPaymentMethod('mpesa_manual')}
-                      className="accent-[#24221f]"
+                      className="accent-[#173f35]"
                     />
-                    <span className="text-sm font-semibold text-[#24221f]">
+                    <span className="text-sm font-semibold text-[#173f35]">
                       Manual M-Pesa Paybill
                     </span>
                   </div>
-                  <p className="text-xs text-[#77736d] pl-5">
+                  <p className="text-xs text-[#677068] pl-5">
                     Submit simulated M-Pesa confirmation code for staff verification.
                   </p>
                 </label>
@@ -542,7 +542,7 @@ export function CheckoutPage() {
                 <label
                   className={`p-3.5 rounded-[7px] border cursor-pointer space-y-1 ${
                     paymentMethod === 'cod'
-                      ? 'border-[#24221f] bg-[#f5f2eb]'
+                      ? 'border-[#173f35] bg-[#f5f1e8]'
                       : 'border-[#dedad2]'
                   }`}
                 >
@@ -552,13 +552,13 @@ export function CheckoutPage() {
                       name="paymentMethod"
                       checked={paymentMethod === 'cod'}
                       onChange={() => setPaymentMethod('cod')}
-                      className="accent-[#24221f]"
+                      className="accent-[#173f35]"
                     />
-                    <span className="text-sm font-semibold text-[#24221f]">
+                    <span className="text-sm font-semibold text-[#173f35]">
                       Cash on Delivery (COD)
                     </span>
                   </div>
-                  <p className="text-xs text-[#77736d] pl-5">
+                  <p className="text-xs text-[#677068] pl-5">
                     Pay courier on arrival (recorded as awaiting delivery).
                   </p>
                 </label>
@@ -566,7 +566,7 @@ export function CheckoutPage() {
                 <label
                   className={`p-3.5 rounded-[7px] border cursor-pointer space-y-1 ${
                     paymentMethod === 'stripe'
-                      ? 'border-[#24221f] bg-[#f5f2eb]'
+                      ? 'border-[#173f35] bg-[#f5f1e8]'
                       : 'border-[#dedad2]'
                   }`}
                 >
@@ -576,13 +576,13 @@ export function CheckoutPage() {
                       name="paymentMethod"
                       checked={paymentMethod === 'stripe'}
                       onChange={() => setPaymentMethod('stripe')}
-                      className="accent-[#24221f]"
+                      className="accent-[#173f35]"
                     />
-                    <span className="text-sm font-semibold text-[#24221f]">
+                    <span className="text-sm font-semibold text-[#173f35]">
                       Card (Stripe)
                     </span>
                   </div>
-                  <p className="text-xs text-[#77736d] pl-5">
+                  <p className="text-xs text-[#677068] pl-5">
                     Pay securely by debit or credit card via Stripe.
                   </p>
                 </label>
@@ -590,7 +590,7 @@ export function CheckoutPage() {
                 <label
                   className={`p-3.5 rounded-[7px] border cursor-pointer space-y-1 ${
                     paymentMethod === 'paypal'
-                      ? 'border-[#24221f] bg-[#f5f2eb]'
+                      ? 'border-[#173f35] bg-[#f5f1e8]'
                       : 'border-[#dedad2]'
                   }`}
                 >
@@ -600,24 +600,24 @@ export function CheckoutPage() {
                       name="paymentMethod"
                       checked={paymentMethod === 'paypal'}
                       onChange={() => setPaymentMethod('paypal')}
-                      className="accent-[#24221f]"
+                      className="accent-[#173f35]"
                     />
-                    <span className="text-sm font-semibold text-[#24221f]">
+                    <span className="text-sm font-semibold text-[#173f35]">
                       PayPal
                     </span>
                   </div>
-                  <p className="text-xs text-[#77736d] pl-5">
+                  <p className="text-xs text-[#677068] pl-5">
                     Checkout with your PayPal balance or linked card.
                   </p>
                 </label>
               </div>
 
               {paymentMethod === 'mpesa_manual' && (
-                <div className="p-3.5 bg-[#f5f2eb] border border-[#e9e6df] rounded-[7px] space-y-2.5 text-xs">
-                  <div className="flex items-start gap-2 text-[#4f4b45]">
+                <div className="p-3.5 bg-[#f5f1e8] border border-[#e5dfd2] rounded-[7px] space-y-2.5 text-xs">
+                  <div className="flex items-start gap-2 text-[#4a554e]">
                     <Info className="w-4 h-4 shrink-0 text-[#526b55] mt-0.5" aria-hidden="true" />
                     <div>
-                      <p className="font-semibold text-[#24221f]">
+                      <p className="font-semibold text-[#173f35]">
                         Placeholder Paybill: {state.settings.placeholderPaybill} · Account:{' '}
                         {state.settings.placeholderAccountName}
                       </p>
@@ -642,8 +642,8 @@ export function CheckoutPage() {
 
           {/* Sticky Order Summary */}
           <div className="lg:col-span-5">
-            <div className="p-6 bg-white border border-[#e9e6df] rounded-[9px] space-y-4 lg:sticky lg:top-28">
-              <h2 className="text-base font-bold text-[#24221f]">Order Summary</h2>
+            <div className="p-6 bg-white border border-[#e5dfd2] rounded-[9px] space-y-4 lg:sticky lg:top-28">
+              <h2 className="text-base font-bold text-[#173f35]">Order Summary</h2>
 
               <ul className="divide-y divide-[#f0ede6] text-sm">
                 {totals.items.map((item) => (
@@ -652,20 +652,20 @@ export function CheckoutPage() {
                     className="py-2.5 flex items-start justify-between gap-3"
                   >
                     <div>
-                      <p className="font-semibold text-[#24221f]">{item.product.name}</p>
-                      <p className="text-xs text-[#77736d]">
+                      <p className="font-semibold text-[#173f35]">{item.product.name}</p>
+                      <p className="text-xs text-[#677068]">
                         {item.variant.label} × {item.quantity}
                       </p>
                     </div>
-                    <span className="font-semibold tabular-nums text-[#24221f]">
+                    <span className="font-semibold tabular-nums text-[#173f35]">
                       {formatKes(item.lineTotalKes)}
                     </span>
                   </li>
                 ))}
               </ul>
 
-              <div className="pt-3 border-t border-[#e9e6df] space-y-1.5 text-sm">
-                <div className="flex justify-between text-[#77736d]">
+              <div className="pt-3 border-t border-[#e5dfd2] space-y-1.5 text-sm">
+                <div className="flex justify-between text-[#677068]">
                   <span>Subtotal</span>
                   <span className="tabular-nums">{formatKes(totals.subtotalKes)}</span>
                 </div>
@@ -675,25 +675,25 @@ export function CheckoutPage() {
                     <span className="tabular-nums">−{formatKes(totals.discountKes)}</span>
                   </div>
                 )}
-                <div className="flex justify-between text-[#77736d]">
+                <div className="flex justify-between text-[#677068]">
                   <span>Delivery ({totals.selectedZone?.name ?? county})</span>
                   <span className="tabular-nums">
                     {totals.deliveryFeeKes === 0 ? 'Free' : formatKes(totals.deliveryFeeKes)}
                   </span>
                 </div>
-                <div className="flex justify-between text-base font-bold text-[#24221f] pt-2 border-t border-[#f0ede6]">
+                <div className="flex justify-between text-base font-bold text-[#173f35] pt-2 border-t border-[#f0ede6]">
                   <span>Total Due</span>
                   <span className="tabular-nums">{formatKes(totals.totalKes)}</span>
                 </div>
               </div>
 
               {errorMsg && (
-                <p className="p-3 text-xs text-[#b94b42] bg-[#f9e9e7] rounded-[6px]">{errorMsg}</p>
+                <p className="p-3 text-xs text-[#762d3d] bg-[#f9e9e7] rounded-[6px]">{errorMsg}</p>
               )}
 
               <button
                 type="submit"
-                className="w-full py-3 bg-[#24221f] text-white text-sm font-semibold rounded-[6px] hover:bg-[#3a3631] cursor-pointer"
+                className="w-full py-3 bg-[#173f35] text-white text-sm font-semibold rounded-[6px] hover:bg-[#3a3631] cursor-pointer"
               >
                 Place Demo Order
               </button>

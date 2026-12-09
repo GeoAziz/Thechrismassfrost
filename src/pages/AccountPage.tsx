@@ -54,12 +54,12 @@ export function AccountPage() {
 
   return (
     <div className="max-w-[1200px] mx-auto px-4 sm:px-8 py-8 space-y-10">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#e9e6df] pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#e5dfd2] pb-5">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#9b7752]">
             Simulated Local Account · No Real Authentication Server
           </p>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#24221f] mt-1">
+          <h1 className="font-serif text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#173f35] mt-1">
             {customer ? `Welcome, ${customer.name}` : 'My Account'}
           </h1>
         </div>
@@ -68,7 +68,7 @@ export function AccountPage() {
           <button
             type="button"
             onClick={signOut}
-            className="px-4 py-2 text-xs font-semibold border border-[#dedad2] bg-white rounded-[6px] hover:bg-[#f5f2eb] cursor-pointer self-start sm:self-auto"
+            className="px-4 py-2 text-xs font-semibold border border-[#dedad2] bg-white rounded-[6px] hover:bg-[#f5f1e8] cursor-pointer self-start sm:self-auto"
           >
             Sign Out (Demo)
           </button>
@@ -77,8 +77,8 @@ export function AccountPage() {
 
       {!customer ? (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <div className="lg:col-span-6 p-6 bg-white border border-[#e9e6df] rounded-[9px] space-y-5">
-            <div className="flex gap-2 p-1 bg-[#f5f2eb] rounded-[6px] w-fit">
+          <div className="lg:col-span-6 p-6 bg-white border border-[#e5dfd2] rounded-[9px] space-y-5">
+            <div className="flex gap-2 p-1 bg-[#f5f1e8] rounded-[6px] w-fit">
               <button
                 type="button"
                 onClick={() => {
@@ -86,7 +86,7 @@ export function AccountPage() {
                   setAuthError(null);
                 }}
                 className={`px-4 py-1.5 text-xs font-semibold rounded-[4px] cursor-pointer ${
-                  authTab === 'signin' ? 'bg-white text-[#24221f] shadow-sm' : 'text-[#77736d]'
+                  authTab === 'signin' ? 'bg-white text-[#173f35] shadow-sm' : 'text-[#677068]'
                 }`}
               >
                 Sign In (Demo)
@@ -98,7 +98,7 @@ export function AccountPage() {
                   setAuthError(null);
                 }}
                 className={`px-4 py-1.5 text-xs font-semibold rounded-[4px] cursor-pointer ${
-                  authTab === 'register' ? 'bg-white text-[#24221f] shadow-sm' : 'text-[#77736d]'
+                  authTab === 'register' ? 'bg-white text-[#173f35] shadow-sm' : 'text-[#677068]'
                 }`}
               >
                 Create Demo Account
@@ -113,7 +113,7 @@ export function AccountPage() {
                 }}
                 className="space-y-3"
               >
-                <p className="text-xs text-[#77736d]">
+                <p className="text-xs text-[#677068]">
                   Sign in with your email and password to view orders and saved addresses.
                 </p>
                 <input
@@ -134,10 +134,10 @@ export function AccountPage() {
                   aria-label="Password"
                   className="w-full px-3 py-2 text-sm bg-white border border-[#dedad2] rounded-[6px]"
                 />
-                {authError && <p className="text-xs text-[#b94b42]">{authError}</p>}
+                {authError && <p className="text-xs text-[#762d3d]">{authError}</p>}
                 <button
                   type="submit"
-                  className="px-5 py-2.5 bg-[#24221f] text-white text-sm font-semibold rounded-[6px] hover:bg-[#3a3631] cursor-pointer"
+                  className="px-5 py-2.5 bg-[#173f35] text-white text-sm font-semibold rounded-[6px] hover:bg-[#3a3631] cursor-pointer"
                 >
                   Sign In
                 </button>
@@ -194,10 +194,10 @@ export function AccountPage() {
                   aria-label="Demo password"
                   className="w-full px-3 py-2 text-sm bg-white border border-[#dedad2] rounded-[6px]"
                 />
-                {authError && <p className="text-xs text-[#b94b42]">{authError}</p>}
+                {authError && <p className="text-xs text-[#762d3d]">{authError}</p>}
                 <button
                   type="submit"
-                  className="px-5 py-2.5 bg-[#24221f] text-white text-sm font-semibold rounded-[6px] cursor-pointer"
+                  className="px-5 py-2.5 bg-[#173f35] text-white text-sm font-semibold rounded-[6px] cursor-pointer"
                 >
                   Create Local Demo Account
                 </button>
@@ -205,11 +205,11 @@ export function AccountPage() {
             )}
           </div>
 
-          <div className="lg:col-span-6 p-6 bg-[#f5f2eb] border border-[#e9e6df] rounded-[9px] space-y-3">
-            <h2 className="text-lg font-bold text-[#24221f]">Guest Shopping Supported</h2>
-            <p className="text-sm text-[#4f4b45] leading-relaxed">
+          <div className="lg:col-span-6 p-6 bg-[#f5f1e8] border border-[#e5dfd2] rounded-[9px] space-y-3">
+            <h2 className="text-lg font-bold text-[#173f35]">Guest Shopping Supported</h2>
+            <p className="text-sm text-[#4a554e] leading-relaxed">
               You do not need an account to browse TheChrismassFrost, save items to your{' '}
-              <Link to="/wishlist" className="underline font-semibold text-[#24221f]">
+              <Link to="/wishlist" className="underline font-semibold text-[#173f35]">
                 wishlist
               </Link>
               , or place guest orders at <span className="font-mono">/checkout</span>. Signing into a
@@ -220,20 +220,20 @@ export function AccountPage() {
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-5 space-y-6">
-            <div className="p-5 bg-white border border-[#e9e6df] rounded-[9px] space-y-2">
-              <div className="flex items-center gap-2 text-sm font-bold text-[#24221f]">
-                <User className="w-4 h-4 text-[#b18b58]" aria-hidden="true" />
+            <div className="p-5 bg-white border border-[#e5dfd2] rounded-[9px] space-y-2">
+              <div className="flex items-center gap-2 text-sm font-bold text-[#173f35]">
+                <User className="w-4 h-4 text-[#b89555]" aria-hidden="true" />
                 <span>Customer Profile (Placeholder)</span>
               </div>
-              <p className="text-sm font-semibold text-[#24221f]">{customer.name}</p>
-              <p className="text-xs text-[#77736d]">{customer.email}</p>
-              <p className="text-xs text-[#77736d]">{customer.phone}</p>
+              <p className="text-sm font-semibold text-[#173f35]">{customer.name}</p>
+              <p className="text-xs text-[#677068]">{customer.email}</p>
+              <p className="text-xs text-[#677068]">{customer.phone}</p>
             </div>
 
-            <div className="p-5 bg-white border border-[#e9e6df] rounded-[9px] space-y-4">
+            <div className="p-5 bg-white border border-[#e5dfd2] rounded-[9px] space-y-4">
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2 text-sm font-bold text-[#24221f]">
-                  <MapPin className="w-4 h-4 text-[#b18b58]" aria-hidden="true" />
+                <div className="flex items-center gap-2 text-sm font-bold text-[#173f35]">
+                  <MapPin className="w-4 h-4 text-[#b89555]" aria-hidden="true" />
                   <span>Saved Delivery Addresses ({customer.addresses.length})</span>
                 </div>
                 <button
@@ -243,7 +243,7 @@ export function AccountPage() {
                     setAddrPhone(customer.phone);
                     setShowAddrForm((v) => !v);
                   }}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#24221f] hover:text-[#b18b58] cursor-pointer"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#173f35] hover:text-[#b89555] cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Add Address</span>
@@ -269,7 +269,7 @@ export function AccountPage() {
                     setAddrLandmark('');
                     setAddrDefault(false);
                   }}
-                  className="p-3.5 bg-[#f5f2eb] border border-[#e9e6df] rounded-[7px] space-y-2.5"
+                  className="p-3.5 bg-[#f5f1e8] border border-[#e5dfd2] rounded-[7px] space-y-2.5"
                 >
                   <input
                     type="text"
@@ -330,19 +330,19 @@ export function AccountPage() {
                     aria-label="Nearest landmark"
                     className="w-full px-3 py-1.5 text-xs bg-white border border-[#dedad2] rounded-[6px]"
                   />
-                  <label className="inline-flex items-center gap-2 text-xs text-[#4f4b45] cursor-pointer">
+                  <label className="inline-flex items-center gap-2 text-xs text-[#4a554e] cursor-pointer">
                     <input
                       type="checkbox"
                       checked={addrDefault}
                       onChange={(e) => setAddrDefault(e.target.checked)}
-                      className="accent-[#24221f]"
+                      className="accent-[#173f35]"
                     />
                     <span>Set as default</span>
                   </label>
                   <div className="flex gap-2">
                     <button
                       type="submit"
-                      className="px-3.5 py-1.5 text-xs font-semibold bg-[#24221f] text-white rounded-[6px] cursor-pointer"
+                      className="px-3.5 py-1.5 text-xs font-semibold bg-[#173f35] text-white rounded-[6px] cursor-pointer"
                     >
                       Save Address
                     </button>
@@ -361,27 +361,27 @@ export function AccountPage() {
                 {customer.addresses.map((addr) => (
                   <li
                     key={addr.id}
-                    className="p-3.5 bg-[#f5f2eb] border border-[#e9e6df] rounded-[7px] flex items-start justify-between gap-3"
+                    className="p-3.5 bg-[#f5f1e8] border border-[#e5dfd2] rounded-[7px] flex items-start justify-between gap-3"
                   >
                     <div className="text-xs space-y-0.5">
-                      <p className="font-semibold text-[#24221f]">
+                      <p className="font-semibold text-[#173f35]">
                         {addr.label}{' '}
                         {addr.isDefault && (
                           <span className="text-[#47724a] font-medium">· Default</span>
                         )}
                       </p>
-                      <p className="text-[#4f4b45]">
+                      <p className="text-[#4a554e]">
                         {addr.area}, {addr.county}
                       </p>
-                      <p className="text-[#77736d]">{addr.landmark}</p>
-                      <p className="text-[#77736d]">{addr.phone}</p>
+                      <p className="text-[#677068]">{addr.landmark}</p>
+                      <p className="text-[#677068]">{addr.phone}</p>
                     </div>
                     <div className="flex items-center gap-2">
                       {!addr.isDefault && (
                         <button
                           type="button"
                           onClick={() => saveAddress(customer.id, { ...addr, isDefault: true })}
-                          className="text-[11px] font-semibold text-[#24221f] underline cursor-pointer"
+                          className="text-[11px] font-semibold text-[#173f35] underline cursor-pointer"
                         >
                           Make default
                         </button>
@@ -390,7 +390,7 @@ export function AccountPage() {
                         type="button"
                         onClick={() => removeAddress(customer.id, addr.id)}
                         aria-label={`Delete ${addr.label}`}
-                        className="p-1 text-[#77736d] hover:text-[#b94b42] cursor-pointer"
+                        className="p-1 text-[#677068] hover:text-[#762d3d] cursor-pointer"
                       >
                         <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                       </button>
@@ -402,12 +402,12 @@ export function AccountPage() {
           </div>
 
           <div className="lg:col-span-7 space-y-6">
-            <div className="p-5 bg-white border border-[#e9e6df] rounded-[9px] space-y-4">
-              <h2 className="text-base font-bold text-[#24221f]">
+            <div className="p-5 bg-white border border-[#e5dfd2] rounded-[9px] space-y-4">
+              <h2 className="text-base font-bold text-[#173f35]">
                 Order History ({customerOrders.length})
               </h2>
               {customerOrders.length === 0 ? (
-                <p className="text-sm text-[#77736d]">No orders placed under this account yet.</p>
+                <p className="text-sm text-[#677068]">No orders placed under this account yet.</p>
               ) : (
                 <ul className="divide-y divide-[#f0ede6]">
                   {customerOrders.map((order) => (
@@ -417,10 +417,10 @@ export function AccountPage() {
                     >
                       <div className="space-y-1">
                         <div className="flex items-center gap-2.5">
-                          <span className="font-mono text-sm font-bold text-[#24221f]">
+                          <span className="font-mono text-sm font-bold text-[#173f35]">
                             {order.orderNumber}
                           </span>
-                          <span className="text-xs text-[#77736d]">
+                          <span className="text-xs text-[#677068]">
                             {formatShortDate(order.createdAt)}
                           </span>
                         </div>
@@ -430,12 +430,12 @@ export function AccountPage() {
                         </div>
                       </div>
                       <div className="flex items-center gap-3">
-                        <span className="text-sm font-bold tabular-nums text-[#24221f]">
+                        <span className="text-sm font-bold tabular-nums text-[#173f35]">
                           {formatKes(order.totalKes)}
                         </span>
                         <Link
                           to={`/track/${order.orderNumber}`}
-                          className="px-3 py-1.5 text-xs font-semibold border border-[#dedad2] rounded-[6px] hover:bg-[#f5f2eb]"
+                          className="px-3 py-1.5 text-xs font-semibold border border-[#dedad2] rounded-[6px] hover:bg-[#f5f1e8]"
                         >
                           Manage
                         </Link>
@@ -446,23 +446,23 @@ export function AccountPage() {
               )}
             </div>
 
-            <div className="p-5 bg-white border border-[#e9e6df] rounded-[9px] space-y-3">
-              <h2 className="text-base font-bold text-[#24221f]">
+            <div className="p-5 bg-white border border-[#e5dfd2] rounded-[9px] space-y-3">
+              <h2 className="text-base font-bold text-[#173f35]">
                 Return Requests ({customerReturns.length})
               </h2>
               {customerReturns.length === 0 ? (
-                <p className="text-sm text-[#77736d]">No return requests submitted.</p>
+                <p className="text-sm text-[#677068]">No return requests submitted.</p>
               ) : (
                 <ul className="space-y-2.5 text-sm">
                   {customerReturns.map((ret) => (
-                    <li key={ret.id} className="p-3 bg-[#f5f2eb] border border-[#e9e6df] rounded-[7px]">
+                    <li key={ret.id} className="p-3 bg-[#f5f1e8] border border-[#e5dfd2] rounded-[7px]">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-semibold text-[#24221f]">
+                        <span className="font-semibold text-[#173f35]">
                           {ret.orderNumber} · {ret.itemSummary}
                         </span>
                         <ReturnStatusBadge status={ret.status} />
                       </div>
-                      <p className="text-xs text-[#77736d] mt-1">{ret.reason}</p>
+                      <p className="text-xs text-[#677068] mt-1">{ret.reason}</p>
                     </li>
                   ))}
                 </ul>
@@ -473,17 +473,17 @@ export function AccountPage() {
       )}
 
       {/* Saved Wishlist Preview */}
-      <section className="space-y-4 pt-6 border-t border-[#e9e6df]">
+      <section className="space-y-4 pt-6 border-t border-[#e5dfd2]">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <Heart className="w-4 h-4 text-[#b94b42]" aria-hidden="true" />
-            <h2 className="text-xl font-bold text-[#24221f]">
+            <Heart className="w-4 h-4 text-[#762d3d]" aria-hidden="true" />
+            <h2 className="text-xl font-bold text-[#173f35]">
               Saved Wishlist ({wishlistProducts.length})
             </h2>
           </div>
           <Link
             to="/wishlist"
-            className="inline-flex items-center gap-1 text-xs font-semibold text-[#24221f] hover:text-[#b18b58]"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-[#173f35] hover:text-[#b89555]"
           >
             <span>Open full wishlist</span>
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -491,7 +491,7 @@ export function AccountPage() {
         </div>
 
         {wishlistProducts.length === 0 ? (
-          <p className="text-sm text-[#77736d] p-6 bg-white border border-[#e9e6df] rounded-[9px]">
+          <p className="text-sm text-[#677068] p-6 bg-white border border-[#e5dfd2] rounded-[9px]">
             No items saved yet. Click the heart icon on any item to save it here.
           </p>
         ) : (
